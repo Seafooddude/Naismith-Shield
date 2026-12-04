@@ -1,3 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Houston Rockets hold the Naismith Shield, the NBA&#x27;s lineal title. Every reign since 1946, with team records and head-to-head.">
+<meta name="theme-color" content="#0B3C7A">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Naismith Shield">
+<meta property="og:title" content="Naismith Shield">
+<meta property="og:description" content="Houston Rockets hold the Naismith Shield, the NBA&#x27;s lineal title. Every reign since 1946, with team records and head-to-head.">
+<style>html{color-scheme:light}body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
 <title>Naismith Shield</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -71,21 +86,23 @@ svg text{fill:var(--muted);font:11px var(--sans)} svg .bar-r{fill:var(--r1)} svg
 .yes{font-weight:600} .no{color:var(--muted)}
 @media (max-width:600px){h1{font-size:26px}.now{font-size:20px}}
 </style>
+</head>
+<body>
 
 <div class="wrap">
 <h1>Naismith Shield</h1>
-<p class="muted" style="margin-bottom:0">The NBA's lineal title. Whoever beats the shield holder takes the shield. It started with the first game in league history, 1 November 1946. <span id="asof"></span></p>
+<p class="muted" style="margin-bottom:0">The NBA's lineal title. Whoever beats the shield holder takes the shield. It started with the first game in league history, 1 November 1946. <span id="asof">Includes games through 1 Dec 2026.</span></p>
 <nav aria-label="Sections">
   <a href="#overview">Overview</a><a href="#teams">Teams</a><a href="#reigns">Every reign</a><a href="#seasons">Seasons</a><a href="#versus">Head to head</a><a href="#rules">Rules and data</a>
 </nav>
 <div id="loading">Loading the results...</div>
 
-<section class="panel" id="p-overview" hidden>
+<section class="panel on" id="p-overview">
   <h2>Who has it now</h2>
-  <p class="now" id="now"></p>
-  <p id="nowMore"></p>
+  <p class="now" id="now"><b>Houston Rockets</b> have held the shield since 28 Nov 2026.</p>
+  <p id="nowMore">They took it from the Philadelphia 76ers, 131-93, and have defended it 2 times since. </p>
   <h3 style="margin-top:18px">Recent holders</h3>
-  <div class="scroll"><table id="recent"></table></div>
+  <div class="scroll"><table id="recent"><thead><tr><th class="n">#</th><th>Holder</th><th>Won from</th><th>Began</th><th>Ended</th><th>Lost to</th><th class="n">Def.</th><th class="n">Days</th></tr></thead><tbody><tr class="cur"><td class="n">3248</td><td class="first">Houston Rockets</td><td>Philadelphia 76ers</td><td class="d">28 Nov 2026</td><td class="d"><b>holding</b></td><td><span class="k">-</span></td><td class="n">2</td><td class="n">6</td></tr><tr class=""><td class="n">3247</td><td class="first">Philadelphia 76ers</td><td>Miami Heat</td><td class="d">25 Nov 2026</td><td class="d">28 Nov 2026</td><td>Houston Rockets</td><td class="n">1</td><td class="n">3</td></tr><tr class=""><td class="n">3246</td><td class="first">Miami Heat</td><td>Cleveland Cavaliers</td><td class="d">13 Nov 2026</td><td class="d">25 Nov 2026</td><td>Philadelphia 76ers</td><td class="n">4</td><td class="n">12</td></tr><tr class=""><td class="n">3245</td><td class="first">Cleveland Cavaliers</td><td>New York Knicks</td><td class="d">11 Nov 2026</td><td class="d">13 Nov 2026</td><td>Miami Heat</td><td class="n">0</td><td class="n">2</td></tr><tr class=""><td class="n">3244</td><td class="first">New York Knicks</td><td>Cleveland Cavaliers</td><td class="d">7 Nov 2026</td><td class="d">11 Nov 2026</td><td>Cleveland Cavaliers</td><td class="n">1</td><td class="n">4</td></tr><tr class=""><td class="n">3243</td><td class="first">Cleveland Cavaliers</td><td>Philadelphia 76ers</td><td class="d">6 Nov 2026</td><td class="d">7 Nov 2026</td><td>New York Knicks</td><td class="n">0</td><td class="n">1</td></tr><tr class=""><td class="n">3242</td><td class="first">Philadelphia 76ers</td><td>New York Knicks</td><td class="d">30 Oct 2026</td><td class="d">6 Nov 2026</td><td>Cleveland Cavaliers</td><td class="n">3</td><td class="n">7</td></tr><tr class=""><td class="n">3241</td><td class="first">New York Knicks</td><td>Detroit Pistons</td><td class="d">27 Oct 2026</td><td class="d">30 Oct 2026</td><td>Philadelphia 76ers</td><td class="n">1</td><td class="n">3</td></tr><tr class=""><td class="n">3240</td><td class="first">Detroit Pistons</td><td>Philadelphia 76ers</td><td class="d">25 Oct 2026</td><td class="d">27 Oct 2026</td><td>New York Knicks</td><td class="n">0</td><td class="n">2</td></tr><tr class=""><td class="n">3239</td><td class="first">Philadelphia 76ers</td><td>New York Knicks</td><td class="d">20 Oct 2026</td><td class="d">25 Oct 2026</td><td>Detroit Pistons</td><td class="n">2</td><td class="n">5</td></tr></tbody></table></div>
 
   <h2>Records</h2>
   <div class="pair">
@@ -395,3 +412,6 @@ Promise.all([lines('reigns.json'),lines('games.json')]).then(function(a){
 }).catch(function(e){$('#loading').textContent='Could not load the data files ('+e.message+').'});
 })();
 </script>
+
+</body>
+</html>
