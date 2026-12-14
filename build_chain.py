@@ -3,7 +3,9 @@
 
 Inputs:  DATA dir (nbaallelo.csv, FiveThirtyEight, 1946-47..2014-15, ABA rows ignored)
          ESPN dir (nba_schedule_YYYY.csv for 2016..2027, sportsdataverse)
-Usage:   build_chain.py DATA ESPN OUT.json TODAY(YYYY-MM-DD)
+         LIVE (optional) CSV of final scores from ESPN's live scoreboard: id, home_name, away_name, home_score,
+              away_score. Fills in games the season file still lists as unplayed; the season file wins otherwise.
+Usage:   build_chain.py DATA ESPN OUT.json TODAY(YYYY-MM-DD) [LIVE.csv]
 
 Rules
   * The first game ever played (Knicks 68, Huskies 66, Nov 1 1946) makes the Knicks the first holder.
@@ -24,6 +26,7 @@ Data handling
 import csv, glob, re, json, sys, datetime as dt, os, collections
 
 DATA, ESPN, OUT, TODAY = sys.argv[1], sys.argv[2], sys.argv[3], dt.date.fromisoformat(sys.argv[4])
+LIVE_PATH = sys.argv[5] if len(sys.argv) > 5 else ''
 
 FRAN_LABEL = {
  'Baltimore': 'Baltimore Bullets (1948-54)', 'Bombers': 'St. Louis Bombers', 'Bucks': 'Milwaukee Bucks',
@@ -108,6 +111,10 @@ upcoming = []                           # league games not played yet, for the "
 NOT_PLAYED = {'STATUS_POSTPONED', 'STATUS_CANCELED', 'STATUS_CANCELLED', 'STATUS_FORFEIT'}
 KINDS = {'2': REG, '3': PO, '5': PI}
 espn_files = sorted(glob.glob(os.path.join(ESPN, 'nba_schedule_*.csv')))
+LIVE = {}
+if LIVE_PATH and os.path.exists(LIVE_PATH):
+    for x in csv.DictReader(open(LIVE_PATH, encoding='utf-8', newline='')):
+        LIVE[x['id']] = x
 if not espn_files:
     raise SystemExit('no ESPN season files found in ' + ESPN)
 
@@ -138,6 +145,13 @@ for pth in espn_files:
             # one real franchise against an unknown name: almost certainly a rename we do not know about
             raise SystemExit(f'unknown team name in {os.path.basename(pth)} game {gid}: {hf!r} v {af!r} '
                              '(add it to FRAN_LABEL / ESPN_FIX in build_chain.py)')
+        lv = LIVE.get(gid)
+        if (lv and x['status_type_completed'].lower() != 'true' and x['status_type_name'] not in NOT_PLAYED
+                and lv['home_name'] == x['home_name'] and lv['away_name'] == x['away_name']):
+            # the season file has not caught up with this game yet; use the final score from the live scoreboard
+            x = dict(x, status_type_completed='true', status_type_name='STATUS_FINAL',
+                     home_score=lv['home_score'], away_score=lv['away_score'])
+            cnt['live_results'] += 1
         if x['status_type_completed'].lower() != 'true':
             if x['status_type_name'] in NOT_PLAYED:
                 cnt['skipped_postponed'] += 1

@@ -3,7 +3,7 @@
 
     python update.py [OUT_DIR]        (default OUT_DIR = site)
 
-Standard library only. Needs outbound HTTPS to github.com and raw.githubusercontent.com.
+Standard library only. Needs outbound HTTPS to github.com, raw.githubusercontent.com and site.api.espn.com.
 Cached downloads live in ./work so repeat runs only refetch the seasons that can still change.
 
 Before anything is written to OUT_DIR the new build is sanity-checked (see check_build). If a check fails
@@ -120,10 +120,88 @@ for year in range(2016, TODAY.year + 2):
         if os.path.exists(dest):
             os.remove(dest)     # never mix in an old copy of a file that has since gone away
 
+# ------------------------------------------------------------------ live results
+# The season files are republished once a day. ESPN's public scoreboard has final scores within minutes, so for
+# games that are due but still unplayed in the season file, the final score is taken from the scoreboard.
+# The scoreboard is not an official, documented service: if it fails or changes shape, the run carries on with
+# what it had (results fetched earlier are kept for LIVE_KEEP_DAYS) and the site simply catches up a day later.
+SCOREBOARD = 'https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates={d}&limit=100'
+LIVE_COLS = ['id', 'game_date', 'home_name', 'away_name', 'home_score', 'away_score']
+LIVE_KEEP_DAYS = 14
+live_path = os.path.join(WORK, 'live', 'live_results.csv')
+
+
+def scoreboard_finals(day):
+    """Final scores for one US date from ESPN's scoreboard, as rows in LIVE_COLS order."""
+    url = SCOREBOARD.format(d=day.strftime('%Y%m%d'))
+    req = urllib.request.Request(url, headers={'User-Agent': 'nba-shield-updater'})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        data = json.load(r)
+    rows = []
+    for ev in data.get('events', []):
+        st = ev.get('status', {}).get('type', {})
+        if not st.get('completed') or not str(st.get('name', '')).startswith('STATUS_FINAL'):
+            continue
+        sides = {c.get('homeAway'): c for c in ev['competitions'][0]['competitors']}
+        h, a = sides['home'], sides['away']
+        hs, as_ = int(float(h['score'])), int(float(a['score']))
+        if hs == as_ or hs <= 0 or as_ <= 0:
+            continue                     # not a believable final; wait for the season file
+        rows.append([str(ev['id']), day.isoformat(), h['team']['name'], a['team']['name'], hs, as_])
+    return rows
+
+
+def update_live():
+    kept = {}
+    if os.path.exists(live_path):
+        try:
+            with open(live_path, encoding='utf-8', newline='') as f:
+                for x in csv.DictReader(f):
+                    if dt.date.fromisoformat(x['game_date']) >= TODAY - dt.timedelta(days=LIVE_KEEP_DAYS):
+                        kept[x['id']] = [x[c] for c in LIVE_COLS]
+        except (OSError, ValueError, KeyError, csv.Error) as e:
+            print('note: ignoring damaged live results file:', e)
+            kept = {}
+    # dates with games that are due but still unplayed in the season file
+    due = set()
+    season_file = os.path.join(WORK, 'espn', f'nba_schedule_{CUR_SEASON}.csv')
+    if os.path.exists(season_file):
+        with open(season_file, encoding='utf-8', newline='') as f:
+            for x in csv.DictReader(f):
+                if x['status_type_completed'].lower() == 'true' or x['status_type_name'] != 'STATUS_SCHEDULED':
+                    continue
+                if not x['game_date']:
+                    continue
+                d = dt.date.fromisoformat(x['game_date'][:10])
+                if TODAY - dt.timedelta(days=LIVE_KEEP_DAYS) <= d <= TODAY and (x['game_id'] or x['id']) not in kept:
+                    due.add(d)
+    new = 0
+    for d in sorted(due):
+        try:
+            for row in scoreboard_finals(d):
+                if row[0] not in kept:
+                    new += 1
+                kept[row[0]] = row
+        except Exception as e:          # network trouble or a format change: keep going without it
+            print(f'note: live scoreboard unavailable for {d}: {e}')
+    os.makedirs(os.path.dirname(live_path), exist_ok=True)
+    with open(live_path + '.tmp', 'w', encoding='utf-8', newline='') as f:
+        w = csv.writer(f)
+        w.writerow(LIVE_COLS)
+        w.writerows(sorted(kept.values(), key=lambda r: (r[1], r[0])))
+    os.replace(live_path + '.tmp', live_path)
+    print(f'live scoreboard: checked {len(due)} day(s), {new} new final score(s), {len(kept)} kept')
+
+
+if os.environ.get('SHIELD_NO_LIVE', '').strip() in ('', '0'):
+    update_live()
+elif os.path.exists(live_path):
+    os.remove(live_path)
+
 build = os.path.join(WORK, 'build')
 os.makedirs(build, exist_ok=True)
 subprocess.run([sys.executable, '-I', os.path.join(HERE, 'build_chain.py'), os.path.join(WORK, 'data'),
-                os.path.join(WORK, 'espn'), os.path.join(build, 'chain.json'), TODAY.isoformat()], check=True)
+                os.path.join(WORK, 'espn'), os.path.join(build, 'chain.json'), TODAY.isoformat(), live_path], check=True)
 
 # ------------------------------------------------------------------ load and check the build
 with open(os.path.join(build, 'meta.json'), encoding='utf-8') as f:
@@ -168,7 +246,8 @@ def check_build():
                 bad.append(f"{meta['totalGames']} games, down from {prev['totalGames']} in the live site")
             if meta['titleGames'] < prev['titleGames'] - 20:
                 bad.append(f"{meta['titleGames']} title games, down from {prev['titleGames']} in the live site")
-            if meta['lastGame'] < prev['lastGame']:
+            # live scores can put the live site a day or two ahead of the season files, so allow a little slack
+            if dt.date.fromisoformat(meta['lastGame']) < dt.date.fromisoformat(prev['lastGame']) - dt.timedelta(days=3):
                 bad.append(f"last game {meta['lastGame']} is older than the live site's {prev['lastGame']}")
         except (OSError, ValueError, KeyError) as e:
             print('note: could not read the previous status.json:', e)
@@ -231,12 +310,18 @@ if capture and cur[11] is not None:
     won_from = names[cur[14]] if cur[14] is not None else lab(cur[11])
     more = (f"They took it from the {esc(won_from)}, {capture[8]}-{capture[7]}, on {fmt(capture[0])} and have "
             f"defended it {n:,} time{'' if n == 1 else 's'} since.")
+    if n == 0:
+        more = f"They took it from the {esc(won_from)}, {capture[8]}-{capture[7]}, on {fmt(capture[0])}. Their first defence is next."
 ng = meta.get('nextGame')
 next_html, next_hidden = '', ' hidden'
 if ng:
     what = f"{esc(ng['away'])} at {esc(ng['home'])}"
     next_hidden = ''
-    next_html = (f"Awaiting the result of {what} on {fmt(ng['date'])}." if ng['pending']
+    try:
+        started = dt.datetime.now(dt.timezone.utc) >= dt.datetime.fromisoformat(ng['utc'].replace('Z', '+00:00'))
+    except (KeyError, TypeError, ValueError):
+        started = ng['pending']
+    next_html = (f"Awaiting the result of {what} on {fmt(ng['date'])}." if started
                  else f"Next defence: {what}, {fmt(ng['date'])}.")
 
 

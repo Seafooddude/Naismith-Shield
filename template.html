@@ -274,7 +274,7 @@ td a:hover,dd a:hover,.lede a:hover{border-bottom-color:currentColor}
   <h3>The 1947 vacancy</h3>
   <p id="vacNote"></p>
   <h3>Data</h3>
-  <p>1946-47 to 2014-15 comes from FiveThirtyEight's NBA game history, with ABA games removed. 2015-16 onward comes from ESPN schedule data published by sportsdataverse. Winners are taken from the final scores. Dates are US local dates, so an evening game in America lands a day later in New Zealand. The site rebuilds once a day. If the result of a holder's game is not in the source yet, the chain stops just before that game until the result arrives.</p>
+  <p>1946-47 to 2014-15 comes from FiveThirtyEight's NBA game history, with ABA games removed. 2015-16 onward comes from ESPN schedule data published by sportsdataverse. Winners are taken from the final scores. Final scores from the last few days come from ESPN's live scoreboard until the daily files catch up. Dates are US local dates, so an evening game in America lands a day later in New Zealand. The site checks for new results every 30 minutes during US game hours. If the result of a holder's game is not in yet, the chain stops just before that game until the result arrives.</p>
   <p class="muted" id="dataNote"></p>
 </section>
 </main>
@@ -283,7 +283,7 @@ td a:hover,dd a:hover,.lede a:hover{border-bottom-color:currentColor}
 <div class="wrap">
   <div>
     <a class="mark" href="#overview" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 64 72"><path d="M32 3 59 12V34C59 52 47 63 32 69 17 63 5 52 5 34V12Z" fill="#E0B04A"/><path d="M32 6 56 14V34C56 50 46 60 32 66 18 60 8 50 8 34V14Z" fill="#1A2E55"/><g clip-path="url(#crestClip)" fill="none" stroke="#E0B04A" stroke-width="3" stroke-linecap="round"><path d="M32 4V70"/><path d="M4 36H60"/><path d="M14 10C25 20 25 50 14 62"/><path d="M50 10C39 20 39 50 50 62"/></g></svg><span>Naismith Shield</span></a>
-    <p style="margin-top:12px">An independent project, not affiliated with the NBA or its teams. Results from FiveThirtyEight (1946-2015) and ESPN via sportsdataverse (2015 onward), rebuilt every day.</p>
+    <p style="margin-top:12px">An independent project, not affiliated with the NBA or its teams. Results from FiveThirtyEight (1946-2015), ESPN via sportsdataverse (2015 onward) and ESPN's live scoreboard. Checked every 30 minutes during game hours.</p>
   </div>
   <nav aria-label="Footer"><a href="#rules">How it works</a><a href="https://github.com/Seafooddude/Naismith-Shield">Source code</a></nav>
 </div>
@@ -377,13 +377,15 @@ function buildOverview(){
   $('#now').innerHTML=nowHTML(cur);
   $('#nowStats').innerHTML=[[n0(cur[5]),cur[5]===1?'day':'days'],[n0(cur[6]),cur[6]===1?'defence':'defences'],['#'+n0(cur[0]),'reign overall'],[ord(t.reigns),'reign for the franchise']].map(function(x){return '<div><dt>'+x[1]+'</dt><dd>'+x[0]+'</dd></div>'}).join('');
   var more='';
-  if(capture&&cur[11]!==null)more+='They took it from the '+esc(wonFromName(cur))+', '+capture[8]+'-'+capture[7]+', on '+fmt(capture[0])+' and have defended it '+plural(cur[6],'time')+' since.';
+  if(capture&&cur[11]!==null)more+='They took it from the '+esc(wonFromName(cur))+', '+capture[8]+'-'+capture[7]+', on '+fmt(capture[0])+(cur[6]?' and have defended it '+plural(cur[6],'time')+' since.':'. Their first defence is next.');
   else if(cur[11]===null)more+='They were awarded it after the holder folded.';
   $('#nowMore').innerHTML=more;
   var nx=$('#nextGame');
   if(ng){
-    var t0=Date.parse(ng.utc), late=ng.pending||(!isNaN(t0)&&Date.now()>t0+4*36e5), what=esc(ng.away)+' at '+esc(ng.home)+(ng.cup?' (NBA Cup final)':ng.kind===1?' (playoffs)':ng.kind===2?' (play-in)':'');
-    if(late){nx.className='next pend'; nx.innerHTML='Awaiting the result of '+what+' on '+fmt(ng.date)+'. The site rebuilds once a day, so the shield may already have moved.'}
+    var t0=Date.parse(ng.utc), now=Date.now(), what=esc(ng.away)+' at '+esc(ng.home)+(ng.cup?' (NBA Cup final)':ng.kind===1?' (playoffs)':ng.kind===2?' (play-in)':'');
+    var phase=isNaN(t0)?(ng.pending?'late':'soon'):(now<t0?'soon':now<t0+3*36e5?'live':'late');
+    if(phase==='late'){nx.className='next pend'; nx.innerHTML='Awaiting the result of '+what+' on '+fmt(ng.date)+'. The site checks for new results every 30 minutes during game hours.'}
+    else if(phase==='live'){nx.className='next'; nx.innerHTML='Shield on the line now: '+what+'. The site checks for the result every 30 minutes.'}
     else{var when=isNaN(t0)?fmt(ng.date):new Date(t0).toLocaleString(undefined,{weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})+' your time';
       nx.className='next'; nx.innerHTML='Next defence: '+what+', '+esc(when)+'.'}
     nx.hidden=false;
