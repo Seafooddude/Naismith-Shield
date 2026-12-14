@@ -94,7 +94,9 @@ th button:hover{color:var(--ink)}
 th button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 th button[data-dir]{color:var(--ink)}
 th button[data-dir]::after{margin-left:4px;font-size:9px}
-th button[data-dir="d"]::after{content:"\25BC"} th button[data-dir="a"]::after{content:"\25B2"}
+th button::after{content:"\2195";margin-left:4px;font-size:10px;opacity:0;transition:opacity .1s}
+th button:hover::after,th button:focus-visible::after{opacity:.45}
+th button[data-dir="d"]::after{opacity:1;content:"\25BC"} th button[data-dir="a"]::after{opacity:1;content:"\25B2"}
 td.n,th.n{white-space:nowrap;text-align:right;padding-right:14px}
 td.d{white-space:nowrap}
 td.first{white-space:nowrap}
@@ -116,6 +118,11 @@ select:hover,input:hover{border-color:var(--muted)}
 input[type=checkbox]{accent-color:var(--band);width:16px;height:16px}
 button.btn{font:inherit;font-size:13.5px;font-weight:600;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:7px 14px;cursor:pointer}
 button.btn:hover:not(:disabled){border-color:var(--ink)} button.btn:disabled{opacity:.4;cursor:default}
+.tfilter{display:flex;align-items:center;gap:12px;margin:4px 0 10px;font-size:13px;font-weight:400}
+caption .tfilter{margin:8px 0 2px}
+.tfilter input{width:220px;max-width:100%}
+caption+thead th button,th button{text-align:inherit}
+.pair .tfilter{margin-top:0}
 .pager{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:13.5px;color:var(--muted)}
 #heat{display:block;cursor:pointer}
 .legend{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;font-size:12.5px;color:var(--muted);margin:10px 0 0}
@@ -961,6 +968,68 @@ function buildRules(){
   $('#badgeCode').textContent='<a href="'+base+'/"><img src="'+base+'/badge.svg" alt="Naismith Shield holder" height="24"></a>';
   $('#dataNote').textContent=n0(meta.totalGames)+' games from '+fmt(meta.firstGame)+' to '+fmt(meta.lastGame)+'; '+n0(meta.titleGames)+' of them had the shield on the line. Last rebuilt '+fmt(meta.generated)+'.';
 }
+
+/* ---------- sort and filter for every table ---------- */
+/* Tables built with their own sort buttons (Teams, Every reign) are left alone. Every other table with a header row
+   gets clickable headings; tables with 10 or more rows also get a filter box. Rebuilt tables are picked up again. */
+var MONTHS={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
+function cellKey(td){
+  if(!td)return {t:''};
+  if(td.dataset&&td.dataset.v!==undefined)return {n:+td.dataset.v};
+  var s=(td.textContent||'').trim(), m;
+  if((m=s.match(/^(\d{1,2}) ([A-Z][a-z]{2})(?: (\d{4}))?/))&&MONTHS[m[2]]!==undefined)return {n:Date.UTC(m[3]?+m[3]:2000,MONTHS[m[2]],+m[1])};
+  if((m=s.match(/^(\d{4})-(\d{2})$/)))return {n:+m[1]};
+  if((m=s.match(/^#?([<>]?)(-?[\d,]*\.?\d+)\s*(%|st|nd|rd|th)?/))){var v=parseFloat(m[2].replace(/,/g,'')); if(m[1]==='<')v-=.1; if(m[1]==='>')v+=.1; return {n:v}}
+  if(/^(now|holding)\b/i.test(s))return {n:Infinity};
+  if(s==='-'||s==='')return {n:-Infinity,blank:1};
+  return {t:s.toLowerCase()};
+}
+function enhanceTable(tbl){
+  var head=tbl.tHead, body=tbl.tBodies[0];
+  if(!head||!body||tbl.dataset.plain!==undefined)return;
+  var ths=head.rows[head.rows.length-1].cells;
+  if(!ths.length||head.querySelector('button'))return;
+  var rows=[].slice.call(body.rows);
+  if(rows.length<3||rows[0].cells.length!==ths.length){return}
+  rows.forEach(function(r,i){r._i=i});
+  var state={k:-1,d:1};
+  [].forEach.call(ths,function(th,k){
+    var b=document.createElement('button'); b.type='button'; b.innerHTML=th.innerHTML; th.innerHTML=''; th.appendChild(b);
+    b.onclick=function(){
+      var numeric=rows.some(function(r){var c=cellKey(r.cells[k]); return c.n!==undefined&&!c.blank});
+      if(state.k===k)state.d=-state.d; else{state.k=k; state.d=numeric?-1:1}
+      var keyed=rows.map(function(r){return [cellKey(r.cells[k]),r]});
+      keyed.sort(function(a,b){var x=a[0],y=b[0],c;
+        if(x.n!==undefined&&y.n!==undefined)c=x.n===y.n?0:(x.n<y.n?-1:1);
+        else if(x.n!==undefined)c=-1; else if(y.n!==undefined)c=1; else c=x.t.localeCompare(y.t);
+        return c*state.d||a[1]._i-b[1]._i});
+      keyed.forEach(function(p){body.appendChild(p[1])});
+      [].forEach.call(ths,function(t,j){var bb=t.querySelector('button'); if(j===k){t.setAttribute('aria-sort',state.d<0?'descending':'ascending'); bb.dataset.dir=state.d<0?'d':'a'}else{t.removeAttribute('aria-sort'); delete bb.dataset.dir}});
+    };
+  });
+  /* filter box */
+  /* the box goes under the table's caption if it has one, otherwise just above the table */
+  var box=tbl._box&&tbl._box.isConnected?tbl._box:null;
+  if(rows.length<10){if(box)box.remove();return}
+  if(!box){
+    box=document.createElement('div'); box.className='tfilter';
+    var label=(tbl.caption&&tbl.caption.textContent)||'this table';
+    box.innerHTML='<input type="search" placeholder="Filter rows" aria-label="Filter rows in '+esc(label)+'"><span class="k" aria-live="polite"></span>';
+    if(tbl.caption)tbl.caption.appendChild(box);
+    else{var host=tbl.parentNode.classList.contains('scroll')?tbl.parentNode:tbl; if(host.parentNode.classList.contains('pair'))host.insertBefore(box,tbl); else host.parentNode.insertBefore(box,host)}
+    tbl._box=box;
+  }
+  var inp=box.querySelector('input'), info=box.querySelector('span');
+  function apply(){
+    var q=inp.value.trim().toLowerCase(), shown=0;
+    rows.forEach(function(r){var on=!q||r.textContent.toLowerCase().indexOf(q)>=0; r.hidden=!on; if(on)shown++});
+    info.textContent=q?shown+' of '+rows.length+' rows':'';
+  }
+  inp.oninput=apply; apply();
+}
+function enhanceAll(){document.querySelectorAll('main table').forEach(enhanceTable)}
+var enhTimer=null;
+new MutationObserver(function(){if(enhTimer)return; enhTimer=setTimeout(function(){enhTimer=null; enhanceAll()},30)}).observe(document.querySelector('main'),{childList:true,subtree:true});
 
 /* ---------- boot ---------- */
 var VER='?v='+encodeURIComponent(meta.generated+'-'+meta.titleGames+'-'+meta.reigns);
