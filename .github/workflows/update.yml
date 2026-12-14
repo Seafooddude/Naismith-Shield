@@ -13,6 +13,18 @@ on:
         description: "Publish even if the sanity check fails"
         type: boolean
         default: false
+      alert_preview:
+        description: "Bluesky: draw both posts (morning and change) and attach them to this run, without posting"
+        type: boolean
+        default: false
+      alert_post_now:
+        description: "Bluesky: post the change post for the current holder now (a test)"
+        type: boolean
+        default: false
+      daily_post_now:
+        description: "Bluesky: post today's morning post now"
+        type: boolean
+        default: false
 
 permissions:
   contents: write              # lets the job commit the rebuilt site
@@ -49,7 +61,21 @@ jobs:
           SITE_URL: ${{ vars.SITE_URL }}
           GOOGLE_VERIFICATION: ${{ vars.GOOGLE_VERIFICATION }}
           SHIELD_FORCE: ${{ inputs.force && '1' || '' }}
+          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+          SHIELD_ALERT_PREVIEW: ${{ inputs.alert_preview && '1' || '' }}
+          SHIELD_ALERT_POST_NOW: ${{ inputs.alert_post_now && '1' || '' }}
+          SHIELD_DAILY_POST_NOW: ${{ inputs.daily_post_now && '1' || '' }}
+          BLUESKY_DAILY: ${{ vars.BLUESKY_DAILY }}
+          BLUESKY_MORNING_HOUR_UTC: ${{ vars.BLUESKY_MORNING_HOUR_UTC }}
+          BLUESKY_EVENING_HOUR_UTC: ${{ vars.BLUESKY_EVENING_HOUR_UTC }}
         run: python update.py site
+      - name: Attach the alert preview
+        if: ${{ inputs.alert_preview }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: bluesky-alert-preview
+          path: work/alerts/
       - name: Commit if anything changed
         run: |
           git config user.name "shield-bot"
