@@ -76,3 +76,30 @@ def make_team(path, team_name, colour, alt, headline, stats):
         x += max(d.textlength(value, font=big), d.textlength(label, font=small)) + 70
     strip(d, rgb(alt, c) if alt else c)
     im.save(path, 'PNG')
+
+
+def make_alert(path, holder_name, colour, old_colour, line2, line3, label='The shield has changed hands'):
+    """1200x675 image for a Bluesky or X post: a change of holder, or the daily update (old_colour=None)."""
+    w, h = 1200, 675
+    c = rgb(colour)
+    im = Image.new('RGB', (w, h), NAVY)
+    d = ImageDraw.Draw(im)
+    d.rectangle([0, 0, 28, h], fill=c)
+    crest = Image.open(os.path.join(KIT, 'crest.png')).convert('RGBA').resize((52, 58), Image.LANCZOS)
+    im.paste(crest, (84, 52), crest)
+    d.text((152, 60), 'NAISMITH SHIELD', font=font('BigShoulders-ExtraBold.ttf', 40), fill=WHITE)
+    d.text((84, 168), label, font=font('PublicSans-SemiBold.ttf', 34), fill=GOLD)
+    f = fit(d, holder_name.upper(), 'BigShoulders-ExtraBold.ttf', 176, w - 170)
+    d.text((80, 214), holder_name.upper(), font=f, fill=WHITE)
+    y = 214 + f.size + 28
+    d.text((84, y), line2, font=font('PublicSans-Regular.ttf', 34), fill=WHITE)
+    d.text((84, y + 50), line3, font=font('PublicSans-Regular.ttf', 30), fill=MUTED)
+    # hand-over strip: old holder's colour into the new holder's
+    if old_colour:
+        oc = rgb(old_colour, (107, 118, 137))
+        d.rectangle([84, h - 72, 404, h - 62], fill=oc)
+        d.polygon([(416, h - 77), (440, h - 67), (416, h - 57)], fill=GOLD)
+        d.rectangle([452, h - 72, w - 84, h - 62], fill=c)
+    else:
+        d.rectangle([84, h - 72, w - 84, h - 62], fill=c)
+    im.save(path, 'PNG')

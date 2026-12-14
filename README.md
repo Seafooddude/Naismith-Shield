@@ -35,6 +35,25 @@ The page already has a title, description, icons (a shield crest), a share image
 
 Expect days to a few weeks before the page shows up. The site is one page with tabs, so search engines index it as a single page, and a custom domain helps over time.
 
+## Bluesky posts
+
+The bot posts two kinds of update to Bluesky (`alerts.py`, images drawn by `cards.py`):
+
+- **Every morning**, whatever games are on: who holds the shield, the day of the reign, defences so far, the next defence with the holder's chance of keeping it, and the closest challengers. It goes out on the first run after 20:00 UTC (9am New Zealand summer time, 8am winter). If the shield changed hands overnight (an early US game, for example), the morning post says who the new holder took it from; if the holder is playing at that moment, it says the shield is on the line right now. A morning post more than four hours late (after an outage) is skipped.
+- **In the evening, only if the shield changed hands** since the last change post: the new holder, the score and the reign that ended, with an image in the new holder's colours. It goes out on the first run after 07:00 UTC (8pm New Zealand summer time, 7pm winter), after the last US games of the day. A change that only arrives later than that is posted the next evening, unless it is more than two days old.
+
+To set it up:
+
+1. Create the bot account at bsky.app, then in Bluesky open Settings, Privacy and security, App passwords, and add one.
+2. In this repository open Settings, Secrets and variables, Actions, the **Secrets** tab, and add `BLUESKY_HANDLE` (for example `naismithshield.bsky.social`) and `BLUESKY_APP_PASSWORD`.
+3. The next run records the current reign without a change post, so switching on never posts old news. The morning post starts the next morning.
+
+Run options (Actions, "Run workflow"): "draw both posts ... without posting" attaches the two images and captions to the run as `bluesky-alert-preview` (bottom of the run's summary page); "post today's morning post now" and "post the change post for the current holder now" post straight away, for testing.
+
+Optional repository **variables** (Variables tab): `BLUESKY_MORNING_HOUR_UTC` and `BLUESKY_EVENING_HOUR_UTC` change the times (use an hour from 17 to 23 or 0 to 7, when the workflow runs); `BLUESKY_DAILY` set to `off` stops the morning post.
+
+Posts are recorded in `site/alerts.json`, and the bot's recent posts are checked too, so nothing is posted twice. If posting fails (a wrong password, Bluesky down), the run shows a yellow warning, the site still updates, and the post is tried again on the next run. Delete the two secrets to switch posting off.
+
 ## Things to know
 
 - The fastest routes show, for every team, the fewest games with the shield on the line before it could hold the shield, using the rest of the season's schedule and assuming every result goes its way. It is worked out in `build_chain.py` (`fastest_routes`) on every run, and is empty between the end of the playoffs and the next schedule.

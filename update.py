@@ -608,4 +608,10 @@ elif os.path.exists(sitemap):
 write('status.json', json.dumps(dict(generated=meta['generated'], lastGame=meta['lastGame'], totalGames=meta['totalGames'],
                                      titleGames=meta['titleGames'], reigns=meta['reigns'], holder=holder_label,
                                      holderSince=cur[3], nextGame=ng), indent=1) + '\n')
+# ------------------------------------------------------------------ change alerts (Bluesky)
+import alerts
+alerts.run(dict(out=OUT, work=WORK, cards=cards, today=TODAY, names=names, fran=fran, cur=cur,
+                prev_reign=reigns[-2] if len(reigns) > 1 else None, capture=capture, ng=ng, site=SITE_URL,
+                routes=meta.get('routes') or []))
+
 print('site written to', OUT, '(SITE_URL set)' if SITE_URL else '(no SITE_URL: canonical, share image and sitemap skipped)')
