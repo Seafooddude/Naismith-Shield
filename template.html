@@ -1,108 +1,203 @@
 <title>Naismith Shield: the NBA's lineal title since 1946</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<link rel="preload" href="big-shoulders.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="public-sans.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/* Layout: one plain column, left-aligned, like a stats reference page. Tables carry everything; prose does the talking. */
+/* Naismith Shield. Championship-banner identity: a navy band carries the brand, the current holder
+   and the lineage strip; everything below sits on a plain page and lets the tables do the work.
+   Display: Big Shoulders (arena signage). Text and figures: Public Sans with tabular numbers. */
+@font-face{font-family:"Big Shoulders";src:url(big-shoulders.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Public Sans";src:url(public-sans.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{
-  --bg:#FFFFFF; --ink:#151515; --muted:#686868; --rule:#D6D6D6; --hair:#EBEBEB;
-  --link:#0B57A4; --hl:#FFF0A8; --r0:#ECEFF3; --r1:#0B3C7A; --bad:#A4281C;
-  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --band:#0F1E3A; --band2:#1A2E55; --band3:#25406F; --on-band:#F3F5F9; --on-band-muted:#A9B6CC;
+  --gold:#E0B04A; --gold-deep:#9A7114;
+  --bg:#FFFFFF; --ink:#141C2B; --muted:#5B6678; --rule:#D9DFE7; --hair:#ECEFF4; --rowhover:#F4F6FA;
+  --link:#1F4C9A; --hl:#FBF2D6; --r0:#EBEEF3; --r1:#0F1E3A; --bad:#A4281C;
+  --display:"Big Shoulders","Arial Narrow",Impact,sans-serif;
+  --sans:"Public Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#121212; --ink:#E6E6E6; --muted:#9B9B9B; --rule:#383838; --hair:#232323;
-  --link:#7DB2FF; --hl:#3A330C; --r0:#1F252D; --r1:#7DB2FF; --bad:#F08A7E; color-scheme:dark}}
+  --band:#08101F; --band2:#14233F; --band3:#1E345C;
+  --bg:#0C1527; --ink:#E6EBF2; --muted:#93A0B5; --rule:#26375A; --hair:#18263F; --rowhover:#111D34;
+  --link:#9DBBF2; --hl:#2E2710; --r0:#16233C; --r1:#E0B04A; --bad:#F08A7E; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#121212; --ink:#E6E6E6; --muted:#9B9B9B; --rule:#383838; --hair:#232323;
-  --link:#7DB2FF; --hl:#3A330C; --r0:#1F252D; --r1:#7DB2FF; --bad:#F08A7E; color-scheme:dark}
+  --band:#08101F; --band2:#14233F; --band3:#1E345C;
+  --bg:#0C1527; --ink:#E6EBF2; --muted:#93A0B5; --rule:#26375A; --hair:#18263F; --rowhover:#111D34;
+  --link:#9DBBF2; --hl:#2E2710; --r0:#16233C; --r1:#E0B04A; --bad:#F08A7E; color-scheme:dark}
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
-.wrap{max-width:940px;margin:0 auto}
-h1{font-size:30px;line-height:1.1;margin:30px 0 6px;font-weight:700;letter-spacing:-.01em}
-h2{font-size:19px;margin:38px 0 8px;font-weight:700;padding-top:14px;border-top:1px solid var(--rule)}
-h2:first-child{margin-top:8px}
-h3{font-size:14px;margin:0 0 6px;font-weight:600}
-p{margin:0 0 10px;max-width:70ch}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+p{margin:0 0 10px;max-width:68ch}
 a{color:var(--link)}
-.muted{color:var(--muted)} .small{font-size:13px}
-nav{margin:14px 0 6px;display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px}
-nav a{color:var(--ink);text-decoration:none;padding:2px 0;border-bottom:2px solid transparent}
-nav a:hover{border-bottom-color:var(--rule)}
-nav a[aria-current="page"]{font-weight:600;border-bottom-color:var(--ink)}
-a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.muted{color:var(--muted)} .small{font-size:13.5px}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:2px}
+
+/* ---------- band ---------- */
+.band{background:var(--band);color:var(--on-band)}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0 0}
+.mark{display:inline-flex;align-items:center;gap:12px;color:var(--on-band);text-decoration:none}
+.mark svg{width:34px;height:38px;flex:none}
+.mark span{font:800 26px/1 var(--display);letter-spacing:.02em;text-transform:uppercase}
+.brand .asof{font-size:13px;color:var(--on-band-muted);margin:0;text-align:right}
+.tagline{color:var(--on-band-muted);font-size:15px;margin:10px 0 0;max-width:60ch}
+#hero{padding:34px 0 8px}
+.now{margin:0;font-size:19px;line-height:1.4;color:var(--on-band-muted);max-width:none}
+.now a{color:inherit;text-decoration:none}
+.now b{display:block;color:var(--on-band);font:800 clamp(54px,10.5vw,124px)/.86 var(--display);text-transform:uppercase;letter-spacing:.005em;margin:0 0 14px}
+.now a:hover b{color:var(--gold)}
+dl.stats{display:flex;flex-wrap:wrap;gap:12px 40px;margin:22px 0 18px}
+dl.stats div{display:flex;flex-direction:column-reverse}
+dl.stats dt{font-size:13px;color:var(--muted)}
+dl.stats dd{margin:0;font:700 38px/1 var(--display);letter-spacing:.01em}
+.band dl.stats dt{color:var(--on-band-muted)}
+.band dl.stats dd{color:var(--on-band)}
+#nowMore{color:var(--on-band);font-size:16px;max-width:62ch}
+.next{margin:12px 0 0;padding:10px 14px;background:var(--band2);border-left:3px solid var(--gold);color:var(--on-band);font-size:14.5px;max-width:62ch}
+.next.pend{border-left-color:var(--on-band-muted);color:var(--on-band-muted)}
+
+/* lineage strip: the last holders in order, each as wide as its reign was long */
+.lineage{margin:30px 0 0}
+.chain{display:flex;gap:3px;list-style:none;margin:0;padding:0;height:58px}
+.chain li{flex:1 1 0;min-width:76px;display:flex}
+.chain a{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;padding:6px 8px;background:var(--band2);color:var(--on-band);text-decoration:none;font-size:12.5px;line-height:1.25;overflow:hidden;white-space:nowrap}
+.chain li:nth-child(even) a{background:var(--band3)}
+.chain a:hover{outline:1px solid var(--on-band-muted);outline-offset:-1px}
+.chain .nm{font-weight:600;overflow:hidden;text-overflow:ellipsis}
+.chain .dy{color:var(--on-band-muted);overflow:hidden;text-overflow:ellipsis}
+.chain li.cur a{background:var(--gold);color:#1A1405}
+.chain li.cur .dy{color:#4A3A10}
+.lineage figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;font-size:12.5px;color:var(--on-band-muted);margin-top:8px}
+
+/* tabs sit on the band's bottom edge; the active one opens into the page */
+.tabs{display:flex;gap:2px;margin-top:30px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;color:var(--on-band-muted);text-decoration:none;font-size:14.5px;font-weight:600;padding:11px 16px 12px;border-radius:6px 6px 0 0}
+.tabs a:hover{color:var(--on-band);background:var(--band2)}
+.tabs a[aria-current="page"]{background:var(--bg);color:var(--ink)}
+.tabs a:focus-visible{outline-offset:-3px}
+
+/* ---------- page ---------- */
+main{padding-top:8px;padding-bottom:72px}
+h2{font:800 34px/1.05 var(--display);text-transform:uppercase;letter-spacing:.01em;margin:52px 0 12px}
+section.panel>h2:first-child{margin-top:36px}
+h2:focus{outline:none}
+h3{font-size:15px;margin:0 0 8px;font-weight:700}
+.lede{color:var(--muted);font-size:14.5px;margin-bottom:16px}
 section.panel{display:none} section.panel.on{display:block}
-.now{font-size:24px;line-height:1.3;margin:0 0 8px;max-width:30em}
 .scroll{overflow-x:auto;max-width:100%}
-table{border-collapse:collapse;width:100%;font-size:13.5px}
-th,td{text-align:left;padding:5px 12px 5px 0;border-bottom:1px solid var(--hair);vertical-align:top}
-th{font-weight:600;font-size:12.5px;color:var(--muted);white-space:nowrap;border-bottom:1px solid var(--ink);padding-top:4px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 14px 8px 0;border-bottom:1px solid var(--hair);vertical-align:top}
+th{font-weight:600;font-size:12.5px;color:var(--muted);white-space:nowrap;border-bottom:2px solid var(--ink);padding-top:4px;padding-bottom:7px}
 th button{all:unset;cursor:pointer;color:inherit;font-weight:inherit}
-th button:hover{color:var(--ink);text-decoration:underline}
+th button:hover{color:var(--ink)}
+th button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 th button[data-dir]{color:var(--ink)}
 th button[data-dir]::after{margin-left:4px;font-size:9px}
 th button[data-dir="d"]::after{content:"\25BC"} th button[data-dir="a"]::after{content:"\25B2"}
-td.n,th.n{white-space:nowrap;text-align:right;font-family:var(--mono);font-size:12.5px;padding-right:14px}
-th.n{font-family:var(--sans);font-size:12.5px}
-td.d{font-family:var(--mono);font-size:12.5px;white-space:nowrap}
+td.n,th.n{white-space:nowrap;text-align:right;padding-right:14px}
+td.d{white-space:nowrap}
 td.first{white-space:nowrap}
-tbody tr:hover td{background:var(--hair)}
+tbody tr:hover td{background:var(--rowhover)}
 tr.cur td{background:var(--hl)}
-.k{color:var(--muted);font-size:12px}
-caption{caption-side:top;text-align:left;font-weight:600;font-size:14px;padding:0 0 6px}
-.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px 36px;margin:10px 0}
-dl.facts{margin:8px 0;max-width:72ch}
-dl.facts dt{font-weight:600;margin-top:10px} dl.facts dd{margin:0;color:var(--ink)}
-.controls{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:end;margin:8px 0 12px;font-size:13px}
-.controls label{display:flex;flex-direction:column;gap:2px;color:var(--muted)}
-.controls label.inline{flex-direction:row;align-items:center;gap:6px}
-select,input[type=search],input[type=number]{font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:2px;padding:5px 7px;min-width:0}
-button.btn{font:inherit;font-size:13px;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:2px;padding:4px 12px;cursor:pointer}
+tr.cur td:first-child{box-shadow:inset 3px 0 0 var(--gold)}
+.k{color:var(--muted);font-size:12.5px}
+caption{caption-side:top;text-align:left;font-weight:700;font-size:15px;padding:0 0 8px}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:28px 48px;margin:10px 0}
+dl.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px 40px;margin:28px 0 0}
+dl.facts div{border-top:2px solid var(--ink);padding-top:10px}
+dl.facts dt{font:800 20px/1.1 var(--display);text-transform:uppercase;letter-spacing:.02em;margin:0 0 6px}
+dl.facts dd{margin:0;color:var(--ink);font-size:14.5px}
+.controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:end;margin:8px 0 16px;font-size:13px}
+.controls label{display:flex;flex-direction:column;gap:4px;color:var(--muted);font-weight:600}
+.controls label.inline{flex-direction:row;align-items:center;gap:8px;font-weight:400;color:var(--ink)}
+select,input[type=search],input[type=number]{font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:7px 10px;min-width:0;height:38px}
+select:hover,input:hover{border-color:var(--muted)}
+input[type=checkbox]{accent-color:var(--band);width:16px;height:16px}
+button.btn{font:inherit;font-size:13.5px;font-weight:600;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:7px 14px;cursor:pointer}
 button.btn:hover:not(:disabled){border-color:var(--ink)} button.btn:disabled{opacity:.4;cursor:default}
-.pager{display:flex;gap:10px;align-items:center;margin-top:10px;font-size:13px;color:var(--muted)}
-#heat{display:block}
-.legend{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;font-size:12.5px;color:var(--muted);margin:8px 0 0}
-.legend span{display:inline-flex;align-items:center;gap:5px}
-.legend i{display:inline-block;width:14px;height:14px}
-.tip{position:fixed;z-index:20;pointer-events:none;background:var(--bg);color:var(--ink);border:1px solid var(--ink);font-size:12.5px;padding:5px 8px;max-width:240px;display:none;line-height:1.4}
+.pager{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:13.5px;color:var(--muted)}
+#heat{display:block;cursor:pointer}
+.legend{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;font-size:12.5px;color:var(--muted);margin:10px 0 0}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:2px}
+.tip{position:fixed;z-index:20;pointer-events:none;background:#0F1E3A;color:#F3F5F9;font-size:12.5px;padding:7px 10px;border-radius:6px;max-width:250px;display:none;line-height:1.45;box-shadow:0 6px 20px rgba(8,16,31,.25)}
 svg text{fill:var(--muted);font:11px var(--sans)} svg .bar-r{fill:var(--r1)} svg .grid{stroke:var(--rule);stroke-width:1}
 #loading{padding:30px 0;color:var(--muted)}
 #loading:empty{display:none}
 .yes{font-weight:600} .no{color:var(--muted)}
-td a,.now a,caption a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rule)}
-td a:hover,.now a:hover{border-bottom-color:currentColor}
-h2:focus{outline:none}
-dl.stats{display:flex;flex-wrap:wrap;gap:10px 34px;margin:12px 0 14px}
-dl.stats div{display:flex;flex-direction:column-reverse}
-dl.stats dt{font-size:12.5px;color:var(--muted)}
-dl.stats dd{margin:0;font:500 24px/1.15 var(--mono)}
-.next{border-left:3px solid var(--r1);padding:2px 0 2px 10px;max-width:70ch}
-.next.pend{border-left-color:var(--muted)}
-.tall{max-height:520px;overflow-y:auto}
+td a,caption a,dd a,.lede a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rule)}
+td a:hover,dd a:hover,.lede a:hover{border-bottom-color:currentColor}
+.back{display:inline-block;margin-top:30px;font-size:14px;font-weight:600;text-decoration:none}
+.back:hover{text-decoration:underline}
+#tmName{margin-top:8px}
+.tall{max-height:560px;overflow-y:auto}
 .tall thead th{position:sticky;top:0;background:var(--bg)}
-#heat{cursor:pointer}
-@media (max-width:600px){h1{font-size:26px}.now{font-size:20px}.hide-sm{display:none}.scroll td{white-space:nowrap}dl.stats{gap:8px 22px}dl.stats dd{font-size:20px}}
+.rules p{font-size:15.5px;line-height:1.65}
+.rules h3{margin-top:26px;font-size:16px}
+
+/* ---------- footer ---------- */
+.foot{background:var(--band);color:var(--on-band-muted);font-size:13.5px;padding:34px 0 40px}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px 40px;align-items:flex-start}
+.foot p{margin:0 0 6px;max-width:62ch}
+.foot a{color:var(--on-band)}
+.foot .mark span{font-size:20px}
+.foot .mark svg{width:24px;height:27px}
+.foot nav{display:flex;gap:20px;flex-wrap:wrap}
+
+@media (max-width:640px){
+  body{font-size:14.5px}
+  .brand{padding-top:16px} .brand .asof{display:none}
+  .mark span{font-size:22px}
+  #hero{padding-top:26px}
+  .now{font-size:16px}
+  dl.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px} dl.stats dd{font-size:30px}
+  .chain{height:52px}
+  .tabs{margin-top:24px;margin-left:-20px;margin-right:-20px;padding:0 12px}
+  .tabs a{padding:10px 12px 11px;font-size:14px}
+  h2{font-size:28px;margin-top:40px}
+  .hide-sm{display:none}.scroll td{white-space:nowrap}
+}
+@media (prefers-reduced-motion:no-preference){
+  .now b{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
+  .chain li{animation:grow .5s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes rise{from{opacity:0;transform:translateY(10px)}}
+  @keyframes grow{from{opacity:0;transform:scaleY(.4);transform-origin:bottom}}
+}
 </style>
 
+<header class="band">
 <div class="wrap">
-<h1>Naismith Shield</h1>
-<p class="muted" style="margin-bottom:0">The NBA's lineal title. Whoever beats the shield holder takes the shield. It started with the first game in league history, 1 November 1946. <span id="asof">__ASOF__</span></p>
-<nav aria-label="Sections">
-  <a href="#overview">Overview</a><a href="#teams">Teams</a><a href="#reigns">Every reign</a><a href="#seasons">Seasons</a><a href="#versus">Head to head</a><a href="#rules">Rules and data</a>
-</nav>
+  <div class="brand">
+    <a class="mark" href="#overview" aria-label="Naismith Shield home"><svg viewBox="0 0 64 72" aria-hidden="true"><defs><clipPath id="crestClip"><path d="M32 6 56 14V34C56 50 46 60 32 66 18 60 8 50 8 34V14Z"/></clipPath></defs><path d="M32 3 59 12V34C59 52 47 63 32 69 17 63 5 52 5 34V12Z" fill="#E0B04A"/><path d="M32 6 56 14V34C56 50 46 60 32 66 18 60 8 50 8 34V14Z" fill="#1A2E55"/><g clip-path="url(#crestClip)" fill="none" stroke="#E0B04A" stroke-width="3" stroke-linecap="round"><path d="M32 4V70"/><path d="M4 36H60"/><path d="M14 10C25 20 25 50 14 62"/><path d="M50 10C39 20 39 50 50 62"/></g></svg><span>Naismith Shield</span></a>
+    <p class="asof" id="asof">__ASOF__</p>
+  </div>
+  <p class="tagline">The NBA's lineal title. Beat the holder and the shield is yours. One unbroken line of holders since the league's first game on 1 November 1946.</p>
+
+  <div id="hero">
+    <p class="now" id="now">__NOW__</p>
+    <dl class="stats" id="nowStats">__NOWSTATS__</dl>
+    <p id="nowMore">__NOWMORE__</p>
+    <p class="next" id="nextGame"__NEXTHIDDEN__>__NEXT__</p>
+    <figure class="lineage" id="lineage" hidden>
+      <ol class="chain" id="chain" aria-label="Recent shield holders, oldest first"></ol>
+      <figcaption><span id="chainCap">The latest holders, oldest first. Wider blocks mean longer reigns.</span><span id="chainSpan"></span></figcaption>
+    </figure>
+  </div>
+
+  <nav class="tabs" aria-label="Sections">
+    <a href="#overview">Overview</a><a href="#teams">Teams</a><a href="#reigns">Every reign</a><a href="#seasons">Seasons</a><a href="#versus">Head to head</a><a href="#rules">How it works</a>
+  </nav>
+</div>
+</header>
+
+<main class="wrap">
 <div id="loading" role="status">Loading the results...</div>
 
 <section class="panel on" id="p-overview">
-  <h2 tabindex="-1">Who has it now</h2>
-  <p class="now" id="now">__NOW__</p>
-  <dl class="stats" id="nowStats">__NOWSTATS__</dl>
-  <p id="nowMore">__NOWMORE__</p>
-  <p class="next" id="nextGame"__NEXTHIDDEN__>__NEXT__</p>
+  <h2 tabindex="-1">The current reign</h2>
   <div id="reignLogWrap" hidden>
-    <h3 style="margin-top:18px">This reign, game by game</h3>
     <div class="scroll"><table id="reignLog"></table></div>
   </div>
-  <h3 style="margin-top:18px">Recent holders</h3>
+  <h3 style="margin-top:32px">Recent holders</h3>
   <div class="scroll"><table id="recent">__RECENT__</table></div>
 
   <h2>Records</h2>
@@ -113,25 +208,25 @@ dl.stats dd{margin:0;font:500 24px/1.15 var(--mono)}
   <dl class="facts" id="facts"></dl>
 
   <h2>Every team, every season</h2>
-  <p class="small muted">One row per franchise, ordered by total days with the shield. One column per season, 1946-47 at the left. Hover a square for the numbers, click a row for that franchise. The Teams and Seasons pages hold the same data as tables.</p>
+  <p class="lede">One row per franchise, most days with the shield at the top. One column per season, from 1946-47 on the left. Hover a square for the numbers, or click a row to open that franchise.</p>
   <div class="scroll"><canvas id="heat" role="img" aria-label="Grid of days holding the shield by franchise and season. The Teams and Seasons pages have the same data as tables."></canvas></div>
   <div class="legend" id="legend"></div>
 </section>
 
 <section class="panel" id="p-teams" hidden>
   <h2 tabindex="-1">Teams</h2>
-  <p class="small muted">Click a heading to sort, or a franchise for its full shield history. "Held %" is how often the team won while holding the shield. A franchise keeps its history across moves and renames.</p>
+  <p class="lede">Click a heading to sort, or a franchise for its full shield history. "Held %" is how often the team won while holding the shield. Franchises keep their history through moves and renames.</p>
   <div class="controls"><label class="inline"><input type="checkbox" id="showDefunct"> Include defunct franchises</label></div>
   <div class="scroll"><table id="teamTable"></table></div>
 </section>
 
 <section class="panel" id="p-reigns" hidden>
   <h2 tabindex="-1">Every reign</h2>
-  <p class="small muted">One row each time a team took the shield, from reign 1 (Knicks, 1 Nov 1946) to the present. Teams are named as they were at the time.</p>
+  <p class="lede">One row each time a team took the shield, from reign 1 (Knicks, 1 Nov 1946) to today. Teams are named as they were at the time.</p>
   <div class="controls">
     <label>Franchise<select id="fTeam"></select></label>
     <label>Search names<input type="search" id="fQ" placeholder="e.g. SuperSonics"></label>
-    <label>Min. defences<input type="number" id="fDef" min="0" value="0" style="width:80px"></label>
+    <label>Min. defences<input type="number" id="fDef" min="0" value="0" style="width:90px"></label>
     <label>From season<select id="fFrom"></select></label>
     <label>To<select id="fTo"></select></label>
   </div>
@@ -141,48 +236,58 @@ dl.stats dd{margin:0;font:500 24px/1.15 var(--mono)}
 
 <section class="panel" id="p-seasons" hidden>
   <h2 tabindex="-1">Seasons</h2>
-  <p class="small muted" id="seasonNote"></p>
-  <h3 style="margin-top:14px">Shield changes per season</h3>
+  <p class="lede" id="seasonNote"></p>
+  <h3 style="margin-top:18px">Shield changes per season</h3>
   <div class="scroll"><svg id="chgChart" role="img" aria-label="Bar chart of shield changes per season"></svg></div>
-  <div class="scroll" style="margin-top:18px"><table id="seasonTable"></table></div>
+  <div class="scroll" style="margin-top:28px"><table id="seasonTable"></table></div>
 </section>
 
 <section class="panel" id="p-versus" hidden>
   <h2 tabindex="-1">Head to head</h2>
-  <p class="small muted">Only games with the shield on the line, meaning one of the two teams held it going in.</p>
+  <p class="lede">Only games with the shield on the line, meaning one of the two teams held it going in.</p>
   <div class="controls"><label>Team A<select id="vA"></select></label><label>Team B<select id="vB"></select></label></div>
   <p id="vsText"></p>
-  <div class="scroll" style="max-height:460px;overflow-y:auto"><table id="vsTable"></table></div>
+  <div class="scroll tall" style="max-height:480px"><table id="vsTable"></table></div>
 </section>
 
 <section class="panel" id="p-team" hidden>
-  <p class="small" style="margin-top:14px"><a href="#teams">All teams</a></p>
-  <h2 tabindex="-1" id="tmName" style="margin-top:6px">Franchise</h2>
-  <div class="controls"><label>Franchise<select id="tmSel"></select></label></div>
+  <a class="back" href="#teams">All teams</a>
+  <h2 tabindex="-1" id="tmName">Franchise</h2>
+  <div class="controls"><label>Switch franchise<select id="tmSel"></select></label></div>
   <p id="tmIntro"></p>
   <dl class="stats" id="tmStats"></dl>
-  <h3 style="margin-top:18px">Days with the shield, season by season</h3>
+  <h3 style="margin-top:24px">Days with the shield, season by season</h3>
   <div class="scroll"><svg id="tmChart" role="img"></svg></div>
-  <div class="pair" style="margin-top:18px">
+  <div class="pair" style="margin-top:28px">
     <div class="scroll"><table id="tmFrom"></table></div>
     <div class="scroll"><table id="tmTo"></table></div>
   </div>
-  <h3 style="margin-top:18px" id="tmReignsHead">Every reign</h3>
+  <h3 style="margin-top:28px" id="tmReignsHead">Every reign</h3>
   <div class="scroll tall"><table id="tmReigns"></table></div>
 </section>
 
-<section class="panel" id="p-rules" hidden>
-  <h2 tabindex="-1">Rules and data</h2>
+<section class="panel rules" id="p-rules" hidden>
+  <h2 tabindex="-1">How it works</h2>
   <p>Named for James Naismith, who invented basketball. The first game ever played, the New York Knicks over the Toronto Huskies 68-66 on 1 November 1946, made the Knicks the first holder. After that, whoever beats the holder takes the shield. A team keeps it through the offseason.</p>
   <p>Counted: regular season, play-in, playoffs and NBA Cup games. Not counted: preseason, Summer League and All-Star exhibitions.</p>
   <p>Franchises keep their history through moves and renames (Minneapolis Lakers, Philadelphia Warriors and so on). The original Charlotte Hornets (1988-2002) are credited to today's Charlotte franchise, as the NBA does.</p>
-  <h3 style="margin-top:18px">The 1947 vacancy</h3>
+  <h3>The 1947 vacancy</h3>
   <p id="vacNote"></p>
-  <h3 style="margin-top:18px">Data</h3>
+  <h3>Data</h3>
   <p>1946-47 to 2014-15 comes from FiveThirtyEight's NBA game history, with ABA games removed. 2015-16 onward comes from ESPN schedule data published by sportsdataverse. Winners are taken from the final scores. Dates are US local dates, so an evening game in America lands a day later in New Zealand. The site rebuilds once a day. If the result of a holder's game is not in the source yet, the chain stops just before that game until the result arrives.</p>
   <p class="muted" id="dataNote"></p>
 </section>
+</main>
+
+<footer class="foot">
+<div class="wrap">
+  <div>
+    <a class="mark" href="#overview" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 64 72"><path d="M32 3 59 12V34C59 52 47 63 32 69 17 63 5 52 5 34V12Z" fill="#E0B04A"/><path d="M32 6 56 14V34C56 50 46 60 32 66 18 60 8 50 8 34V14Z" fill="#1A2E55"/><g clip-path="url(#crestClip)" fill="none" stroke="#E0B04A" stroke-width="3" stroke-linecap="round"><path d="M32 4V70"/><path d="M4 36H60"/><path d="M14 10C25 20 25 50 14 62"/><path d="M50 10C39 20 39 50 50 62"/></g></svg><span>Naismith Shield</span></a>
+    <p style="margin-top:12px">An independent project, not affiliated with the NBA or its teams. Results from FiveThirtyEight (1946-2015) and ESPN via sportsdataverse (2015 onward), rebuilt every day.</p>
+  </div>
+  <nav aria-label="Footer"><a href="#rules">How it works</a><a href="https://github.com/Seafooddude/Naismith-Shield">Source code</a></nav>
 </div>
+</footer>
 <div class="tip" id="tip"></div>
 
 <script id="meta" type="application/json">__META__</script>
@@ -232,7 +337,7 @@ function derive(){
 
 /* ---------- routing ---------- */
 var TABS=['overview','teams','reigns','seasons','versus','rules'], built={}, firstRoute=true;
-var TITLES={overview:'',teams:'Teams',reigns:'Every reign',seasons:'Seasons',versus:'Head to head',rules:'Rules and data'};
+var TITLES={overview:'',teams:'Teams',reigns:'Every reign',seasons:'Seasons',versus:'Head to head',rules:'How it works'};
 var BASE_TITLE=document.title;
 function route(){
   var h=decodeURIComponent((location.hash||'#overview').slice(1)), team=-1, panel;
@@ -246,6 +351,8 @@ function route(){
     if(!built[panel]){built[panel]=1; ({overview:buildOverview,teams:buildTeams,reigns:buildReigns,seasons:buildSeasons,versus:buildVersus,rules:buildRules})[panel]()}
     document.title=TITLES[panel]?TITLES[panel]+' | Naismith Shield':BASE_TITLE;
   }
+  $('#hero').hidden=panel!=='overview';
+  if(panel==='overview')drawChain();
   if(panel==='overview')drawHeat();
   if(!firstRoute){var hd=$('#p-'+panel+' h2'); if(hd){hd.focus({preventScroll:true}); window.scrollTo(0,0)}}
   firstRoute=false;
@@ -289,6 +396,7 @@ function buildOverview(){
       return '<tr><td class="d">'+fmt(g[0])+'</td><td class="hide-sm">'+KINDS[g[2]]+'</td><td>'+esc(w)+' beat '+esc(l)+(took?' <span class="k">took the shield</span>':'')+'</td><td class="n">'+ws+'-'+ls+'</td></tr>'}).join('')+'</tbody>';
     $('#reignLogWrap').hidden=false;
   }
+  drawChain();
   $('#recent').innerHTML=REIGN_HEAD+'<tbody>'+R.slice(-10).reverse().map(reignRow).join('')+'</tbody>';
 
   function rec(el,cap,rows,col,colName){
@@ -309,8 +417,23 @@ function buildOverview(){
     ['Most time with the shield',tlink(topT.i,lab(topT.i))+', '+n0(topT.days)+' days across '+n0(topT.reigns)+' reigns. The '+tlink(mostR.i,lab(mostR.i))+' have won it the most times, '+n0(mostR.reigns)+'.'],
     ['Longest wait',tlink(drought.i,lab(drought.i))+' have not held the shield since '+fmt(drought.last)+'.'],
     ['Shield and trophy','The Finals winner also finished the season holding the shield in '+matched+' of '+done.length+' completed seasons.']];
-  $('#facts').innerHTML=items.map(function(x){return '<dt>'+x[0]+'</dt><dd>'+x[1]+'</dd>'}).join('');
+  $('#facts').innerHTML=items.map(function(x){return '<div><dt>'+x[0]+'</dt><dd>'+x[1]+'</dd></div>'}).join('');
 }
+
+/* ---------- lineage strip ---------- */
+var chainN=0;
+function drawChain(){
+  var w=$('#hero').clientWidth; if(!w)return; var n=Math.max(3,Math.min(12,Math.floor((w+3)/88))); if(n===chainN)return; chainN=n;
+  var rs=R.slice(-n);
+  $('#chain').innerHTML=rs.map(function(r){
+    var d=r[5], nm=NAMES[r[2]], short=nm.replace(/ \(.*\)/,'').split(' ').slice(-1)[0];
+    if(short==='Blazers')short='Trail Blazers';
+    var span=fmt(r[3])+(r[4]?' to '+fmt(r[4]):' to now');
+    return '<li class="'+(r[13]?'cur':'')+'" style="flex-grow:'+Math.max(1,Math.sqrt(d)).toFixed(2)+'"><a href="#team-'+encodeURIComponent(F[r[1]].id)+'" title="'+esc(nm+', '+span+', '+plural(d,'day'))+'" aria-label="'+esc(nm+', '+span+', '+plural(d,'day')+', '+plural(r[6],'defence'))+'"><span class="nm">'+esc(short)+'</span><span class="dy">'+plural(d,'day')+'</span></a></li>'}).join('');
+  $('#chainSpan').textContent=fmt(rs[0][3])+' to today';
+  $('#lineage').hidden=false;
+}
+window.addEventListener('resize',function(){if(R.length)drawChain()});
 
 /* ---------- heatmap ---------- */
 var heat=null, STEPS=[[0,0],[1,.25],[31,.5],[91,.75],[181,1]], STEPNAME=['0 days','1 to 30','31 to 90','91 to 180','181 or more'];
@@ -335,7 +458,7 @@ function drawHeat(){
   var labelW=158, cw=9, rh=14, top=20, nS=S.length, W=labelW+nS*cw+2, H=top+heat.order.length*rh+2, dpr=window.devicePixelRatio||1;
   cv.width=W*dpr; cv.height=H*dpr; cv.style.width=W+'px'; cv.style.height=H+'px';
   var x=cv.getContext('2d'); x.setTransform(dpr,0,0,dpr,0,0); x.clearRect(0,0,W,H);
-  x.font='12px "IBM Plex Sans", system-ui, sans-serif'; x.textBaseline='middle';
+  x.font='12px "Public Sans", system-ui, sans-serif'; x.textBaseline='middle';
   heat.order.forEach(function(f,ri){
     x.fillStyle=muted; x.textAlign='right'; x.fillText(lab(f).replace(/ \(.*\)/,''),labelW-8,top+ri*rh+rh/2);
     for(var s=0;s<nS;s++){x.fillStyle=cols[stepIdx(heat.rowsD[f][s])]; x.fillRect(labelW+s*cw,top+ri*rh,cw-1,rh-1)}
@@ -502,7 +625,7 @@ function buildRules(){
 /* ---------- boot ---------- */
 var VER='?v='+encodeURIComponent(meta.generated+'-'+meta.titleGames+'-'+meta.reigns);
 function lines(url){return fetch(url+VER).then(function(r){if(!r.ok)throw new Error(url+' '+r.status);return r.json()})}
-$('#asof').textContent='Includes games through '+fmt(meta.lastGame)+'.';
+$('#asof').textContent='Results through '+fmt(meta.lastGame);
 Promise.all([lines('reigns.json'),lines('games.json')]).then(function(a){
   R=a[0]; G=a[1]; derive();
   $('#loading').textContent=''; $('#loading').hidden=true; route();

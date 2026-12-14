@@ -262,7 +262,7 @@ body_start = template.index('</style>') + len('</style>')
 template_head, template_body = template[:body_start], template[body_start:]
 subs = {'__META__': script_json(M), '__NOW__': now_html, '__NOWSTATS__': stats_html, '__NOWMORE__': more,
         '__NEXT__': next_html, '__NEXTHIDDEN__': next_hidden, '__RECENT__': recent,
-        '__ASOF__': f"Includes games through {fmt(meta['lastGame'])}."}
+        '__ASOF__': f"Results through {fmt(meta['lastGame'])}"}
 for token in subs:
     assert template_body.count(token) == 1, token
 # one pass, so text inside one substituted value can never be mistaken for another token
@@ -275,13 +275,13 @@ seo = [
     '<meta charset="utf-8">',
     '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">',
     f'<meta name="description" content="{esc(desc)}">',
-    '<meta name="theme-color" content="#0B3C7A">',
+    '<meta name="theme-color" content="#0F1E3A">',
     '<link rel="icon" href="/favicon.svg" type="image/svg+xml">',
     '<link rel="icon" href="/favicon.ico" sizes="48x48">',
     '<link rel="apple-touch-icon" href="/apple-touch-icon.png">',
     '<meta property="og:type" content="website">',
     '<meta property="og:site_name" content="Naismith Shield">',
-    '<meta property="og:title" content="Naismith Shield">',
+    '<meta property="og:title" content="Naismith Shield: the NBA\'s lineal title since 1946">',
     f'<meta property="og:description" content="{esc(desc)}">',
 ]
 if SITE_URL:

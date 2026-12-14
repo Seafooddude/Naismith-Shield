@@ -24,7 +24,7 @@ If the repository is private, Cloudflare asks you to authorise its GitHub app fo
 
 ## Make it searchable
 
-The page already has a title, description, icons (a basketball), a share image and a pre-rendered headline, so search engines can read it without running any code. Two more steps make it fully findable:
+The page already has a title, description, icons (a shield crest), a share image and a pre-rendered headline, so search engines can read it without running any code. Two more steps make it fully findable:
 
 1. **Tell it its own address.** On GitHub open Settings, then Secrets and variables, then Actions, then the Variables tab, and add a repository variable named `SITE_URL` with your live address and no trailing slash (for example `https://naismith-shield.pages.dev`). Run the workflow again. This switches on the canonical link, the share image for link previews, `sitemap.xml` and the sitemap line in `robots.txt`.
 2. **Register with Google.** In Google Search Console add a "URL prefix" property for the same address. Choose the "HTML tag" verification method, copy only the long code from `content="..."`, and save it as a second repository variable named `GOOGLE_VERIFICATION`. Run the workflow again, go back to Search Console and click Verify, then open Sitemaps and submit `sitemap.xml`. Bing can import the same site from Search Console.
@@ -32,6 +32,8 @@ The page already has a title, description, icons (a basketball), a share image a
 Expect days to a few weeks before the page shows up. The site is one page with tabs, so search engines index it as a single page, and a custom domain helps over time.
 
 ## Things to know
+
+- The fonts (Big Shoulders and Public Sans, both under the SIL Open Font License) are served from `assets/` with the rest of the site, so the page makes no requests to other sites. The crest, icons and share image are in `assets/` too.
 
 - The results source trails real games by up to about a day, so the site usually shows games through yesterday (US Eastern time, whatever clock the build runs on). If the result of a holder's game is not in the source yet, the chain stops just before that game and the page says it is awaiting that result; the next run picks it up.
 - Before publishing, `update.py` checks the new build: the chain must start with the Knicks in 1946 and join up reign to reign, game counts must not drop below the live site's (`site/status.json`), and no game may be three or more days overdue without a result (a sign the source has stalled). If a check fails the run stops with an error, nothing is committed and the previous site stays live. GitHub emails you about the failed run. If you are sure the new data is right (say the source corrected a result), run the workflow by hand with "Publish even if the sanity check fails" ticked, or locally set `SHIELD_FORCE=1`.
