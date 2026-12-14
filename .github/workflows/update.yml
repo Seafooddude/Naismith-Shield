@@ -69,6 +69,7 @@ jobs:
           BLUESKY_DAILY: ${{ vars.BLUESKY_DAILY }}
           BLUESKY_MORNING_HOUR_UTC: ${{ vars.BLUESKY_MORNING_HOUR_UTC }}
           BLUESKY_EVENING_HOUR_UTC: ${{ vars.BLUESKY_EVENING_HOUR_UTC }}
+          BLUESKY_CHANGE_TIMING: ${{ vars.BLUESKY_CHANGE_TIMING }}
         run: python update.py site
       - name: Attach the alert preview
         if: ${{ inputs.alert_preview }}
