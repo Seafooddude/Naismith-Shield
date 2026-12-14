@@ -2,11 +2,16 @@ name: Update shield site
 
 on:
   schedule:
-    - cron: "0 20 * * *"
-  workflow_dispatch:
+    - cron: "0 20 * * *"      # daily, 20:00 UTC (9am in New Zealand)
+  workflow_dispatch:           # also lets you press "Run workflow" by hand
+    inputs:
+      force:
+        description: "Publish even if the sanity check fails"
+        type: boolean
+        default: false
 
 permissions:
-  contents: write
+  contents: write              # lets the job commit the rebuilt site
 
 concurrency:
   group: update-shield
@@ -15,18 +20,27 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
+      # Rolling cache of the downloads: each run restores the newest copy and saves a fresh one.
+      # update.py re-validates cached files and refetches anything damaged or still changing.
       - name: Cache downloaded results
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
-          path: work
-          key: results-${{ github.run_id }}
-          restore-keys: results-
+          path: |
+            work/data
+            work/espn
+          key: results-v2-${{ github.run_id }}
+          restore-keys: results-v2-
       - name: Rebuild the site
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          GOOGLE_VERIFICATION: ${{ vars.GOOGLE_VERIFICATION }}
+          SHIELD_FORCE: ${{ inputs.force && '1' || '' }}
         run: python update.py site
       - name: Commit if anything changed
         run: |
@@ -35,7 +49,12 @@ jobs:
           git add site
           if git diff --cached --quiet; then
             echo "No changes."
-          else
-            git commit -m "Update shield data $(date -u +%F)"
-            git push
+            exit 0
           fi
+          git commit -m "Update shield data $(date -u +%F)"
+          # someone may have pushed while this ran: replay the site commit on top and retry
+          for i in 1 2 3; do
+            git pull --rebase --strategy-option=theirs origin "${GITHUB_REF_NAME}" && git push && exit 0
+            sleep 5
+          done
+          echo "Could not push the update." && exit 1
