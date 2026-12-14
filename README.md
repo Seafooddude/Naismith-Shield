@@ -50,7 +50,9 @@ To set it up:
 
 Run options (Actions, "Run workflow"): "draw both posts ... without posting" attaches the two images and captions to the run as `bluesky-alert-preview` (bottom of the run's summary page); "post today's morning post now" and "post the change post for the current holder now" post straight away, for testing.
 
-Optional repository **variables** (Variables tab): `BLUESKY_MORNING_HOUR_UTC` and `BLUESKY_EVENING_HOUR_UTC` change the times (use an hour from 17 to 23 or 0 to 7, when the workflow runs); `BLUESKY_DAILY` set to `off` stops the morning post.
+Optional repository **variables** (Variables tab): `BLUESKY_MORNING_HOUR_UTC` and `BLUESKY_EVENING_HOUR_UTC` change the times (use an hour from 17 to 23 or 0 to 7, when the workflow runs); `BLUESKY_DAILY` set to `off` stops the morning post; `BLUESKY_CHANGE_TIMING` set to `asap` posts a change as soon as the result is in (within about 30 minutes of the final buzzer, while US fans are still up) instead of in the evening.
+
+Post images are 2000×1125: the change post shows the new holder, the score and the hand-over in both teams' colours; the morning post shows the day of the reign in the holder's colour and the next defence. Captions carry both teams' hashtags (#Heat #Bulls #NBA), weekday dates, and the site address when `SITE_URL` is set. The reign number sits in each image description, which is also how the bot recognises a post it has already made.
 
 Posts are recorded in `site/alerts.json`, and the bot's recent posts are checked too, so nothing is posted twice. If posting fails (a wrong password, Bluesky down), the run shows a yellow warning, the site still updates, and the post is tried again on the next run. Delete the two secrets to switch posting off.
 
