@@ -4,7 +4,8 @@ GitHub rebuilds the shield chain from the latest results every day. Cloudflare P
 
 ## What it does
 
-- `update.py` downloads the results, runs `build_chain.py`, and writes `site/` (`index.html`, `reigns.json`, `games.json`).
+- `update.py` downloads the results, runs `build_chain.py`, checks the new chain looks sane, and writes `site/` (`index.html`, `reigns.json`, `games.json`, `status.json`).
+- The page has the current holder with reign length and next defence, records, a franchise-by-season grid, sortable team table, a page per franchise (`#team-Celtics` and so on), every reign with search and filters, season summaries, head-to-head and the rules.
 - 1946-47 to 2014-15 comes from FiveThirtyEight's game history. 2015-16 onward comes from the ESPN schedule files that sportsdataverse republishes daily on GitHub. No API keys are needed.
 - Standard library Python only. To try it locally run `python update.py`, then serve `site/` with any local web server (for example `python -m http.server` inside `site/`), because the page loads its data files with fetch.
 
@@ -32,7 +33,9 @@ Expect days to a few weeks before the page shows up. The site is one page with t
 
 ## Things to know
 
-- The results source trails real games by up to about a day, so the site shows games through yesterday (US time).
+- The results source trails real games by up to about a day, so the site usually shows games through yesterday (US Eastern time, whatever clock the build runs on). If the result of a holder's game is not in the source yet, the chain stops just before that game and the page says it is awaiting that result; the next run picks it up.
+- Before publishing, `update.py` checks the new build: the chain must start with the Knicks in 1946 and join up reign to reign, game counts must not drop below the live site's (`site/status.json`), and no game may be three or more days overdue without a result (a sign the source has stalled). If a check fails the run stops with an error, nothing is committed and the previous site stays live. GitHub emails you about the failed run. If you are sure the new data is right (say the source corrected a result), run the workflow by hand with "Publish even if the sanity check fails" ticked, or locally set `SHIELD_FORCE=1`.
+- If a team is renamed, the build stops and says which name it does not know. Add it to `FRAN_LABEL` or `ESPN_FIX` in `build_chain.py`.
 - The rules are in the docstring at the top of `build_chain.py`. One judgement call: if a folded franchise ends up holding the shield, it is vacated and awarded to that season's champion. This has happened once, in 1947.
-- If a download fails after several retries, the run stops with an error and the previous site stays live. The build does not check the source for gaps, so if a game is missing upstream it is missing here too.
+- If a download fails after several retries, or a file arrives cut short, the run stops with an error and the previous site stays live. Damaged cached downloads are detected and fetched again. The build does not check the source for gaps, so if a game is missing upstream it is missing here too.
 - GitHub pauses scheduled workflows after 60 days with no repository activity. The daily commits count as activity, but if you ever see the schedule stop, press "Run workflow" once to wake it.
