@@ -2,7 +2,11 @@ name: Update shield site
 
 on:
   schedule:
-    - cron: "0 20 * * *"      # daily, 20:00 UTC (9am in New Zealand)
+    # Every 30 minutes from 17:00 to 07:59 UTC, which covers every NBA game window in both US summer and winter
+    # time (roughly 6am to 9pm in New Zealand). A run only commits when results changed, so quiet runs cost nothing.
+    # GitHub often starts scheduled runs 5-30 minutes late; that is normal.
+    - cron: "7,37 17-23 * * *"
+    - cron: "7,37 0-7 * * *"
   workflow_dispatch:           # also lets you press "Run workflow" by hand
     inputs:
       force:
@@ -34,6 +38,7 @@ jobs:
           path: |
             work/data
             work/espn
+            work/live
           key: results-v2-${{ github.run_id }}
           restore-keys: results-v2-
       - name: Rebuild the site
@@ -51,7 +56,7 @@ jobs:
             echo "No changes."
             exit 0
           fi
-          git commit -m "Update shield data $(date -u +%F)"
+          git commit -m "Update shield data $(date -u '+%F %H:%M') UTC"
           # someone may have pushed while this ran: replay the site commit on top and retry
           for i in 1 2 3; do
             git pull --rebase --strategy-option=theirs origin "${GITHUB_REF_NAME}" && git push && exit 0
