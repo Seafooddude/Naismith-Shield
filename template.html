@@ -53,18 +53,20 @@ dl.stats dd{margin:0;font:700 38px/1 var(--display);letter-spacing:.01em}
 #nowMore{color:var(--on-band);font-size:16px;max-width:62ch}
 .next{margin:12px 0 0;padding:10px 14px;background:var(--band2);border-left:3px solid var(--gold);color:var(--on-band);font-size:14.5px;max-width:62ch}
 .next.pend{border-left-color:var(--on-band-muted);color:var(--on-band-muted)}
+.next a,#nowMore a{color:var(--gold)}
 
 /* lineage strip: the last holders in order, each as wide as its reign was long */
 .lineage{margin:30px 0 0}
 .chain{display:flex;gap:3px;list-style:none;margin:0;padding:0;height:58px}
 .chain li{flex:1 1 0;min-width:76px;display:flex}
 .chain a{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;padding:6px 8px;background:var(--band2);color:var(--on-band);text-decoration:none;font-size:12.5px;line-height:1.25;overflow:hidden;white-space:nowrap}
-.chain li:nth-child(even) a{background:var(--band3)}
 .chain a:hover{outline:1px solid var(--on-band-muted);outline-offset:-1px}
 .chain .nm{font-weight:600;overflow:hidden;text-overflow:ellipsis}
-.chain .dy{color:var(--on-band-muted);overflow:hidden;text-overflow:ellipsis}
-.chain li.cur a{background:var(--gold);color:#1A1405}
-.chain li.cur .dy{color:#4A3A10}
+.chain .dy{opacity:.8;overflow:hidden;text-overflow:ellipsis}
+.chain a{box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.chain li.cur{position:relative}
+.chain li.cur a{box-shadow:inset 0 0 0 3px var(--gold)}
+.chain li.cur::after{content:'';position:absolute;left:0;right:0;bottom:-7px;height:3px;background:var(--gold)}
 .lineage figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;font-size:12.5px;color:var(--on-band-muted);margin-top:8px}
 
 /* tabs sit on the band's bottom edge; the active one opens into the page */
@@ -132,7 +134,44 @@ td a:hover,dd a:hover,.lede a:hover{border-bottom-color:currentColor}
 .tall{max-height:560px;overflow-y:auto}
 .tall thead th{position:sticky;top:0;background:var(--bg)}
 .rules p{font-size:15.5px;line-height:1.65}
+td.route{min-width:260px;position:relative}
+.sm-only{display:none}
+td.route .hand{font-weight:600}
+td.route details{margin-top:4px}
+td.route summary{cursor:pointer;color:var(--link);font-size:13px;width:max-content}
+td.route ol{margin:6px 0 2px;padding-left:20px;font-size:13px;white-space:normal}
+td.route li{margin:2px 0}
+td.route .rd{display:inline-block;min-width:58px;color:var(--muted)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .rules h3{margin-top:26px;font-size:16px}
+pre.code{background:var(--hair);padding:10px 12px;border-radius:6px;font-size:12.5px;white-space:pre-wrap;word-break:break-all;max-width:68ch}
+
+/* ---------- new sections ---------- */
+i.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:8px;vertical-align:0;flex:none}
+.bar{display:inline-block;width:70px;height:8px;background:var(--hair);border-radius:4px;margin-right:10px;vertical-align:1px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold)}
+#oddsTable th .k{font-weight:400}
+.eras{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.tl-wrap{position:relative;width:100%;touch-action:pan-y;user-select:none}
+#tl{display:block;cursor:grab}
+#tl:active{cursor:grabbing}
+.tl-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:4px}
+.alts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px 40px;margin-top:20px}
+.alt{border-top:2px solid var(--ink);padding-top:10px}
+.alt h3{font:800 20px/1.15 var(--display);text-transform:uppercase;letter-spacing:.02em;margin:0 0 6px}
+.alt p{font-size:14.5px;margin:0}
+.chord-wrap{display:grid;grid-template-columns:minmax(0,640px) minmax(220px,1fr);gap:24px 32px;align-items:start}
+#chord{width:100%;height:auto;display:block;overflow:visible}
+#chord text{font:600 11px var(--sans);fill:var(--ink)}
+#chord .rib{fill-opacity:.5;stroke:none;transition:fill-opacity .15s}
+#chord.focus .rib{fill-opacity:.06}
+#chord.focus .rib.on{fill-opacity:.8}
+#chord .grp{cursor:pointer;outline:none}
+#chord .grp:focus-visible path{stroke:var(--gold);stroke-width:3}
+.chord-side h3{display:flex;align-items:center;font-size:16px}
+.chord-side table{font-size:13.5px}
+.tm-bar{height:8px;border-radius:4px;margin-top:24px;max-width:240px}
+@media (max-width:820px){.chord-wrap{grid-template-columns:1fr}}
 
 /* ---------- footer ---------- */
 .foot{background:var(--band);color:var(--on-band-muted);font-size:13.5px;padding:34px 0 40px}
@@ -155,6 +194,12 @@ td a:hover,dd a:hover,.lede a:hover{border-bottom-color:currentColor}
   .tabs a{padding:10px 12px 11px;font-size:14px}
   h2{font-size:28px;margin-top:40px}
   .hide-sm{display:none}.scroll td{white-space:nowrap}
+  .sm-only{display:inline}
+  #routeTable thead{display:none}
+  #routeTable tr{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:12px 0;border-bottom:1px solid var(--hair)}
+  #routeTable td{border:0;padding:0;background:none}
+  #routeTable td.d{color:var(--muted);font-size:13px}
+  #routeTable td.route{grid-column:1/-1;min-width:0;white-space:normal;margin-top:4px}
 }
 @media (prefers-reduced-motion:no-preference){
   .now b{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
@@ -184,7 +229,7 @@ td a:hover,dd a:hover,.lede a:hover{border-bottom-color:currentColor}
   </div>
 
   <nav class="tabs" aria-label="Sections">
-    <a href="#overview">Overview</a><a href="#teams">Teams</a><a href="#reigns">Every reign</a><a href="#seasons">Seasons</a><a href="#versus">Head to head</a><a href="#rules">How it works</a>
+    <a href="#overview">Overview</a><a href="#teams">Teams</a><a href="#reigns">Every reign</a><a href="#outlook">Outlook</a><a href="#timeline">Timeline</a><a href="#seasons">Seasons</a><a href="#versus">Head to head</a><a href="#players">Players</a><a href="#rules">How it works</a>
   </nav>
 </div>
 </header>
@@ -197,6 +242,7 @@ td a:hover,dd a:hover,.lede a:hover{border-bottom-color:currentColor}
   <div id="reignLogWrap" hidden>
     <div class="scroll"><table id="reignLog"></table></div>
   </div>
+  <p class="lede" id="nextInLine" style="margin-top:18px" hidden></p>
   <h3 style="margin-top:32px">Recent holders</h3>
   <div class="scroll"><table id="recent">__RECENT__</table></div>
 
@@ -206,6 +252,15 @@ td a:hover,dd a:hover,.lede a:hover{border-bottom-color:currentColor}
     <div class="scroll"><table id="rec-days"></table></div>
   </div>
   <dl class="facts" id="facts"></dl>
+
+  <h2>Upsets and oddities</h2>
+  <p class="lede">Win chances come from Elo ratings worked out from every game since 1946 (a FiveThirtyEight-style method: ratings move after each game by how surprising the result was and by how much, with home advantage counted).</p>
+  <div class="pair">
+    <div class="scroll"><table id="odd-up"></table></div>
+    <div class="scroll"><table id="odd-def"></table></div>
+    <div class="scroll"><table id="odd-rout"></table></div>
+    <div class="scroll"><table id="odd-hi"></table></div>
+  </div>
 
   <h2>Every team, every season</h2>
   <p class="lede">One row per franchise, most days with the shield at the top. One column per season, from 1946-47 on the left. Hover a square for the numbers, or click a row to open that franchise.</p>
@@ -234,8 +289,34 @@ td a:hover,dd a:hover,.lede a:hover{border-bottom-color:currentColor}
   <div class="pager"><button class="btn" id="prev">Previous</button><button class="btn" id="next">Next</button><span id="pageInfo" aria-live="polite"></span></div>
 </section>
 
+<section class="panel" id="p-outlook" hidden>
+  <h2 tabindex="-1">Shield odds</h2>
+  <p class="lede" id="oddsLede"></p>
+  <div class="scroll"><table id="oddsTable"></table></div>
+  <p class="small muted" id="oddsNote" style="margin-top:12px"></p>
+
+  <h2 id="routesSec" tabindex="-1">Fastest routes to the shield</h2>
+  <p class="lede">How quickly each team could get its hands on the shield, using the rest of this season's schedule. Each route is the shortest run of results that hands the shield to that team. Every game with the shield on the line counts, including defences the teams in between have to win. It is the best case if every one of those games goes the right way, not a prediction. Routes update with every result.</p>
+  <div class="scroll"><table id="routeTable"></table></div>
+</section>
+
+<section class="panel" id="p-timeline" hidden>
+  <h2 tabindex="-1">Timeline</h2>
+  <p class="lede">Every reign since 1946 on one line, in team colours. Pick an era, drag to move along, and use the buttons, a pinch or Ctrl and scroll to zoom. Hover for details, click a reign to open that team.</p>
+  <div class="eras" id="eras" role="group" aria-label="Jump to an era"></div>
+  <div class="tl-wrap"><canvas id="tl" role="img" aria-label="Timeline of every shield reign. The Every reign page has the same data as a table."></canvas></div>
+  <div class="tl-foot"><span id="tlRange"></span><span><button class="btn" id="tlOut" aria-label="Zoom out">&minus;</button> <button class="btn" id="tlIn" aria-label="Zoom in">+</button></span></div>
+
+  <h2>What if it started somewhere else?</h2>
+  <p class="lede">A lineal title remembers only who beat whom, so the starting point matters less than you might think. Start the shield with any team, and the first time that chain and the real one have the same holder, they stay identical forever.</p>
+  <div class="alts" id="alts"></div>
+</section>
+
 <section class="panel" id="p-seasons" hidden>
-  <h2 tabindex="-1">Seasons</h2>
+  <h2 tabindex="-1" id="stTitle">This season</h2>
+  <p class="lede" id="stNote"></p>
+  <div class="scroll"><table id="seasonNow"></table></div>
+  <h2>Every season</h2>
   <p class="lede" id="seasonNote"></p>
   <h3 style="margin-top:18px">Shield changes per season</h3>
   <div class="scroll"><svg id="chgChart" role="img" aria-label="Bar chart of shield changes per season"></svg></div>
@@ -244,6 +325,10 @@ td a:hover,dd a:hover,.lede a:hover{border-bottom-color:currentColor}
 
 <section class="panel" id="p-versus" hidden>
   <h2 tabindex="-1">Head to head</h2>
+  <h3 style="margin-top:8px">Who took it from whom</h3>
+  <p class="lede">Every hand-over between today's 30 franchises since 1946. Each team's arc is sized by how often it has taken or lost the shield; each band joins two teams, as wide as the number of times it changed hands between them. Hover a team to isolate its bands, click it to compare it below.</p>
+  <div class="chord-wrap"><svg id="chord" role="img" aria-label="Chord diagram of shield hand-overs between franchises"></svg><div class="chord-side" id="chordSide"></div></div>
+  <h3 style="margin-top:28px">Compare two teams</h3>
   <p class="lede">Only games with the shield on the line, meaning one of the two teams held it going in.</p>
   <div class="controls"><label>Team A<select id="vA"></select></label><label>Team B<select id="vB"></select></label></div>
   <p id="vsText"></p>
@@ -252,9 +337,11 @@ td a:hover,dd a:hover,.lede a:hover{border-bottom-color:currentColor}
 
 <section class="panel" id="p-team" hidden>
   <a class="back" href="#teams">All teams</a>
+  <div class="tm-bar" id="tmBar"></div>
   <h2 tabindex="-1" id="tmName">Franchise</h2>
   <div class="controls"><label>Switch franchise<select id="tmSel"></select></label></div>
   <p id="tmIntro"></p>
+  <p class="small" id="tmShare" hidden></p>
   <dl class="stats" id="tmStats"></dl>
   <h3 style="margin-top:24px">Days with the shield, season by season</h3>
   <div class="scroll"><svg id="tmChart" role="img"></svg></div>
@@ -266,6 +353,21 @@ td a:hover,dd a:hover,.lede a:hover{border-bottom-color:currentColor}
   <div class="scroll tall"><table id="tmReigns"></table></div>
 </section>
 
+<section class="panel" id="p-players" hidden>
+  <h2 tabindex="-1">Players</h2>
+  <p class="lede" id="plLede"></p>
+  <div class="pair">
+    <div class="scroll"><table id="plPts"></table></div>
+    <div class="scroll"><table id="plPpg"></table></div>
+  </div>
+  <h3 style="margin-top:30px">Biggest games with the shield on the line</h3>
+  <div class="scroll"><table id="plBest"></table></div>
+  <div class="pair" style="margin-top:30px">
+    <div class="scroll"><table id="plTook"></table></div>
+    <div class="scroll"><table id="plHeld"></table></div>
+  </div>
+</section>
+
 <section class="panel rules" id="p-rules" hidden>
   <h2 tabindex="-1">How it works</h2>
   <p>Named for James Naismith, who invented basketball. The first game ever played, the New York Knicks over the Toronto Huskies 68-66 on 1 November 1946, made the Knicks the first holder. After that, whoever beats the holder takes the shield. A team keeps it through the offseason.</p>
@@ -275,7 +377,13 @@ td a:hover,dd a:hover,.lede a:hover{border-bottom-color:currentColor}
   <p id="vacNote"></p>
   <h3>Data</h3>
   <p>1946-47 to 2014-15 comes from FiveThirtyEight's NBA game history, with ABA games removed. 2015-16 onward comes from ESPN schedule data published by sportsdataverse. Winners are taken from the final scores. Final scores from the last few days come from ESPN's live scoreboard until the daily files catch up. Dates are US local dates, so an evening game in America lands a day later in New Zealand. The site checks for new results every 30 minutes during US game hours. If the result of a holder's game is not in yet, the chain stops just before that game until the result arrives.</p>
+  <h3>Ratings and odds</h3>
+  <p>Win chances come from Elo ratings worked out from every game since 1946, the way FiveThirtyEight did it: each team's rating moves after every game by how surprising the result was and by how much it won, home advantage is worth 100 points, and every team moves a quarter of the way back to average at the start of a season. The odds play out the rest of the regular season 10,000 times with those ratings. Player stats come from ESPN box scores, which go back to 2015-16.</p>
   <p class="muted" id="dataNote"></p>
+  <h3>Badge</h3>
+  <p>A small badge with the current holder, updated with the site, for your own page or profile:</p>
+  <p><img id="badgeImg" src="badge.svg" alt="Naismith Shield: current holder" height="24"></p>
+  <pre class="code" id="badgeCode"></pre>
 </section>
 </main>
 
@@ -306,6 +414,7 @@ function $(s){return document.querySelector(s)}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function ms(s){var p=s.split('-');return Date.UTC(+p[0],+p[1]-1,+p[2])}
 function fmt(s){return new Date(ms(s)).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})}
+function fmtS(s){return new Date(ms(s)).toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'})}
 function sl(s){return (s-1)+'-'+String(s).slice(2)}
 function lab(i){return F[i].label}
 function last(i){return lab(i).replace(/ \(.*\)/,'').split(' ').slice(-1)[0]}
@@ -336,25 +445,29 @@ function derive(){
 }
 
 /* ---------- routing ---------- */
-var TABS=['overview','teams','reigns','seasons','versus','rules'], built={}, firstRoute=true;
-var TITLES={overview:'',teams:'Teams',reigns:'Every reign',seasons:'Seasons',versus:'Head to head',rules:'How it works'};
+var TABS=['overview','teams','reigns','outlook','timeline','seasons','versus','players','rules'], built={}, firstRoute=true;
+var TITLES={overview:'',teams:'Teams',reigns:'Every reign',outlook:'Outlook',timeline:'Timeline',seasons:'Seasons',players:'Players',versus:'Head to head',rules:'How it works'};
 var BASE_TITLE=document.title;
 function route(){
-  var h=decodeURIComponent((location.hash||'#overview').slice(1)), team=-1, panel;
+  var h=decodeURIComponent((location.hash||'#overview').slice(1)), team=-1, panel, anchor=null;
+  if(h==='routes'){h='outlook'; anchor='#routesSec'}
   if(h.indexOf('team-')===0){team=fByIdRaw(h.slice(5)); if(team<0)h='teams'}
   panel=team>=0?'team':(TABS.indexOf(h)<0?'overview':h);
   TABS.concat(['team']).forEach(function(t){var p=$('#p-'+t); var on=t===panel; p.classList.toggle('on',on); p.hidden=!on});
   var navOn=panel==='team'?'teams':panel;
-  document.querySelectorAll('nav a').forEach(function(a){if(a.getAttribute('href')==='#'+navOn)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  document.querySelectorAll('.tabs a').forEach(function(a){if(a.getAttribute('href')==='#'+navOn)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  var cur=document.querySelector('.tabs a[aria-current]'); if(cur&&cur.scrollIntoView&&innerWidth<700)cur.scrollIntoView({block:'nearest',inline:'nearest'});
   if(panel==='team'){buildTeam(team); document.title=lab(team)+' | Naismith Shield'}
   else{
-    if(!built[panel]){built[panel]=1; ({overview:buildOverview,teams:buildTeams,reigns:buildReigns,seasons:buildSeasons,versus:buildVersus,rules:buildRules})[panel]()}
+    if(!built[panel]){built[panel]=1; ({overview:buildOverview,teams:buildTeams,reigns:buildReigns,outlook:buildOutlook,timeline:buildTimeline,seasons:buildSeasons,versus:buildVersus,players:buildPlayers,rules:buildRules})[panel]()}
     document.title=TITLES[panel]?TITLES[panel]+' | Naismith Shield':BASE_TITLE;
   }
   $('#hero').hidden=panel!=='overview';
   if(panel==='overview')drawChain();
   if(panel==='overview')drawHeat();
-  if(!firstRoute){var hd=$('#p-'+panel+' h2'); if(hd){hd.focus({preventScroll:true}); window.scrollTo(0,0)}}
+  if(panel==='timeline')drawTl();
+  if(anchor){var el=$(anchor); el.focus({preventScroll:true}); el.scrollIntoView()}
+  else if(!firstRoute){var hd=$('#p-'+panel+' h2'); if(hd){hd.focus({preventScroll:true}); window.scrollTo(0,0)}}
   firstRoute=false;
 }
 window.addEventListener('hashchange',route);
@@ -387,7 +500,7 @@ function buildOverview(){
     if(phase==='late'){nx.className='next pend'; nx.innerHTML='Awaiting the result of '+what+' on '+fmt(ng.date)+'. The site checks for new results every 30 minutes during game hours.'}
     else if(phase==='live'){nx.className='next'; nx.innerHTML='Shield on the line now: '+what+'. The site checks for the result every 30 minutes.'}
     else{var when=isNaN(t0)?fmt(ng.date):new Date(t0).toLocaleString(undefined,{weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})+' your time';
-      nx.className='next'; nx.innerHTML='Next defence: '+what+', '+esc(when)+'.'}
+      nx.className='next'; nx.innerHTML='Next defence: '+what+', '+esc(when)+'.'+(ng.p!==undefined&&ng.p!==null?' The '+esc(last(cur[1]))+' have a '+pc(ng.p)+' chance of keeping it. <a href="#outlook">See the odds</a>.':'')}
     nx.hidden=false;
   }else nx.hidden=true;
   /* current reign game log */
@@ -398,6 +511,8 @@ function buildOverview(){
       return '<tr><td class="d">'+fmt(g[0])+'</td><td class="hide-sm">'+KINDS[g[2]]+'</td><td>'+esc(w)+' beat '+esc(l)+(took?' <span class="k">took the shield</span>':'')+'</td><td class="n">'+ws+'-'+ls+'</td></tr>'}).join('')+'</tbody>';
     $('#reignLogWrap').hidden=false;
   }
+  var rsN=(meta.routes||[]).slice(0,4);
+  if(rsN.length){$('#nextInLine').innerHTML='Closest challengers: '+rsN.map(function(r){return tlink(r[0],lab(r[0]))+' ('+plural(r[1],'game')+' away)'}).join(', ')+'. <a href="#routes">See every team\'s fastest route</a>.'; $('#nextInLine').hidden=false}
   drawChain();
   $('#recent').innerHTML=REIGN_HEAD+'<tbody>'+R.slice(-10).reverse().map(reignRow).join('')+'</tbody>';
 
@@ -420,6 +535,7 @@ function buildOverview(){
     ['Longest wait',tlink(drought.i,lab(drought.i))+' have not held the shield since '+fmt(drought.last)+'.'],
     ['Shield and trophy','The Finals winner also finished the season holding the shield in '+matched+' of '+done.length+' completed seasons.']];
   $('#facts').innerHTML=items.map(function(x){return '<div><dt>'+x[0]+'</dt><dd>'+x[1]+'</dd></div>'}).join('');
+  oddities();
 }
 
 /* ---------- lineage strip ---------- */
@@ -431,7 +547,8 @@ function drawChain(){
     var d=r[5], nm=NAMES[r[2]], short=nm.replace(/ \(.*\)/,'').split(' ').slice(-1)[0];
     if(short==='Blazers')short='Trail Blazers';
     var span=fmt(r[3])+(r[4]?' to '+fmt(r[4]):' to now');
-    return '<li class="'+(r[13]?'cur':'')+'" style="flex-grow:'+Math.max(1,Math.sqrt(d)).toFixed(2)+'"><a href="#team-'+encodeURIComponent(F[r[1]].id)+'" title="'+esc(nm+', '+span+', '+plural(d,'day'))+'" aria-label="'+esc(nm+', '+span+', '+plural(d,'day')+', '+plural(r[6],'defence'))+'"><span class="nm">'+esc(short)+'</span><span class="dy">'+plural(d,'day')+'</span></a></li>'}).join('');
+    var c=tcol(r[1]);
+    return '<li class="'+(r[13]?'cur':'')+'" style="flex-grow:'+Math.max(1,Math.sqrt(d)).toFixed(2)+'"><a style="background:'+c+';color:'+inkOn(c)+'" href="#team-'+encodeURIComponent(F[r[1]].id)+'" title="'+esc(nm+', '+span+', '+plural(d,'day'))+'" aria-label="'+esc(nm+', '+span+', '+plural(d,'day')+', '+plural(r[6],'defence'))+'"><span class="nm">'+esc(short)+'</span><span class="dy">'+plural(d,'day')+'</span></a></li>'}).join('');
   $('#chainSpan').textContent=fmt(rs[0][3])+' to today';
   $('#lineage').hidden=false;
 }
@@ -526,10 +643,16 @@ function buildTeam(f){
     $('#tmSel').onchange=function(){location.hash='team-'+encodeURIComponent(F[+this.value].id)}}
   $('#tmSel').value=f;
   $('#tmName').textContent=lab(f)+(F[f].defunct?' (defunct)':'');
+  $('#tmBar').style.background=F[f].color?'linear-gradient(90deg,'+tcol(f)+' 0 70%,'+(F[f].alt?'#'+F[f].alt:tcol(f))+' 70%)':'var(--rule)';
   var eras=t.eras.length>1?' Held it as the '+t.eras.map(esc).join(', the ').replace(/, the ([^,]*)$/,' and the $1')+'.':'';
   var best=mine.slice().sort(function(a,b){return b[5]-a[5]})[0];
-  $('#tmIntro').innerHTML=(cur?'<b>Holds the shield now.</b> ':'')+'First won it on '+fmt(t.first)+(cur?'.':'; last held it until '+fmt(t.last)+'.')+eras+
+  var rt=cur?null:routeFor(f);
+  $('#tmIntro').innerHTML=(cur?'<b>Holds the shield now.</b> ':(rt?'<b>Fastest route to the shield: '+plural(rt[1],'game')+', '+fmt(rt[2])+' at the earliest</b> (<a href="#routes">see routes</a>). ':''))+(function(){var o=meta.odds; if(!o||F[f].defunct)return ''; for(var i=0;i<o.table.length;i++)if(o.table[i][0]===f){var r=o.table[i]; return 'Chance of holding it at the end of the regular season: <b>'+pc(r[2][r[2].length-1])+'</b> (<a href="#outlook">odds</a>). '} return ''})()+'First won it on '+fmt(t.first)+(cur?'.':'; last held it until '+fmt(t.last)+'.')+eras+
     ' Ranks '+ord(t.rank)+' of '+T.ranked+' franchises for days with the shield. Longest hold: '+n0(best[5])+' days from '+fmt(best[3])+'.';
+  if(meta.share){var u=meta.share+encodeURIComponent(F[f].id)+'.html';
+    $('#tmShare').innerHTML='Share this team: <a href="'+esc(u)+'">'+esc(u.replace(/^https?:\/\//,''))+'</a> <button class="btn" type="button" id="tmCopy">Copy link</button> <span class="k">The link shows a preview card with these numbers.</span>';
+    $('#tmShare').hidden=false;
+    $('#tmCopy').onclick=function(){var b=this; (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){b.textContent='Copied'},function(){b.textContent='Copy failed'})}}
   $('#tmStats').innerHTML=[[n0(t.reigns),'reigns'],[n0(t.days),'days held'],[n0(t.defW),'defences won'],[pct(t.defW,t.defW+t.lost),'held %'],[t.bestDef,'best run'],[t.ends,'seasons ending with it']].map(function(x){return '<div><dt>'+x[1]+'</dt><dd>'+x[0]+'</dd></div>'}).join('');
   /* season bars */
   if(!heat)buildHeat();
@@ -581,8 +704,219 @@ function buildReigns(){
   paint();
 }
 
+/* ---------- fastest routes ---------- */
+/* meta.routes rows: 0 franchise, 1 games, 2 date, 3 steps; step: 0 date, 1 winner fr, 2 winner name, 3 loser fr, 4 loser name, 5 took it, 6 kind */
+function routeFor(f){var rs=meta.routes||[];for(var i=0;i<rs.length;i++)if(rs[i][0]===f)return rs[i];return null}
+function shortName(n){return NAMES[n].replace(/ \(.*\)/,'').split(' ').slice(-1)[0].replace(/^Blazers$/,'Trail Blazers')}
+function buildRoutes(){
+  var rs=meta.routes||[], cur=R[R.length-1];
+  if(!rs.length){$('#routeTable').innerHTML='<tbody><tr><td class="k">No games left on this season\'s schedule to plot a route through. Routes return when the next schedule is published.</td></tr></tbody>';return}
+  $('#routeTable').innerHTML='<thead><tr><th>Team</th><th class="n">Games</th><th>Earliest</th><th>Route</th></tr></thead><tbody>'+rs.map(function(r){
+    var steps=r[3], hand=[esc(shortName(cur[2]))];
+    steps.forEach(function(st){if(st[5])hand.push(esc(shortName(st[2])))});
+    var list=steps.map(function(st){return '<li><span class="rd">'+fmtS(st[0])+'</span>'+esc(NAMES[st[2]])+' beat '+esc(NAMES[st[4]])+(st[6]===1?' <span class="k">playoffs</span>':st[6]===2?' <span class="k">play-in</span>':'')+' <span class="k">'+(st[5]?'takes the shield':'defence')+'</span></li>'}).join('');
+    return '<tr><td class="first">'+tlink(r[0],lab(r[0]))+'</td><td class="n">'+r[1]+'<span class="sm-only"> '+(r[1]===1?'game':'games')+'</span></td><td class="d"><span class="sm-only">Earliest </span>'+fmt(r[2])+'</td><td class="route"><span class="hand">'+hand.join(' <span aria-hidden="true">&rarr;</span><span class="sr"> then </span> ')+'</span>'+
+      '<details><summary>'+(r[1]===1?'Show the game':'Show all '+r[1]+' games')+'</summary><ol>'+list+'</ol></details></td></tr>'}).join('')+'</tbody>';
+}
+
+/* ---------- team colours ---------- */
+function tcol(f){var c=F[f]&&F[f].color; return c&&/^[0-9a-fA-F]{6}$/.test(c)?'#'+c:'#6B7689'}
+function inkOn(c){var r=parseInt(c.slice(1,3),16),g=parseInt(c.slice(3,5),16),b=parseInt(c.slice(5,7),16); return (0.299*r+0.587*g+0.114*b)>160?'#141C2B':'#FFFFFF'}
+function pc(x){return x>=995?'>99%':x>0&&x<5?'<1%':Math.round(x/10)+'%'}
+
+/* ---------- outlook: odds ---------- */
+/* meta.odds: marks [[label,date]], table rows [franchise, rating, [per-mille at each mark], per-mille ever holds, expected days], nextDefence per mille */
+function buildOutlook(){
+  var o=meta.odds, cur=R[R.length-1];
+  if(!o){$('#oddsLede').textContent='Odds return when the next schedule is published.'; $('#oddsTable').innerHTML=''}
+  else{
+    var ng=meta.nextGame, lede='The rest of the regular season, played '+n0(o.sims)+' times over with every game decided by Elo win chances. ';
+    if(ng&&o.nextDefence!==null&&o.nextDefence!==undefined)lede+='The '+esc(last(cur[1]))+' have a '+pc(o.nextDefence)+' chance of winning their next defence, '+esc(ng.away)+' at '+esc(ng.home)+'. ';
+    lede+='Playoff games are not scheduled yet, so they are not included.';
+    $('#oddsLede').innerHTML=lede;
+    var last_=o.marks.length-1;
+    $('#oddsTable').innerHTML='<thead><tr><th>Team</th><th class="n hide-sm">Rating</th>'+o.marks.map(function(m,i){return '<th class="n'+(i<last_?' hide-sm':'')+'">'+esc(m[0])+'<br><span class="k">'+fmtS(m[1])+'</span></th>'}).join('')+'<th class="n">Ever holds it</th><th class="n hide-sm">Expected days</th></tr></thead><tbody>'+
+      o.table.filter(function(r){return r[3]>0||r[0]===cur[1]}).map(function(r){
+        var endP=r[2][last_]||0;
+        return '<tr class="'+(r[0]===cur[1]?'cur':'')+'"><td class="first"><i class="sw" style="background:'+tcol(r[0])+'"></i>'+tlink(r[0],lab(r[0]))+'</td><td class="n hide-sm">'+n0(r[1])+'</td>'+
+          r[2].map(function(p,i){return '<td class="n'+(i<last_?' hide-sm':'')+'">'+(i===last_?'<span class="bar"><i style="width:'+Math.min(100,endP/10*2.5)+'%"></i></span>':'')+pc(p)+'</td>'}).join('')+
+          '<td class="n">'+(r[0]===cur[1]?'<span class="k">holds it</span>':pc(r[3]))+'</td><td class="n hide-sm">'+r[4].toFixed(1)+'</td></tr>'}).join('')+'</tbody>';
+    $('#oddsNote').textContent='Ratings are Elo, worked out from every NBA game since 1946 (average 1505, home advantage worth 100 points) and held fixed through the simulation. "Ever holds it" is the chance of holding the shield at least once before the regular season ends; "Expected days" is the average number of days with it between now and then. Odds update with every result.';
+  }
+  buildRoutes();
+}
+
+/* ---------- upsets and oddities ---------- */
+function oddities(){
+  /* games.json col 12: holder's pre-game win chance, per mille */
+  var gs=G.filter(function(g){return !g[11]&&g[12]!==undefined});
+  function tbl(el,cap,rows,cols){$(el).innerHTML='<caption>'+cap+'</caption><thead><tr>'+cols.map(function(c){return '<th class="'+(c[2]||'')+'">'+c[0]+'</th>'}).join('')+'</tr></thead><tbody>'+rows.map(function(g){return '<tr>'+cols.map(function(c){return '<td class="'+(c[2]||'')+'">'+c[1](g)+'</td>'}).join('')+'</tr>'}).join('')+'</tbody>'}
+  function took(g){return esc(NAMES[g[6]])+' beat '+esc(NAMES[g[5]])}
+  function kept(g){return esc(NAMES[g[5]])+' beat '+esc(NAMES[g[6]])}
+  tbl('#odd-up','Biggest upset takeovers',gs.filter(function(g){return g[9]===0}).sort(function(a,b){return b[12]-a[12]}).slice(0,8),
+    [['Date',function(g){return fmt(g[0])},'d'],['Game',took],['Score',function(g){return g[8]+'-'+g[7]},'n'],['Their chance',function(g){return pc(1000-g[12])},'n']]);
+  tbl('#odd-def','Most unlikely defences',gs.filter(function(g){return g[9]===1}).sort(function(a,b){return a[12]-b[12]}).slice(0,8),
+    [['Date',function(g){return fmt(g[0])},'d'],['Game',kept],['Score',function(g){return g[7]+'-'+g[8]},'n'],['Their chance',function(g){return pc(g[12])},'n']]);
+  tbl('#odd-rout','Most one-sided takeovers',gs.filter(function(g){return g[9]===0}).sort(function(a,b){return (b[8]-b[7])-(a[8]-a[7])||ms(a[0])-ms(b[0])}).slice(0,8),
+    [['Date',function(g){return fmt(g[0])},'d'],['Game',took],['Score',function(g){return g[8]+'-'+g[7]},'n'],['Margin',function(g){return g[8]-g[7]},'n']]);
+  tbl('#odd-hi','Highest-scoring shield games',gs.slice().sort(function(a,b){return (b[7]+b[8])-(a[7]+a[8])||ms(a[0])-ms(b[0])}).slice(0,8),
+    [['Date',function(g){return fmt(g[0])},'d'],['Game',function(g){return g[9]?kept(g):took(g)}],['Score',function(g){return g[9]?g[7]+'-'+g[8]:g[8]+'-'+g[7]},'n'],['Points',function(g){return g[7]+g[8]},'n']]);
+}
+
+/* ---------- this season's table ---------- */
+function seasonNow(){
+  var s=S[S.length-1], s0=seasonStart[S.length-1], rows={}, cur=R[R.length-1];
+  function row(f){return rows[f]||(rows[f]={f:f,days:0,reigns:0,def:0,games:0,won:0})}
+  R.forEach(function(r){
+    var a=ms(r[3]), b=r[4]?ms(r[4]):today; if(b<=s0&&!r[13])return;
+    var d=Math.round((b-Math.max(a,s0))/864e5); if(r[13])d=Math.round((today-Math.max(a,s0))/864e5);
+    var x=row(r[1]); x.days+=Math.max(0,d); if(a>=s0)x.reigns++});
+  G.forEach(function(g){if(g[1]!==s.season||g[11])return; var h=row(g[3]), o=row(g[4]); h.games++; o.games++; if(g[9]){h.def++;h.won++}else o.won++});
+  var list=Object.keys(rows).map(function(k){return rows[k]}).filter(function(x){return x.days||x.games}).sort(function(a,b){return b.days-a.days||b.won-a.won});
+  $('#stTitle').textContent=sl(s.season)+' so far';
+  $('#stNote').textContent=plural(s.changes,'shield change')+' so far this season. Days count from opening night ('+fmt(s.firstDate)+') to today.';
+  $('#seasonNow').innerHTML='<thead><tr><th class="n">#</th><th>Team</th><th class="n">Days held</th><th class="n">Reigns</th><th class="n">Defences</th><th class="n hide-sm">Shield games</th><th class="n hide-sm">Won</th></tr></thead><tbody>'+
+    list.map(function(x,i){return '<tr class="'+(x.f===cur[1]?'cur':'')+'"><td class="n">'+(i+1)+'</td><td class="first"><i class="sw" style="background:'+tcol(x.f)+'"></i>'+tlink(x.f,lab(x.f))+(x.f===cur[1]?' <span class="k">holds it now</span>':'')+'</td><td class="n">'+x.days+'</td><td class="n">'+x.reigns+'</td><td class="n">'+x.def+'</td><td class="n hide-sm">'+x.games+'</td><td class="n hide-sm">'+x.won+'</td></tr>'}).join('')+'</tbody>';
+}
+
+/* ---------- timeline ---------- */
+var tl=null;
+function buildTimeline(){
+  var t0=ms(R[0][3]), t1=today+864e5*3;
+  tl={a:t0,b:t1,min:t0,max:t1};
+  var eras=[['All of it',t0,t1],['1946-69',ms('1946-10-01'),ms('1969-10-01')],['1969-90',ms('1969-10-01'),ms('1990-10-01')],['1990-2010',ms('1990-10-01'),ms('2010-10-01')],['2010 to now',ms('2010-10-01'),t1],['This season',seasonStart[S.length-1]-864e5*5,t1]];
+  $('#eras').innerHTML=eras.map(function(e,i){return '<button class="btn" type="button" data-i="'+i+'">'+e[0]+'</button>'}).join('');
+  $('#eras').querySelectorAll('button').forEach(function(b){b.onclick=function(){var e=eras[+b.dataset.i]; tl.a=e[1]; tl.b=e[2]; drawTl()}});
+  function zoom(f,cx){var span=tl.b-tl.a, c=tl.a+span*(cx===undefined?.5:cx), ns=Math.max(864e5*20,Math.min(tl.max-tl.min,span*f)); tl.a=c-ns*(cx===undefined?.5:cx); tl.b=tl.a+ns; clampTl(); drawTl()}
+  $('#tlIn').onclick=function(){zoom(.5)}; $('#tlOut').onclick=function(){zoom(2)};
+  var cv=$('#tl'), drag=null;
+  cv.addEventListener('pointerdown',function(e){drag={x:e.clientX,a:tl.a,b:tl.b,moved:false}; cv.setPointerCapture(e.pointerId)});
+  cv.addEventListener('pointermove',function(e){
+    if(drag){var dx=e.clientX-drag.x; if(Math.abs(dx)>3)drag.moved=true; var per=(drag.b-drag.a)/cv.clientWidth; tl.a=drag.a-dx*per; tl.b=drag.b-dx*per; clampTl(); drawTl(); tip(null); return}
+    var r=hitTl(e); if(!r){tip(null);return}
+    tip(e,'<b>'+esc(NAMES[r[2]])+'</b><br>'+fmt(r[3])+' to '+(r[4]?fmt(r[4]):'now')+'<br>'+plural(r[5],'day')+', '+plural(r[6],'defence')+'<br>Reign #'+n0(r[0]))});
+  cv.addEventListener('pointerup',function(e){var d=drag; drag=null; if(d&&!d.moved){var r=hitTl(e); if(r){tip(null); location.hash='team-'+encodeURIComponent(F[r[1]].id)}}});
+  cv.addEventListener('pointerleave',function(){tip(null)});
+  cv.addEventListener('wheel',function(e){if(!(e.ctrlKey||e.metaKey))return; e.preventDefault(); var rc=cv.getBoundingClientRect(); zoom(e.deltaY>0?1.25:.8,(e.clientX-rc.left)/rc.width)},{passive:false});
+  window.addEventListener('resize',function(){if($('#p-timeline').classList.contains('on'))drawTl()});
+  buildAlts();
+}
+function clampTl(){var span=tl.b-tl.a; if(tl.a<tl.min){tl.a=tl.min;tl.b=tl.a+span} if(tl.b>tl.max){tl.b=tl.max;tl.a=Math.max(tl.min,tl.b-span)}}
+function hitTl(e){var cv=$('#tl'), rc=cv.getBoundingClientRect(), x=e.clientX-rc.left, y=e.clientY-rc.top; if(y<8||y>8+tl.h)return null;
+  var t=tl.a+(tl.b-tl.a)*x/rc.width, lo=0, hi=R.length-1;
+  while(lo<hi){var m=(lo+hi+1)>>1; if(ms(R[m][3])<=t)lo=m; else hi=m-1} return R[lo]}
+function drawTl(){
+  if(!tl)return;
+  var cv=$('#tl'), W=cv.parentNode.clientWidth, H=innerWidth<640?120:150, bandH=H-46, dpr=window.devicePixelRatio||1;
+  if(!W)return;
+  tl.h=bandH;
+  cv.width=W*dpr; cv.height=H*dpr; cv.style.width=W+'px'; cv.style.height=H+'px';
+  var x=cv.getContext('2d'), cs=getComputedStyle(document.documentElement), muted=cs.getPropertyValue('--muted').trim(), rule=cs.getPropertyValue('--rule').trim(), gold=cs.getPropertyValue('--gold').trim();
+  x.setTransform(dpr,0,0,dpr,0,0); x.clearRect(0,0,W,H);
+  var a=tl.a, b=tl.b, sc=W/(b-a), top=8;
+  function X(t){return (t-a)*sc}
+  x.font='600 12px "Public Sans", system-ui, sans-serif'; x.textBaseline='middle';
+  var lo=0, hiI=R.length-1;
+  while(lo<hiI){var m=(lo+hiI+1)>>1; if(ms(R[m][3])<=a)lo=m; else hiI=m-1}
+  for(var i=lo;i<R.length;i++){
+    var r=R[i], s=ms(r[3]), e=r[4]?ms(r[4]):today+864e5; if(s>b)break;
+    var x0=Math.max(0,X(s)), x1=Math.min(W,X(e)), c=tcol(r[1]);
+    x.fillStyle=c; x.fillRect(x0,top,Math.max(1,x1-x0),bandH);
+    if(x1-x0>4&&sc*864e5>.02){x.fillStyle='rgba(255,255,255,.35)'; x.fillRect(x1-1,top,1,bandH)}
+    if(x1-x0>46){var nm=last(r[1]); x.save(); x.beginPath(); x.rect(x0+6,top,x1-x0-10,bandH); x.clip(); x.fillStyle=inkOn(c); x.fillText(nm,x0+7,top+16); if(x1-x0>80){x.font='12px "Public Sans", system-ui, sans-serif'; x.fillText(plural(r[5],'day'),x0+7,top+33); x.font='600 12px "Public Sans", system-ui, sans-serif'} x.restore()}
+    if(r[13]){x.strokeStyle=gold; x.lineWidth=3; x.strokeRect(x0+1.5,top+1.5,Math.max(1,x1-x0-3),bandH-3)}
+  }
+  /* axis */
+  var spanD=(b-a)/864e5, y0=top+bandH+6, ya=new Date(a).getUTCFullYear(), yb=new Date(b).getUTCFullYear();
+  x.fillStyle=muted; x.font='12px "Public Sans", system-ui, sans-serif'; x.textBaseline='top'; x.textAlign='center';
+  if(spanD>400){
+    var step=spanD>15000?10:spanD>6000?5:spanD>2500?2:1;
+    for(var y=Math.ceil(ya/step)*step;y<=yb;y+=step){var px=X(Date.UTC(y,0,1)); x.fillStyle=rule; x.fillRect(px,y0-4,1,6); x.fillStyle=muted; x.fillText(String(y),px,y0+6)}
+  }else{
+    var d=new Date(Date.UTC(new Date(a).getUTCFullYear(),new Date(a).getUTCMonth(),1)), mstep=spanD>200?2:1;
+    while(d.getTime()<b){var px2=X(d.getTime()); if(px2>=0){x.fillStyle=rule; x.fillRect(px2,y0-4,1,6); x.fillStyle=muted; x.fillText(d.toLocaleDateString('en-GB',{month:'short',year:spanD>120?'2-digit':undefined,timeZone:'UTC'}),px2,y0+6)} d.setUTCMonth(d.getUTCMonth()+mstep)}
+  }
+  x.textAlign='left';
+  var shown=R.filter(function(r){var s=ms(r[3]), e=r[4]?ms(r[4]):today; return e>=a&&s<=b}).length;
+  $('#tlRange').textContent=fmt(new Date(Math.max(a,tl.min)).toISOString().slice(0,10))+' to '+fmt(new Date(Math.min(b,today)).toISOString().slice(0,10))+', '+plural(shown,'reign')+' in view';
+}
+
+/* ---------- alternate timelines ---------- */
+function buildAlts(){
+  var A=meta.alts; if(!A){$('#alts').innerHTML='';return}
+  var html=A.starts.map(function(s){
+    var txt;
+    if(s.merged===s.teams){
+      var sl_=s.slowest;
+      txt='Give the shield to any of the '+s.teams+' teams on opening night and it joins the real chain within <b>'+plural(sl_[1],'day')+'</b>, by '+fmt(sl_[2])+' at the latest. Half of them join within '+plural(s.median,'day')+'. The slowest start is the '+tlink(sl_[0],lab(sl_[0]))+'.';
+    }else{
+      txt=s.merged+' of the '+s.teams+' possible starts have already joined the real chain. Still different: '+s.open.map(function(x){return 'starting with the '+tlink(x[0],last(x[0]))+' it would now be with the '+tlink(x[3],last(x[3]))}).join('; ')+'.';
+    }
+    return '<div class="alt"><h3>'+esc(s.label.charAt(0).toUpperCase()+s.label.slice(1))+'</h3><p>'+txt+'</p></div>'}).join('');
+  var g=A.regular;
+  if(g&&!g.merged)html+='<div class="alt"><h3>Regular season only</h3><p>The same start in 1946, but playoff and play-in games never put the shield on the line. The shield would now be with the '+tlink(g.holder,lab(g.holder))+', since '+fmt(g.since)+', after '+n0(g.reigns)+' reigns. Most days with it: '+g.top.map(function(x){return tlink(x[0],last(x[0]))+' ('+n0(x[1])+')'}).join(', ')+'.</p></div>';
+  $('#alts').innerHTML=html;
+}
+
+/* ---------- hand-over chord diagram ---------- */
+function buildChord(){
+  var act=F.map(function(f,i){return i}).filter(function(i){return !F[i].defunct&&T[i].reigns>0});
+  var pos={}; act.forEach(function(f,k){pos[f]=k});
+  var n=act.length, m=act.map(function(){return new Array(n).fill(0)});
+  R.forEach(function(r){if(r[11]===null||r[0]===1)return; var a=pos[r[1]], b=pos[r[11]]; if(a===undefined||b===undefined)return; m[a][b]++});
+  var tot=act.map(function(f,i){var s=0; for(var j=0;j<n;j++)s+=m[i][j]+m[j][i]; return s}), all=tot.reduce(function(a,b){return a+b},0);
+  var order=act.map(function(f,i){return i}).sort(function(a,b){return lab(act[a]).localeCompare(lab(act[b]))});
+  var S0=640, C=S0/2, ro=C-70, ri=ro-14, pad=.012, k=(2*Math.PI-pad*n)/all, ang={}, th=-Math.PI/2;
+  order.forEach(function(i){ang[i]={a0:th,a1:th+tot[i]*k}; th+=tot[i]*k+pad});
+  var cursor={}; order.forEach(function(i){cursor[i]=ang[i].a0});
+  function P(a,r){return (C+r*Math.cos(a)).toFixed(1)+','+(C+r*Math.sin(a)).toFixed(1)}
+  var sub={};
+  order.forEach(function(i){order.forEach(function(j){var w=(m[i][j]+m[j][i])*k; sub[i+'-'+j]=[cursor[i],cursor[i]+w]; cursor[i]+=w})});
+  var rib='', grp='';
+  for(var x=0;x<n;x++)for(var y=x+1;y<n;y++){
+    var v=m[x][y]+m[y][x]; if(!v)continue;
+    var s1=sub[x+'-'+y], s2=sub[y+'-'+x], col=tcol(act[m[x][y]>=m[y][x]?x:y]);
+    rib+='<path class="rib" data-a="'+x+'" data-b="'+y+'" fill="'+col+'" d="M'+P(s1[0],ri)+'A'+ri+','+ri+' 0 0 1 '+P(s1[1],ri)+'Q'+C+','+C+' '+P(s2[0],ri)+'A'+ri+','+ri+' 0 0 1 '+P(s2[1],ri)+'Q'+C+','+C+' '+P(s1[0],ri)+'Z"><title>'+esc(last(act[x]))+' took it from '+esc(last(act[y]))+' '+plural(m[x][y],'time')+'; '+esc(last(act[y]))+' took it from '+esc(last(act[x]))+' '+plural(m[y][x],'time')+'</title></path>';
+  }
+  order.forEach(function(i){
+    var a=ang[i], big=a.a1-a.a0>Math.PI?1:0, mid=(a.a0+a.a1)/2, deg=mid*180/Math.PI, flip=Math.cos(mid)<0;
+    grp+='<g class="grp" data-i="'+i+'" tabindex="0" role="button" aria-label="'+esc(lab(act[i]))+': took it '+plural(T[act[i]].reigns,'time')+'"><path fill="'+tcol(act[i])+'" d="M'+P(a.a0,ro)+'A'+ro+','+ro+' 0 '+big+' 1 '+P(a.a1,ro)+'L'+P(a.a1,ri+2)+'A'+(ri+2)+','+(ri+2)+' 0 '+big+' 0 '+P(a.a0,ri+2)+'Z"/>'+
+      '<text transform="translate('+P(mid,ro+8)+') rotate('+(flip?deg+180:deg)+')" text-anchor="'+(flip?'end':'start')+'" dominant-baseline="middle">'+esc(last(act[i]))+'</text></g>';
+  });
+  var svg=$('#chord'); svg.setAttribute('viewBox','0 0 '+S0+' '+S0); svg.innerHTML='<g class="ribs">'+rib+'</g>'+grp;
+  function focus(i){
+    svg.classList.toggle('focus',i!==null);
+    svg.querySelectorAll('.rib').forEach(function(p){var on=i!==null&&(+p.dataset.a===i||+p.dataset.b===i); p.classList.toggle('on',on)});
+    if(i===null){$('#chordSide').innerHTML='<p class="k">Hover or tap a team to see its biggest rivals.</p>';return}
+    var f=act[i], pairs=act.map(function(g,j){return [j,m[i][j],m[j][i]]}).filter(function(p){return p[1]+p[2]}).sort(function(a,b){return (b[1]+b[2])-(a[1]+a[2])}).slice(0,6);
+    $('#chordSide').innerHTML='<h3><i class="sw" style="background:'+tcol(f)+'"></i>'+tlink(f,lab(f))+'</h3><table><thead><tr><th>Rival</th><th class="n">Took from</th><th class="n">Lost to</th></tr></thead><tbody>'+pairs.map(function(p){return '<tr><td>'+tlink(act[p[0]],last(act[p[0]]))+'</td><td class="n">'+p[1]+'</td><td class="n">'+p[2]+'</td></tr>'}).join('')+'</tbody></table>';
+  }
+  svg.querySelectorAll('.grp').forEach(function(g){var i=+g.dataset.i;
+    g.addEventListener('mouseenter',function(){focus(i)}); g.addEventListener('focus',function(){focus(i)});
+    g.addEventListener('click',function(){focus(i); $('#vA').value=act[i]; $('#vA').onchange()});
+    g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault(); focus(i); $('#vA').value=act[i]; $('#vA').onchange()}})});
+  svg.addEventListener('mouseleave',function(){focus(null)});
+  focus(pos[R[R.length-1][1]]!==undefined?pos[R[R.length-1][1]]:null);
+}
+
+/* ---------- players ---------- */
+/* meta.players lists: [name, franchise, games, points, rebounds, assists, wins, takeovers, defences]; best: [name, fr, date, pts, reb, ast, opponent fr, outcome] */
+function buildPlayers(){
+  var P=meta.players;
+  if(!P){$('#plLede').textContent='Player stats are not available right now. They come back on the next successful update.';return}
+  $('#plLede').textContent='From ESPN box scores of '+n0(P.games)+' games with the shield on the line, '+P.since+' to '+fmt(P.through)+'. Each player is listed with his latest team in those games. Box scores arrive a day after the game, so the newest results can be missing here.';
+  function tbl(el,cap,rows,cols){$(el).innerHTML='<caption>'+cap+'</caption><thead><tr><th class="n">#</th><th>Player</th>'+cols.map(function(c){return '<th class="n'+(c[2]?' hide-sm':'')+'">'+c[0]+'</th>'}).join('')+'</tr></thead><tbody>'+rows.map(function(p,i){return '<tr><td class="n">'+(i+1)+'</td><td class="first">'+esc(p[0])+' <span class="k">'+esc(last(p[1]))+'</span></td>'+cols.map(function(c){return '<td class="n'+(c[2]?' hide-sm':'')+'">'+c[1](p)+'</td>'}).join('')+'</tr>'}).join('')+'</tbody>'}
+  tbl('#plPts','Most points',P.points,[['Games',function(p){return p[2]}],['Points',function(p){return n0(p[3])}],['Reb.',function(p){return n0(p[4])},1],['Ast.',function(p){return n0(p[5])},1]]);
+  tbl('#plPpg','Most points per game (40+ games)',P.ppg,[['Games',function(p){return p[2]}],['Per game',function(p){return (p[3]/p[2]).toFixed(1)}]]);
+  tbl('#plTook','Took the shield most often',P.took,[['Takeovers',function(p){return p[7]}],['Shield games',function(p){return p[2]},1]]);
+  tbl('#plHeld','Most successful defences',P.held,[['Defences',function(p){return p[8]}],['Shield games',function(p){return p[2]},1]]);
+  var OUT=['defended it','lost it','took it','came up short'];
+  $('#plBest').innerHTML='<thead><tr><th>Player</th><th>Date</th><th class="n">Pts</th><th class="n hide-sm">Reb</th><th class="n hide-sm">Ast</th><th>Against</th><th>Result</th></tr></thead><tbody>'+P.best.map(function(b){return '<tr><td class="first">'+esc(b[0])+' <span class="k">'+esc(last(b[1]))+'</span></td><td class="d">'+fmt(b[2])+'</td><td class="n"><b>'+b[3]+'</b></td><td class="n hide-sm">'+b[4]+'</td><td class="n hide-sm">'+b[5]+'</td><td>'+tlink(b[6],last(b[6]))+'</td><td>'+OUT[b[7]]+'</td></tr>'}).join('')+'</tbody>';
+}
+
 /* ---------- seasons ---------- */
 function buildSeasons(){
+  seasonNow();
   var matched=done.filter(function(s){return s.endHolder===s.realChamp}).length;
   $('#seasonNote').textContent='The shield holder at the end of the playoffs was also the Finals winner in '+matched+' of '+done.length+' completed seasons. A season runs from its first game until the next one opens.';
   var max=Math.max.apply(null,S.map(function(s){return s.changes})), W=900,H=170,L=30,B=20,bw=(W-L-4)/S.length, y=function(v){return H-B-(H-B-8)*v/max};
@@ -601,6 +935,7 @@ function buildSeasons(){
 
 /* ---------- head to head ---------- */
 function buildVersus(){
+  setTimeout(buildChord,0);
   var o=T.filter(function(t){return t.reigns>0}).map(function(t){return [lab(t.i),t.i]}).sort().map(function(x){return '<option value="'+x[1]+'">'+esc(x[0])+'</option>'}).join('');
   $('#vA').innerHTML=o; $('#vB').innerHTML=o;
   $('#vA').value=fByIdRaw('Celtics'); $('#vB').value=fByIdRaw('Lakers');
@@ -615,12 +950,15 @@ function buildVersus(){
      gs.slice().reverse().map(function(g){return '<tr><td class="d">'+fmt(g[0])+'</td><td class="d">'+sl(g[1])+'</td><td>'+KINDS[g[2]]+'</td><td>'+esc(NAMES[g[5]])+'</td><td class="n">'+g[7]+'-'+g[8]+'</td><td>'+(g[11]?'first game ever':g[9]?'held it':'lost it to '+esc(NAMES[g[6]]))+'</td></tr>'}).join('')+'</tbody>':'';
   }
   $('#vA').onchange=paint; $('#vB').onchange=paint; paint();
+  $('#vA').onchange=function(){paint()};
 }
 
 /* ---------- rules ---------- */
 function buildRules(){
   var v=meta.vacancies[0];
   if(v)$('#vacNote').textContent='The '+lab(v.team)+' won the shield on '+fmt(v.date)+' in their last game ever, then folded. A folded team cannot defend it, so the shield was vacated and went to the winner of that season’s final game, the '+lab(v.awardedTo)+', on '+fmt(v.awardDate)+'. No other holder has ever folded with the shield.';
+  var base=meta.share?meta.share.replace(/\/t\/$/,''):location.origin;
+  $('#badgeCode').textContent='<a href="'+base+'/"><img src="'+base+'/badge.svg" alt="Naismith Shield holder" height="24"></a>';
   $('#dataNote').textContent=n0(meta.totalGames)+' games from '+fmt(meta.firstGame)+' to '+fmt(meta.lastGame)+'; '+n0(meta.titleGames)+' of them had the shield on the line. Last rebuilt '+fmt(meta.generated)+'.';
 }
 

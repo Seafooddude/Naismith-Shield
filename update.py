@@ -254,6 +254,113 @@ def check_build():
     return bad
 
 
+# ------------------------------------------------------------------ player stats in shield games (2015-16 onward)
+# ESPN player box scores, one file per season (about 18 MB each). Only the rows for games with the shield on the
+# line are kept, in work/players/shield_YYYY.csv; the big file is deleted once read. Finished seasons are read
+# once; the current season is re-read at most every 6 hours. Player stats are optional: if a download fails the
+# site is built with whatever was extracted before.
+PLAYERS = ('https://github.com/sportsdataverse/sportsdataverse-data/releases/download/'
+           'espn_nba_player_boxscores/player_box_{year}.csv')
+P_COLS = {'game_id', 'athlete_id', 'athlete_display_name', 'team_name', 'minutes', 'points', 'rebounds', 'assists',
+          'did_not_play'}
+P_KEEP = ['game_id', 'athlete_id', 'athlete_display_name', 'team_name', 'minutes', 'points', 'rebounds', 'assists']
+P_TEAM_FIX = {'Trail Blazers': 'Trailblazers', '76ers': 'Sixers'}
+pdir = os.path.join(WORK, 'players')
+
+
+def season_of(iso):
+    d = dt.date.fromisoformat(iso)
+    return d.year + 1 if d.month >= 8 else d.year
+
+
+def player_stats():
+    try:
+        with open(os.path.join(build, 'title_games.json'), encoding='utf-8') as f:
+            tg = json.load(f)
+    except (OSError, ValueError):
+        return None
+    by_gid = {str(r[0]): r for r in tg}
+    os.makedirs(pdir, exist_ok=True)
+    first_season = 2016
+    for year in range(first_season, CUR_SEASON + 1):
+        ids = sorted(g for g, r in by_gid.items() if season_of(r[1]) == year)
+        sig = hashlib.sha256(','.join(ids).encode()).hexdigest()
+        ext, sig_path = os.path.join(pdir, f'shield_{year}.csv'), os.path.join(pdir, f'shield_{year}.sig')
+        fresh = (os.path.exists(ext) and os.path.exists(sig_path) and open(sig_path).read().strip() == sig and
+                 (year < CUR_SEASON or time.time() - os.path.getmtime(ext) < 6 * 3600))
+        if fresh or not ids:
+            continue
+        raw = os.path.join(pdir, f'raw_{year}.csv')
+        try:
+            print('fetching player box scores', year)
+            if not fetch(PLAYERS.format(year=year), raw, P_COLS, 1, optional=True):
+                continue
+        except SystemExit as e:             # fetch gives up with SystemExit; players are optional
+            print('note: player box scores unavailable:', e)
+            continue
+        want = set(ids)
+        with open(raw, encoding='utf-8', newline='') as f, open(ext + '.tmp', 'w', encoding='utf-8', newline='') as o:
+            w = csv.writer(o)
+            w.writerow(P_KEEP)
+            for x in csv.DictReader(f):
+                if x['game_id'] in want and x['did_not_play'].lower() != 'true' and x['points'] not in ('', None):
+                    w.writerow([x[c] for c in P_KEEP])
+        os.replace(ext + '.tmp', ext)
+        with open(sig_path, 'w') as f:
+            f.write(sig)
+        os.remove(raw)
+    fr_of = {f['id']: i for i, f in enumerate(fran)}
+    agg, best, covered, last = {}, [], set(), None
+    for year in range(first_season, CUR_SEASON + 1):
+        ext = os.path.join(pdir, f'shield_{year}.csv')
+        if not os.path.exists(ext):
+            continue
+        with open(ext, encoding='utf-8', newline='') as f:
+            for x in csv.DictReader(f):
+                r = by_gid.get(x['game_id'])
+                fr = fr_of.get(P_TEAM_FIX.get(x['team_name'], x['team_name']))
+                if r is None or fr is None:
+                    continue
+                gid, date, h, o, hw = r[0], r[1], r[2], r[3], r[4]
+                if fr not in (h, o):
+                    continue
+                covered.add(x['game_id']); last = max(last or date, date)
+                won = (fr == h and hw == 1) or (fr == o and hw == 0)
+                took = fr == o and hw == 0
+                pts, reb, ast = (int(float(x[c] or 0)) for c in ('points', 'rebounds', 'assists'))
+                a = agg.setdefault(x['athlete_id'], dict(name=x['athlete_display_name'], fr=fr, last=date, g=0, pts=0,
+                                                         reb=0, ast=0, w=0, took=0, held=0))
+                if date >= a['last']:
+                    a['fr'], a['last'], a['name'] = fr, date, x['athlete_display_name']
+                a['g'] += 1; a['pts'] += pts; a['reb'] += reb; a['ast'] += ast
+                a['w'] += won; a['took'] += took; a['held'] += (fr == h and hw == 1)
+                # outcome from the player's side: 0 defended it, 1 lost it, 2 took it, 3 failed to take it
+                outcome = (0 if hw else 1) if fr == h else (2 if not hw else 3)
+                best.append([x['athlete_display_name'], fr, date, pts, reb, ast, o if fr == h else h, outcome])
+    if not agg:
+        return None
+    rows = list(agg.values())
+
+    def top(key, n=15, min_g=0):
+        sel = [a for a in rows if a['g'] >= min_g]
+        sel.sort(key=lambda a: (-key(a), a['name']))
+        return [[a['name'], a['fr'], a['g'], a['pts'], a['reb'], a['ast'], a['w'], a['took'], a['held']] for a in sel[:n]]
+    best.sort(key=lambda b: (-b[3], b[2]))
+    return dict(since='2015-16', games=len(covered), through=last,
+                points=top(lambda a: a['pts']), ppg=top(lambda a: a['pts'] / a['g'], 10, 40),
+                took=top(lambda a: a['took'], 10), held=top(lambda a: a['held'], 10), best=best[:15])
+
+
+import hashlib
+try:
+    meta['players'] = player_stats()
+except Exception as e:      # never let the optional player stats break the site
+    print('note: player stats skipped:', e)
+    meta['players'] = None
+if meta['players']:
+    print(f"players: {meta['players']['games']} shield games covered through {meta['players']['through']}; top scorer "
+          f"{meta['players']['points'][0][0]} {meta['players']['points'][0][3]}")
+
 problems = check_build()
 if problems:
     print('\nThe new build looks wrong:\n  - ' + '\n  - '.join(problems))
@@ -345,6 +452,13 @@ with open(os.path.join(HERE, 'template.html'), encoding='utf-8') as f:
     template = f.read()
 body_start = template.index('</style>') + len('</style>')
 template_head, template_body = template[:body_start], template[body_start:]
+# share pages need Pillow (for the images) and SITE_URL (link previews need absolute image addresses)
+try:
+    import cards
+except ImportError:
+    cards = None
+SHARE = bool(SITE_URL and cards)
+M['meta']['share'] = SITE_URL + '/t/' if SHARE else None
 subs = {'__META__': script_json(M), '__NOW__': now_html, '__NOWSTATS__': stats_html, '__NOWMORE__': more,
         '__NEXT__': next_html, '__NEXTHIDDEN__': next_hidden, '__RECENT__': recent,
         '__ASOF__': f"Results through {fmt(meta['lastGame'])}"}
@@ -410,12 +524,84 @@ assets = os.path.join(HERE, 'assets')
 for name in os.listdir(assets):
     shutil.copy(os.path.join(assets, name), os.path.join(OUT, name))
 
+# ------------------------------------------------------------------ badge and share images
+def badge_svg():
+    """A small 'current holder' badge other sites can embed: <img src=".../badge.svg">."""
+    left, right = 'Naismith Shield', names[cur[2]]
+    col = '#' + (fran[cur[1]].get('color') or '6B7689')
+    lw, rw = 12 + 7 * len(left), 12 + 7 * len(right)
+    rv = int(col[1:3], 16) * .299 + int(col[3:5], 16) * .587 + int(col[5:7], 16) * .114
+    ink = '#141C2B' if rv > 160 else '#fff'
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{lw + rw}" height="24" role="img" aria-label="{esc(left)}: {esc(right)}">'
+            f'<title>{esc(left)}: {esc(right)}</title><rect width="{lw}" height="24" rx="4" fill="#0F1E3A"/>'
+            f'<rect x="{lw - 4}" width="{rw + 4}" height="24" rx="4" fill="{col}"/><rect x="{lw - 4}" width="4" height="24" fill="{col}"/>'
+            f'<g font-family="Verdana,DejaVu Sans,sans-serif" font-size="12"><text x="{lw / 2}" y="16" fill="#E0B04A" text-anchor="middle">{esc(left)}</text>'
+            f'<text x="{lw + rw / 2}" y="16" fill="{ink}" text-anchor="middle">{esc(right)}</text></g></svg>\n')
+
+
+write('badge.svg', badge_svg())
+
+team_pages = []
+share_dir, card_dir = os.path.join(OUT, 't'), os.path.join(OUT, 'cards')
+if SHARE:
+    os.makedirs(share_dir, exist_ok=True); os.makedirs(card_dir, exist_ok=True)
+    days_s = f"{cur[5]:,} day{'' if cur[5] == 1 else 's'}"
+    defs_s = f"{cur[6]:,} defence{'' if cur[6] == 1 else 's'}"
+    main_lines = [f"Since {fmt(cur[3])}: {days_s}, {defs_s}"]
+    if ng and not started:
+        main_lines.append(f"Next defence: {ng['away']} at {ng['home']}, {fmt(ng['date'])}")
+    cards.make_main(os.path.join(OUT, 'og-image.png'), names[cur[2]], fran[cur[1]].get('color'), main_lines)
+    odds_end = {r[0]: r[2][-1] for r in (meta.get('odds') or {}).get('table', []) if r[2]}
+    tstats = {}
+    for r in reigns:
+        t = tstats.setdefault(r[1], dict(reigns=0, days=0, last=None))
+        t['reigns'] += 1; t['days'] += r[5]; t['last'] = r[4] or meta['generated']
+    ranked = sorted(tstats, key=lambda f: -tstats[f]['days'])
+    for f, fr in enumerate(fran):
+        if fr['defunct'] or f not in tstats:
+            continue
+        t = tstats[f]
+        holds = f == cur[1]
+        headline = 'Holds the shield now' if holds else f"Last held it on {fmt(t['last'])}"
+        stats = [(f"{t['reigns']:,}", 'reigns'), (f"{t['days']:,}", 'days with the shield'),
+                 (ordinal(ranked.index(f) + 1), f'of {len(ranked)} for days held')]
+        if f in odds_end:
+            stats.append((('<1%' if 0 < odds_end[f] < 5 else f"{round(odds_end[f] / 10)}%"), 'to hold it at season end'))
+        cards.make_team(os.path.join(card_dir, fr['id'] + '.png'), fr['label'], fr.get('color'), fr.get('alt'), headline, stats)
+        title = f"{fr['label']} on the Naismith Shield"
+        tdesc = (f"{fr['label']}: {t['reigns']:,} reigns and {t['days']:,} days with the NBA's lineal title. "
+                 + ('They hold it now.' if holds else f"Last held it on {fmt(t['last'])}."))
+        url = f"{SITE_URL}/#team-{fr['id']}"
+        write(os.path.join('t', fr['id'] + '.html'),
+              '<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'
+              f'<title>{esc(title)}</title><meta name="description" content="{esc(tdesc)}">'
+              f'<link rel="canonical" href="{esc(SITE_URL)}/t/{esc(fr["id"])}.html">'
+              '<meta property="og:type" content="website"><meta property="og:site_name" content="Naismith Shield">'
+              f'<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(tdesc)}">'
+              f'<meta property="og:url" content="{esc(SITE_URL)}/t/{esc(fr["id"])}.html">'
+              f'<meta property="og:image" content="{esc(SITE_URL)}/cards/{esc(fr["id"])}.png">'
+              '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+              f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{esc(SITE_URL)}/cards/{esc(fr["id"])}.png">'
+              f'<meta http-equiv="refresh" content="0;url={esc(url)}">'
+              f'<script>location.replace({script_json(url)})</script></head>'
+              f'<body><p><a href="{esc(url)}">{esc(title)}</a></p></body></html>\n')
+        team_pages.append(fr['id'])
+    print('share images: main and', len(team_pages), 'teams')
+else:
+    for d in (share_dir, card_dir):
+        if os.path.isdir(d):
+            shutil.rmtree(d)
+    if SITE_URL and not cards:
+        print('note: Pillow is not installed, so share images were skipped')
+
 robots = 'User-agent: *\nAllow: /\n' + (f'Sitemap: {SITE_URL}/sitemap.xml\n' if SITE_URL else '')
 write('robots.txt', robots)
 sitemap = os.path.join(OUT, 'sitemap.xml')
 if SITE_URL:
     write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-                         f'  <url><loc>{esc(SITE_URL)}/</loc><lastmod>{TODAY.isoformat()}</lastmod></url>\n</urlset>\n')
+                         f'  <url><loc>{esc(SITE_URL)}/</loc><lastmod>{TODAY.isoformat()}</lastmod></url>\n'
+                         + ''.join(f'  <url><loc>{esc(SITE_URL)}/t/{esc(t)}.html</loc></url>\n' for t in team_pages)
+                         + '</urlset>\n')
 elif os.path.exists(sitemap):
     os.remove(sitemap)
 # small machine-readable summary: used by the next run's sanity check, handy for uptime monitors too
