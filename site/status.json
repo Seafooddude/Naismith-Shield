@@ -1,19 +1,19 @@
 {
  "generated": "2026-12-14",
- "lastGame": "2026-12-12",
- "totalGames": 73540,
- "titleGames": 7544,
- "reigns": 3248,
- "holder": "Houston Rockets",
- "holderSince": "2026-11-28",
+ "lastGame": "2026-12-13",
+ "totalGames": 73546,
+ "titleGames": 7545,
+ "reigns": 3249,
+ "holder": "Chicago Bulls",
+ "holderSince": "2026-12-13",
  "nextGame": {
-  "date": "2026-12-13",
-  "utc": "2026-12-13T23:00Z",
+  "date": "2026-12-14",
+  "utc": "2026-12-15T01:00Z",
   "home": "Chicago Bulls",
-  "away": "Houston Rockets",
+  "away": "Miami Heat",
   "kind": 0,
   "cup": false,
-  "opp": 3,
+  "opp": 12,
   "pending": true
  }
 }
