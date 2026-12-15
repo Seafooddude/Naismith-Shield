@@ -73,13 +73,14 @@ def _site_label(site):
     return re.sub(r'^https?://', '', site or '').rstrip('/')
 
 
-def _fit(parts, tail):
-    """Join the parts that fit in a Bluesky post (300 characters), dropping the least important first."""
-    for n in range(len(parts), 0, -1):
-        text = ''.join(parts[:n]) + tail
+def _fit(blocks, tail):
+    """Lay the blocks out as short paragraphs with a blank line between them, so the post is easy to scan.
+    Blocks are in importance order; the last ones are dropped until the post fits (Bluesky allows 300)."""
+    for n in range(len(blocks), 0, -1):
+        text = '\n\n'.join(b for b in blocks[:n] if b) + tail
         if len(text) <= 295:
             return text
-    return (parts[0][:290 - len(tail)] + '…' + tail)
+    return blocks[0][:290 - len(tail)] + '…' + tail
 
 
 def compose(ctx):
@@ -96,7 +97,8 @@ def compose(ctx):
         score = f"{capture[8]}-{capture[7]}"
         d = prev[5]
         reign = f"{d}-day reign" if d >= 1 else "reign of less than a day"
-        lead = f"The {new_full} take the Naismith Shield! They beat the {old_full} {score} on {_day(cur[3])}, ending the {_poss(old_short)} {reign}."
+        lead = f"The {new_full} take the Naismith Shield!"
+        detail = f"They beat the {old_full} {score} on {_day(cur[3])}, ending the {_poss(old_short)} {reign}."
         alt_story = f"the {new_full} beat the {old_full} {score} on {_day(cur[3])} and take the shield from them"
         img = dict(kind='change', new_name=new_full, new_short=new_short, new_colour=fran[cur[1]].get('color'),
                    new_alt=fran[cur[1]].get('alt'), old_name=old_full, old_short=old_short,
@@ -105,6 +107,7 @@ def compose(ctx):
                    ended=f"Ended the {_poss(old_short)} {reign}")
     else:
         lead = f"The {new_full} hold the Naismith Shield."
+        detail = ''
         alt_story = f"the {new_full} hold the shield"
         img = None
     nxt = ''
@@ -114,9 +117,9 @@ def compose(ctx):
     except (KeyError, TypeError, ValueError):
         upcoming = bool(ng) and not ng.get('pending')
     if upcoming:
-        nxt = f" {'Next' if cur[6] else 'First'} defence: {ng['away']} at {ng['home']}, {_day(ng['date'])}."
-    tail = ' ' + ' '.join(tags + ['#NBA']) + (f"\n{site}" if site else '')
-    text = _fit([lead, nxt], tail)
+        nxt = f"{'Next' if cur[6] else 'First'} defence: {ng['away']} at {ng['home']}, {_day(ng['date'])}."
+    tail = '\n\n' + ' '.join(tags + ['#NBA']) + (f"\n{site}" if site else '')
+    text = _fit([lead, detail, nxt], tail)
     marker = f"Reign number {n:,}."          # also how the bot recognises a post it already made
     alt = f"Naismith Shield change: {alt_story}. {marker}"
     if img:
@@ -137,7 +140,7 @@ def compose_daily(ctx, new_holder=False):
     prev, capture = ctx.get('prev_reign'), ctx.get('capture')
     tags = [_tag(fran[cur[1]])]
     if new_holder and prev and capture:
-        how = f" They took it from the {names[prev[2]]}, {capture[8]}-{capture[7]}, since the last update."
+        how = f"They took it from the {names[prev[2]]}, {capture[8]}-{capture[7]}, since the last update."
         how_img = f"Took it from the {_short(names[prev[2]])}, {capture[8]}\u2013{capture[7]}"
     nxt, label, teams, when = '', '', '', ''
     if ng:
@@ -153,21 +156,21 @@ def compose_daily(ctx, new_holder=False):
             tags.append(_tag(opp))
         teams = f"{ng['away']} at {ng['home']}"
         if live:
-            nxt, label, when = f" The shield is on the line right now: {teams}.", 'On the line right now', ''
+            nxt, label, when = f"The shield is on the line right now: {teams}.", 'On the line right now', ''
         elif started:
-            nxt, label, when = f" Waiting on the result of {teams}.", 'Waiting on the result', _day(ng['date'])
+            nxt, label, when = f"Waiting on the result of {teams}.", 'Waiting on the result', _day(ng['date'])
         else:
             tonight = ng['date'] == today.isoformat()
             when = ('Tonight, US time' if tonight else _day(ng['date']))
-            nxt = f" Next defence: {teams}, {'tonight (US time)' if tonight else _day(ng['date'])}."
+            nxt = f"Next defence: {teams}, {'tonight (US time)' if tonight else _day(ng['date'])}."
             label = 'Next defence'
     else:
-        nxt, label, teams = " No games until the next schedule is out.", 'Next defence', 'When the next schedule is out'
+        nxt, label, teams = "No games until the next schedule is out.", 'Next defence', 'When the next schedule is out'
     chal = ''
     rs = [r for r in ctx.get('routes') or [] if r[1] <= 3][:3]
     if rs:
-        chal = ' Closest challengers: ' + ', '.join(_short(fran[r[0]]['label']) for r in rs) + '.'
-    tail = ' ' + ' '.join(tags + ['#NBA']) + (f"\n{site}" if site else '')
+        chal = 'Closest challengers: ' + ', '.join(_short(fran[r[0]]['label']) for r in rs) + '.'
+    tail = '\n\n' + ' '.join(tags + ['#NBA']) + (f"\n{site}" if site else '')
     text = _fit([lead, how, nxt, chal], tail)
     marker = f"Reign number {cur[0]:,}, day {day}."
     alt = (f"Naismith Shield daily update: the {full} hold the shield, day {day}, {defs}. "
