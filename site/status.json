@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15",
+ "generated": "2026-12-16",
  "lastGame": "2026-12-15",
  "totalGames": 73558,
  "titleGames": 7546,
@@ -14,7 +14,7 @@
   "kind": 0,
   "cup": false,
   "opp": 10,
-  "pending": false,
+  "pending": true,
   "p": 437
  }
 }
