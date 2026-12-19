@@ -1,20 +1,20 @@
 {
  "generated": "2026-12-18",
  "lastGame": "2026-12-18",
- "totalGames": 73581,
- "titleGames": 7547,
- "reigns": 3251,
- "holder": "Memphis Grizzlies",
- "holderSince": "2026-12-16",
+ "totalGames": 73587,
+ "titleGames": 7548,
+ "reigns": 3252,
+ "holder": "Houston Rockets",
+ "holderSince": "2026-12-18",
  "nextGame": {
-  "date": "2026-12-18",
-  "utc": "2026-12-19T01:00Z",
-  "home": "Memphis Grizzlies",
+  "date": "2026-12-20",
+  "utc": "2026-12-20T20:30Z",
+  "home": "Toronto Raptors",
   "away": "Houston Rockets",
   "kind": 0,
   "cup": false,
-  "opp": 33,
-  "pending": true,
-  "p": 503
+  "opp": 30,
+  "pending": false,
+  "p": 586
  }
 }
