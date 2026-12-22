@@ -534,7 +534,6 @@ if SHARE:
     if ng and not started:
         main_lines.append(f"Next defence: {ng['away']} at {ng['home']}, {fmt(ng['date'])}")
     cards.make_main(os.path.join(OUT, 'og-image.png'), names[cur[2]], fran[cur[1]].get('color'), main_lines)
-    odds_end = {r[0]: r[2][-1] for r in (meta.get('odds') or {}).get('table', []) if r[2]}
     tstats = {}
     for r in reigns:
         t = tstats.setdefault(r[1], dict(reigns=0, days=0, last=None))
@@ -548,8 +547,6 @@ if SHARE:
         headline = 'Holds the shield now' if holds else f"Last held it on {fmt(t['last'])}"
         stats = [(f"{t['reigns']:,}", 'reigns'), (f"{t['days']:,}", 'days with the shield'),
                  (ordinal(ranked.index(f) + 1), f'of {len(ranked)} for days held')]
-        if f in odds_end:
-            stats.append((('<1%' if 0 < odds_end[f] < 5 else f"{round(odds_end[f] / 10)}%"), 'to hold it at season end'))
         cards.make_team(os.path.join(card_dir, fr['id'] + '.png'), fr['label'], fr.get('color'), fr.get('alt'), headline, stats)
         title = f"{fr['label']} on the Naismith Shield"
         tdesc = (f"{fr['label']}: {t['reigns']:,} reigns and {t['days']:,} days with the NBA's lineal title. "

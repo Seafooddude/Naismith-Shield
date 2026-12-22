@@ -5,10 +5,10 @@ GitHub rebuilds the shield chain from the latest results every 30 minutes during
 ## What it does
 
 - `update.py` downloads the results, runs `build_chain.py`, checks the new chain looks sane, and writes `site/` (`index.html`, `reigns.json`, `games.json`, `status.json`).
-- The page has the current holder with reign length and next defence, records, upsets, a franchise-by-season grid, sortable team table, a page per franchise (`#team-Celtics` and so on), every reign with search and filters, season summaries with this season's table, head-to-head with a hand-over diagram, and the rules.
-- **Outlook:** Elo ratings from every game since 1946 (FiveThirtyEight's method: K 20, 100 points home advantage, a margin-of-victory multiplier, a quarter back to 1505 each new season), a 10,000-run simulation of the rest of the regular season (`shield_odds` in `build_chain.py`; the random seed comes from the data, so the same results always give the same odds), and every team's fastest route to the shield (`fastest_routes`).
-- **Timeline:** every reign on one zoomable line in team colours (colours come from the ESPN files), plus alternate starting points: start the shield with any team at the ABA merger, the three-point line, 2000-01 or this season and see how fast it rejoins the real chain.
-- **Players:** ESPN box scores for every shield game since 2015-16 (about 18 MB a season to download; only the shield-game rows are kept, in `work/players/`). Box scores arrive a day after the game. If they cannot be downloaded the rest of the site is unaffected.
+- The page has five sections: the current holder with records and upsets, a sortable team table with a hand-over diagram, every reign (a zoomable timeline above a searchable list), every season, and the rules.
+- Each franchise has a page (`#team-Celtics`) with its history and its fastest route to the shield. Each season has one too (`#season-2015-16`), with who held it and every reign.
+- **Ratings:** Elo ratings from every game since 1946 (FiveThirtyEight's method: K 20, 100 points home advantage, a margin-of-victory multiplier, a quarter back to 1505 each new season) are used to rank the biggest upsets.
+- **Player stats (off):** the site no longer shows them. `SHIELD_PLAYERS=1` makes `update.py` download ESPN box scores for shield games again, but the page that displayed them has been removed.
 - **Sharing:** `badge.svg` shows the current holder for embedding elsewhere. With `SITE_URL` set and Pillow installed (the workflow installs it), each run also draws a live share image with the current holder, plus a share page and image for each franchise (`/t/Celtics.html`, `/cards/Celtics.png`). `cards.py` draws them, with the fonts and crest in `cardkit/`.
 - 1946-47 to 2014-15 comes from FiveThirtyEight's game history. 2015-16 onward comes from the ESPN schedule files that sportsdataverse republishes daily on GitHub. Games those files have not caught up with yet are filled in from ESPN's public scoreboard, which has final scores within minutes. No API keys are needed.
 - Standard library Python only, apart from Pillow for the share images (optional). To try it locally run `python update.py`, then serve `site/` with any local web server (for example `python -m http.server` inside `site/`), because the page loads its data files with fetch.
@@ -39,7 +39,7 @@ Expect days to a few weeks before the page shows up. The site is one page with t
 
 The bot posts two kinds of update to Bluesky (`alerts.py`, images drawn by `cards.py`):
 
-- **Every morning**, whatever games are on: who holds the shield, the day of the reign, defences so far, the next defence with the holder's chance of keeping it, and the closest challengers. It goes out on the first run after 20:00 UTC (9am New Zealand summer time, 8am winter). If the shield changed hands overnight (an early US game, for example), the morning post says who the new holder took it from; if the holder is playing at that moment, it says the shield is on the line right now. A morning post more than four hours late (after an outage) is skipped.
+- **Every morning**, whatever games are on: who holds the shield, the day of the reign, defences so far, the next defence, and the closest challengers. It goes out on the first run after 20:00 UTC (9am New Zealand summer time, 8am winter). If the shield changed hands overnight (an early US game, for example), the morning post says who the new holder took it from; if the holder is playing at that moment, it says the shield is on the line right now. A morning post more than four hours late (after an outage) is skipped.
 - **In the evening, only if the shield changed hands** since the last change post: the new holder, the score and the reign that ended, with an image in the new holder's colours. It goes out on the first run after 07:00 UTC (8pm New Zealand summer time, 7pm winter), after the last US games of the day. A change that only arrives later than that is posted the next evening, unless it is more than two days old.
 
 To set it up:
@@ -58,7 +58,7 @@ Posts are recorded in `site/alerts.json`, and the bot's recent posts are checked
 
 ## Things to know
 
-- The fastest routes show, for every team, the fewest games with the shield on the line before it could hold the shield, using the rest of the season's schedule and assuming every result goes its way. It is worked out in `build_chain.py` (`fastest_routes`) on every run, and is empty between the end of the playoffs and the next schedule.
+- The fastest route on each team page shows the fewest games with the shield on the line before it could hold the shield, using the rest of the season's schedule and assuming every result goes its way. It is worked out in `build_chain.py` (`fastest_routes`) on every run, and is empty between the end of the playoffs and the next schedule.
 
 - The fonts (Big Shoulders and Public Sans, both under the SIL Open Font License) are served from `assets/` with the rest of the site, so the page makes no requests to other sites. The crest, icons and share image are in `assets/` too.
 

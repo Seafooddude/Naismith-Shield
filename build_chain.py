@@ -461,110 +461,6 @@ cnt['routes'] = len(routes)
 print('fastest routes:', len(routes), 'teams reachable;',
       ', '.join(f"{fran_ids[r[0]]} {r[1]}" for r in routes[:5]), '...')
 
-# ---------------------------------------------------------------- shield odds
-# Simulate the rest of the schedule many times with Elo win probabilities (ratings held fixed) and count how
-# often each team holds the shield at a few milestones. The random seed comes from the data, so the same data
-# always gives the same numbers (no needless site changes between runs).
-import bisect, hashlib, random
-SIMS = 10000
-
-
-def game_ts(u):
-    try:
-        return dt.datetime.fromisoformat(u['utc'].replace('Z', '+00:00')).timestamp()
-    except (KeyError, ValueError, AttributeError):
-        return dt.datetime(u['date'].year, u['date'].month, u['date'].day, 23, tzinfo=dt.timezone.utc).timestamp()
-
-
-def us_end_of_day(d):
-    """End of a US Eastern calendar day as a UTC timestamp (05:00 UTC the next morning, close enough all year)."""
-    return dt.datetime(d.year, d.month, d.day, tzinfo=dt.timezone.utc).timestamp() + 29 * 3600
-
-
-def shield_odds():
-    if holder is None:
-        return None
-    last_key = games[-1]['key']
-    sched = [u for u in upcoming if u['key'] > last_key and (u['date'] >= TODAY or u is blocked)]
-    if not sched:
-        return None
-    probs, ts, by_team = [], [], collections.defaultdict(list)
-    for i, u in enumerate(sched):
-        rh, ra = elo_now(u['home']), elo_now(u['away'])
-        probs.append(win_prob(rh + (0 if u.get('neutral') else ELO_HCA), ra))
-        ts.append(game_ts(u))
-        by_team[u['home']].append(i); by_team[u['away']].append(i)
-    reg_end = max((u['date'] for u in sched if u['kind'] == REG), default=None)
-    marks = []
-    xmas = dt.date(TODAY.year, 12, 25)
-    if TODAY < xmas and reg_end and xmas <= reg_end:
-        marks.append(['Christmas Day', str(xmas)])
-    for n in (7, 30):
-        d = TODAY + dt.timedelta(days=n)
-        if reg_end and d <= reg_end:
-            marks.append([f'In {n} days', str(d)])
-    if reg_end:
-        marks.append(['End of the regular season', str(reg_end)])
-    marks.sort(key=lambda m: m[1])
-    mark_ts = [us_end_of_day(dt.date.fromisoformat(m[1])) for m in marks]
-    horizon = us_end_of_day(reg_end) if reg_end else ts[-1]
-    now_ts = us_end_of_day(TODAY - dt.timedelta(days=1))
-    seed = hashlib.sha256(f"{last_key}|{holder}|{TODAY}|{len(sched)}".encode()).hexdigest()
-    rnd = random.Random(seed)
-    hold_at = [collections.Counter() for _ in marks]
-    ever, days = collections.Counter(), collections.Counter()
-    next_def = None
-    for sim in range(SIMS):
-        h, pos, since = holder, -1, now_ts
-        seen = {holder}
-        changes = []
-        while True:
-            lst = by_team[h]
-            k = bisect.bisect_right(lst, pos)
-            if k == len(lst) or ts[lst[k]] > horizon:
-                break
-            i = lst[k]; pos = i
-            u = sched[i]
-            home_wins = rnd.random() < probs[i]
-            winner = u['home'] if home_wins else u['away']
-            if winner != h:
-                changes.append((ts[i], winner))
-                days[h] += (ts[i] - since) / 86400.0
-                h, since = winner, ts[i]
-                if h not in seen:
-                    seen.add(h); ever[h] += 1
-        days[h] += (horizon - since) / 86400.0
-        for m, mt in enumerate(mark_ts):
-            hm = holder
-            for t_, w in changes:
-                if t_ <= mt:
-                    hm = w
-                else:
-                    break
-            hold_at[m][hm] += 1
-    first = by_team[holder][0] if by_team[holder] else None
-    if first is not None:
-        u = sched[first]
-        p_home = probs[first]
-        next_def = round(1000 * (p_home if u['home'] == holder else 1 - p_home))
-    teams = sorted({t for c in hold_at for t in c} | set(ever) | {holder} | set(days))
-    table = []
-    for t in teams:
-        if t in DEFUNCT:
-            continue
-        table.append([fidx[t], round(elo_now(t)), [round(1000 * c[t] / SIMS) for c in hold_at],
-                      round(1000 * ever[t] / SIMS) if t != holder else 1000, round(days[t] / SIMS, 1)])
-    table.sort(key=lambda r: (-(r[2][-1] if r[2] else 0), -r[4]))
-    return dict(sims=SIMS, marks=marks, table=table, nextDefence=next_def,
-                ratings=sorted(([fidx[t], round(elo_now(t))] for t in fran_ids if t not in DEFUNCT and t in elo),
-                               key=lambda r: -r[1]))
-
-
-odds = shield_odds()
-if odds:
-    print('odds: next defence', odds['nextDefence'], 'per mille; top at season end:',
-          ', '.join(f"{fran_ids[r[0]]} {r[2][-1] / 10:.1f}%" for r in odds['table'][:4]))
-
 # ---------------------------------------------------------------- alternate timelines
 # The same games, with the shield starting somewhere else. Two chains that reach the same holder at the same
 # moment are identical from then on, so for the "start later" timelines the interesting fact is when they merge.
@@ -618,11 +514,9 @@ print('alternate timelines:', [(a['season'], a['merged'], '/', a['teams'], 'medi
 
 # games that should have finished at least three days ago but have no result: the source has stalled
 stale = [p for p in pending if p['date'] <= TODAY - dt.timedelta(days=3)]
-if nxt and odds:
-    nxt['p'] = odds['nextDefence']
 with open(os.path.join(os.path.dirname(OUT), 'title_games.json'), 'w', encoding='utf-8') as f:
     json.dump(title_gids, f, separators=(',', ':'))
-meta_out = dict(meta=dict(meta, nextGame=nxt, routes=routes, odds=odds, alts=alts, stalePending=len(stale),
+meta_out = dict(meta=dict(meta, nextGame=nxt, routes=routes, alts=alts, stalePending=len(stale),
                           stalePendingExample=None if not stale else f"{stale[0]['date']} {stale[0]['an']} at {stale[0]['hn']}"),
                 fran=out['fran'], names=names, seasons=seasons)
 with open(os.path.join(os.path.dirname(OUT), 'meta.json'), 'w', encoding='utf-8') as f:
