@@ -1,20 +1,20 @@
 {
- "generated": "2026-12-15",
- "lastGame": "2026-12-14",
- "totalGames": 73557,
- "titleGames": 7546,
- "reigns": 3250,
- "holder": "Miami Heat",
- "holderSince": "2026-12-14",
+ "generated": "2026-12-22",
+ "lastGame": "2026-12-21",
+ "totalGames": 73611,
+ "titleGames": 7549,
+ "reigns": 3253,
+ "holder": "Toronto Raptors",
+ "holderSince": "2026-12-20",
  "nextGame": {
-  "date": "2026-12-16",
-  "utc": "2026-12-17T01:00Z",
-  "home": "Memphis Grizzlies",
-  "away": "Miami Heat",
+  "date": "2026-12-22",
+  "utc": "2026-12-23T00:00Z",
+  "home": "Washington Wizards",
+  "away": "Toronto Raptors",
   "kind": 0,
   "cup": false,
-  "opp": 10,
-  "pending": false,
-  "p": 437
+  "opp": 44,
+  "pending": true,
+  "p": 591
  }
 }
