@@ -353,7 +353,8 @@ def player_stats():
 
 import hashlib
 try:
-    meta['players'] = player_stats()
+    # the site no longer shows player stats; set SHIELD_PLAYERS=1 to collect them again
+    meta['players'] = player_stats() if os.environ.get('SHIELD_PLAYERS', '').strip() not in ('', '0') else None
 except Exception as e:      # never let the optional player stats break the site
     print('note: player stats skipped:', e)
     meta['players'] = None
@@ -410,15 +411,13 @@ now_html = (f'<a href="#team-{esc(fran[cur[1]]["id"])}"><b>{esc(names[cur[2]])}<
             f'{fmt(cur[3])}.')
 stats_html = ''.join(f'<div><dt>{b}</dt><dd>{a}</dd></div>' for a, b in (
     (f'{cur[5]:,}', 'day' if cur[5] == 1 else 'days'), (f'{cur[6]:,}', 'defence' if cur[6] == 1 else 'defences'),
-    (f'#{cur[0]:,}', 'reign overall'), (ordinal(team_reigns), 'reign for the franchise')))
+    (f'#{cur[0]:,}', 'reign overall')))
 more = ''
 if capture and cur[11] is not None:
     n = cur[6]
     won_from = names[cur[14]] if cur[14] is not None else lab(cur[11])
-    more = (f"They took it from the {esc(won_from)}, {capture[8]}-{capture[7]}, on {fmt(capture[0])} and have "
-            f"defended it {n:,} time{'' if n == 1 else 's'} since.")
-    if n == 0:
-        more = f"They took it from the {esc(won_from)}, {capture[8]}-{capture[7]}, on {fmt(capture[0])}. Their first defence is next."
+    more = (f"Took it from the {esc(won_from)}, {capture[8]}-{capture[7]}. "
+            f"{ordinal(team_reigns)} reign for the franchise.")
 ng = meta.get('nextGame')
 next_html, next_hidden = '', ' hidden'
 if ng:
@@ -432,22 +431,6 @@ if ng:
                  else f"Next defence: {what}, {fmt(ng['date'])}.")
 
 
-def reign_row(r):
-    began = fmt(r[3]) + (f' <span class="k">{START_K[r[7]]}</span>' if r[7] else '')
-    ended = (fmt(r[4]) + (f' <span class="k">{END_K[r[8]]}</span>' if r[8] else '')) if r[4] else '<b>holding</b>'
-    won_from = ('<span class="k">awarded</span>' if r[11] is None
-                else esc(names[r[14]] if r[14] is not None else lab(r[11])))
-    lost_to = ('<span class="k">-</span>' if r[12] is None
-               else esc(names[r[15]] if r[15] is not None else lab(r[12])))
-    return (f'<tr class="{"cur" if r[13] else ""}"><td class="n hide-sm">{r[0]}</td><td class="first">{tlink(r[1], names[r[2]])}</td>'
-            f'<td class="hide-sm">{won_from}</td><td class="d">{began}</td><td class="d">{ended}</td><td>{lost_to}</td>'
-            f'<td class="n">{r[6]}</td><td class="n">{r[5]}</td></tr>')
-
-
-recent = ('<thead><tr><th class="n hide-sm">#</th><th>Holder</th><th class="hide-sm">Won from</th><th>Began</th><th>Ended</th>'
-          '<th>Lost to</th><th class="n">Def.</th><th class="n">Days</th></tr></thead><tbody>'
-          + ''.join(reign_row(r) for r in reversed(reigns[-10:])) + '</tbody>')
-
 with open(os.path.join(HERE, 'template.html'), encoding='utf-8') as f:
     template = f.read()
 body_start = template.index('</style>') + len('</style>')
@@ -460,7 +443,7 @@ except ImportError:
 SHARE = bool(SITE_URL and cards)
 M['meta']['share'] = SITE_URL + '/t/' if SHARE else None
 subs = {'__META__': script_json(M), '__NOW__': now_html, '__NOWSTATS__': stats_html, '__NOWMORE__': more,
-        '__NEXT__': next_html, '__NEXTHIDDEN__': next_hidden, '__RECENT__': recent,
+        '__NEXT__': next_html, '__NEXTHIDDEN__': next_hidden,
         '__ASOF__': f"Results through {fmt(meta['lastGame'])}"}
 for token in subs:
     assert template_body.count(token) == 1, token
