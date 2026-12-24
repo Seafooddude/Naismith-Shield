@@ -1,19 +1,19 @@
 {
  "generated": "2026-12-23",
- "lastGame": "2026-12-22",
- "totalGames": 73614,
- "titleGames": 7550,
- "reigns": 3254,
- "holder": "Washington Wizards",
- "holderSince": "2026-12-22",
+ "lastGame": "2026-12-23",
+ "totalGames": 73616,
+ "titleGames": 7551,
+ "reigns": 3255,
+ "holder": "Cleveland Cavaliers",
+ "holderSince": "2026-12-23",
  "nextGame": {
-  "date": "2026-12-23",
-  "utc": "2026-12-24T00:00Z",
-  "home": "Washington Wizards",
-  "away": "Cleveland Cavaliers",
+  "date": "2026-12-27",
+  "utc": "2026-12-27T23:00Z",
+  "home": "Cleveland Cavaliers",
+  "away": "Washington Wizards",
   "kind": 0,
   "cup": false,
-  "opp": 5,
-  "pending": true
+  "opp": 44,
+  "pending": false
  }
 }
