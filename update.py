@@ -164,8 +164,11 @@ def update_live():
             kept = {}
     # dates with games that are due but still unplayed in the season file
     due = set()
-    season_file = os.path.join(WORK, 'espn', f'nba_schedule_{CUR_SEASON}.csv')
-    if os.path.exists(season_file):
+    # from opening night until November the games are already in next season's file
+    for year in (CUR_SEASON, CUR_SEASON + 1):
+        season_file = os.path.join(WORK, 'espn', f'nba_schedule_{year}.csv')
+        if not os.path.exists(season_file):
+            continue
         with open(season_file, encoding='utf-8', newline='') as f:
             for x in csv.DictReader(f):
                 if x['status_type_completed'].lower() == 'true' or x['status_type_name'] != 'STATUS_SCHEDULED':
@@ -254,121 +257,6 @@ def check_build():
     return bad
 
 
-# ------------------------------------------------------------------ player stats in shield games (2015-16 onward)
-# ESPN player box scores, one file per season (about 18 MB each). Only the rows for games with the shield on the
-# line are kept, in work/players/shield_YYYY.csv; the big file is deleted once read. Finished seasons are read
-# once; the current season is re-read at most every 6 hours. Player stats are optional: if a download fails the
-# site is built with whatever was extracted before.
-PLAYERS = ('https://github.com/sportsdataverse/sportsdataverse-data/releases/download/'
-           'espn_nba_player_boxscores/player_box_{year}.csv')
-P_COLS = {'game_id', 'athlete_id', 'athlete_display_name', 'team_name', 'minutes', 'points', 'rebounds', 'assists',
-          'did_not_play'}
-P_KEEP = ['game_id', 'athlete_id', 'athlete_display_name', 'team_name', 'minutes', 'points', 'rebounds', 'assists']
-P_TEAM_FIX = {'Trail Blazers': 'Trailblazers', '76ers': 'Sixers'}
-pdir = os.path.join(WORK, 'players')
-
-
-def season_of(iso):
-    d = dt.date.fromisoformat(iso)
-    return d.year + 1 if d.month >= 8 else d.year
-
-
-def player_stats():
-    try:
-        with open(os.path.join(build, 'title_games.json'), encoding='utf-8') as f:
-            tg = json.load(f)
-    except (OSError, ValueError):
-        return None
-    by_gid = {str(r[0]): r for r in tg}
-    os.makedirs(pdir, exist_ok=True)
-    first_season = 2016
-    for year in range(first_season, CUR_SEASON + 1):
-        ids = sorted(g for g, r in by_gid.items() if season_of(r[1]) == year)
-        sig = hashlib.sha256(','.join(ids).encode()).hexdigest()
-        ext, sig_path = os.path.join(pdir, f'shield_{year}.csv'), os.path.join(pdir, f'shield_{year}.sig')
-        fresh = (os.path.exists(ext) and os.path.exists(sig_path) and open(sig_path).read().strip() == sig and
-                 (year < CUR_SEASON or time.time() - os.path.getmtime(ext) < 6 * 3600))
-        if fresh or not ids:
-            continue
-        raw = os.path.join(pdir, f'raw_{year}.csv')
-        try:
-            print('fetching player box scores', year)
-            if not fetch(PLAYERS.format(year=year), raw, P_COLS, 1, optional=True):
-                continue
-        except SystemExit as e:             # fetch gives up with SystemExit; players are optional
-            print('note: player box scores unavailable:', e)
-            continue
-        want = set(ids)
-        with open(raw, encoding='utf-8', newline='') as f, open(ext + '.tmp', 'w', encoding='utf-8', newline='') as o:
-            w = csv.writer(o)
-            w.writerow(P_KEEP)
-            for x in csv.DictReader(f):
-                if x['game_id'] in want and x['did_not_play'].lower() != 'true' and x['points'] not in ('', None):
-                    w.writerow([x[c] for c in P_KEEP])
-        os.replace(ext + '.tmp', ext)
-        with open(sig_path, 'w') as f:
-            f.write(sig)
-        os.remove(raw)
-    fr_of = {f['id']: i for i, f in enumerate(fran)}
-    agg, best, covered, last = {}, [], set(), None
-    for year in range(first_season, CUR_SEASON + 1):
-        ext = os.path.join(pdir, f'shield_{year}.csv')
-        if not os.path.exists(ext):
-            continue
-        with open(ext, encoding='utf-8', newline='') as f:
-            for x in csv.DictReader(f):
-                r = by_gid.get(x['game_id'])
-                fr = fr_of.get(P_TEAM_FIX.get(x['team_name'], x['team_name']))
-                if r is None or fr is None:
-                    continue
-                gid, date, h, o, hw = r[0], r[1], r[2], r[3], r[4]
-                if fr not in (h, o):
-                    continue
-                covered.add(x['game_id']); last = max(last or date, date)
-                won = (fr == h and hw == 1) or (fr == o and hw == 0)
-                took = fr == o and hw == 0
-                pts, reb, ast = (int(float(x[c] or 0)) for c in ('points', 'rebounds', 'assists'))
-                a = agg.setdefault(x['athlete_id'], dict(name=x['athlete_display_name'], fr=fr, last=date, g=0, pts=0,
-                                                         reb=0, ast=0, w=0, took=0, held=0))
-                if date >= a['last']:
-                    a['fr'], a['last'], a['name'] = fr, date, x['athlete_display_name']
-                a['g'] += 1; a['pts'] += pts; a['reb'] += reb; a['ast'] += ast
-                a['w'] += won; a['took'] += took; a['held'] += (fr == h and hw == 1)
-                # outcome from the player's side: 0 defended it, 1 lost it, 2 took it, 3 failed to take it
-                outcome = (0 if hw else 1) if fr == h else (2 if not hw else 3)
-                best.append([x['athlete_display_name'], fr, date, pts, reb, ast, o if fr == h else h, outcome])
-    if not agg:
-        return None
-    rows = list(agg.values())
-
-    def top(key, n=15, min_g=0):
-        sel = [a for a in rows if a['g'] >= min_g]
-        sel.sort(key=lambda a: (-key(a), a['name']))
-        return [[a['name'], a['fr'], a['g'], a['pts'], a['reb'], a['ast'], a['w'], a['took'], a['held']] for a in sel[:n]]
-    best.sort(key=lambda b: (-b[3], b[2]))
-    return dict(since='2015-16', games=len(covered), through=last,
-                points=top(lambda a: a['pts']), ppg=top(lambda a: a['pts'] / a['g'], 10, 40),
-                took=top(lambda a: a['took'], 10), held=top(lambda a: a['held'], 10), best=best[:15])
-
-
-import hashlib
-try:
-    # the site no longer shows player stats; set SHIELD_PLAYERS=1 to collect them again
-    meta['players'] = player_stats() if os.environ.get('SHIELD_PLAYERS', '').strip() not in ('', '0') else None
-except Exception as e:      # never let the optional player stats break the site
-    print('note: player stats skipped:', e)
-    meta['players'] = None
-if meta['players']:
-    print(f"players: {meta['players']['games']} shield games covered through {meta['players']['through']}; top scorer "
-          f"{meta['players']['points'][0][0]} {meta['players']['points'][0][3]}")
-
-problems = check_build()
-if problems:
-    print('\nThe new build looks wrong:\n  - ' + '\n  - '.join(problems))
-    if not FORCE:
-        raise SystemExit('Refusing to publish. The previous site is unchanged. Set SHIELD_FORCE=1 to publish anyway.')
-    print('SHIELD_FORCE is set: publishing anyway.')
-
 # ------------------------------------------------------------------ assemble the page
 SITE_URL = os.environ.get('SITE_URL', '').strip().rstrip('/')   # e.g. https://naismith-shield.pages.dev
 START_K = ['', 'playoffs', 'play-in', 'awarded']
@@ -410,7 +298,8 @@ team_reigns = sum(1 for r in reigns if r[1] == cur[1])
 now_html = (f'<a href="#team-{esc(fran[cur[1]]["id"])}"><b>{esc(names[cur[2]])}</b></a> have held the shield since '
             f'{fmt(cur[3])}.')
 stats_html = ''.join(f'<div><dt>{b}</dt><dd>{a}</dd></div>' for a, b in (
-    (f'{cur[5]:,}', 'day' if cur[5] == 1 else 'days'), (f'{cur[6]:,}', 'defence' if cur[6] == 1 else 'defences'),
+    *(((f'{cur[5]:,}', 'day' if cur[5] == 1 else 'days'), (f'{cur[6]:,}', 'defence' if cur[6] == 1 else 'defences'))
+      if cur[5] or cur[6] else ()),               # a brand-new reign has nothing to count yet
     (f'#{cur[0]:,}', 'reign overall')))
 more = ''
 if capture and cur[11] is not None:
@@ -452,7 +341,7 @@ template_body = re.sub('|'.join(subs), lambda m: subs[m.group(0)], template_body
 
 holder_label = lab(cur[1])
 desc = (f"The {holder_label} hold the Naismith Shield, the NBA's lineal title. "
-        "Every reign since 1946, with team records and head-to-head.")
+        "Every reign since 1946, with every team and season.")
 seo = [
     '<meta charset="utf-8">',
     '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">',
@@ -590,8 +479,13 @@ write('status.json', json.dumps(dict(generated=meta['generated'], lastGame=meta[
                                      holderSince=cur[3], nextGame=ng), indent=1) + '\n')
 # ------------------------------------------------------------------ change alerts (Bluesky)
 import alerts
+try:
+    with open(os.path.join(build, 'season_results.json'), encoding='utf-8') as f:
+        season_results = json.load(f)
+except (OSError, ValueError):
+    season_results = []
 alerts.run(dict(out=OUT, work=WORK, cards=cards, today=TODAY, names=names, fran=fran, cur=cur,
                 prev_reign=reigns[-2] if len(reigns) > 1 else None, capture=capture, ng=ng, site=SITE_URL,
-                routes=meta.get('routes') or []))
+                routes=meta.get('routes') or [], reigns=reigns, games=games, results=season_results))
 
 print('site written to', OUT, '(SITE_URL set)' if SITE_URL else '(no SITE_URL: canonical, share image and sitemap skipped)')

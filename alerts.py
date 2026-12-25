@@ -5,7 +5,7 @@ site update carries on.
 
 Schedule (the workflow runs every 30 minutes from 17:00 to 07:59 UTC; times below are UTC hours in that window):
   morning post   every day, on the first run at or after BLUESKY_MORNING_HOUR_UTC (default 20: 9am New Zealand
-                 summer time, 8am winter): who holds the shield, the next defence, the closest challengers
+                 summer time, 8am winter): who holds the shield, the next defence, and a storyline
                  (plus how they got it, if the shield changed hands since the last post, and "on the line
                  right now" if the holder is mid-game)
   evening post   only if the shield changed hands since the last change post, on the first run at or after
@@ -25,6 +25,8 @@ Settings (environment variables; the workflow fills them from repository secrets
 Each change post is recorded in site/alerts.json, so a change is only ever posted once. On the first run with Bluesky
 set up, the current reign is recorded without posting, so turning alerts on never posts old news. As a second guard,
 the bot's recent posts are checked before posting.
+
+stories.py picks the storylines, from results only.
 """
 import datetime as dt
 import json
@@ -32,6 +34,8 @@ import os
 import re
 import urllib.error
 import urllib.request
+
+import stories
 
 BSKY = os.environ.get('SHIELD_BSKY_URL', 'https://bsky.social/xrpc/')   # override only for testing
 MAX_AGE_DAYS = 2            # changes older than this when first noticed (after an outage) are recorded, not posted
@@ -83,12 +87,30 @@ def _fit(blocks, tail):
     return blocks[0][:290 - len(tail)] + '…' + tail
 
 
+def _facts(ctx):
+    """Rows for stories.py, each reign with its team's name on the end. None if they were not supplied."""
+    if not (ctx.get('reigns') and ctx.get('games')):
+        return None
+    return [r + [ctx['names'][r[2]]] for r in ctx['reigns']], ctx['games'], ctx.get('results') or []
+
+
+def _stories(kind, ctx, *args, **kw):
+    """Storylines, best first. A fault here must never cost us the post, so it falls back to none."""
+    try:
+        f = _facts(ctx)
+        return getattr(stories, kind)(*f, *args, used=ctx.get('used') or (), **kw) if f else []
+    except Exception as e:
+        print('note: no storyline for this post:', type(e).__name__, e)
+        return []
+
+
 def compose(ctx):
-    """The change post: who took the shield, from whom, the score."""
+    """The change post: who took the shield, from whom, the score, and the best storyline about it."""
     names, fran, cur, prev, capture, ng, site = (ctx[k] for k in
                                                 ('names', 'fran', 'cur', 'prev_reign', 'capture', 'ng', 'site'))
     new_full, n = names[cur[2]], cur[0]
     new_short = _short(new_full)
+    story = None
     tags = [_tag(fran[cur[1]])]
     if capture and prev:
         old_full = names[prev[2]]
@@ -97,8 +119,15 @@ def compose(ctx):
         score = f"{capture[8]}-{capture[7]}"
         d = prev[5]
         reign = f"{d}-day reign" if d >= 1 else "reign of less than a day"
-        lead = f"The {new_full} take the Naismith Shield!"
-        detail = f"They beat the {old_full} {score} on {_day(cur[3])}, ending the {_poss(old_short)} {reign}."
+        lead = (f"The {new_full} take the Naismith Shield!", f"New holders: the {new_full} have the Naismith Shield!",
+                f"The Naismith Shield has a new home: the {new_full}!")[n % 3]
+        verb = stories.beat(capture[8] - capture[7])
+        told = _stories('change', ctx)
+        if told:
+            story, line = told[0]
+            detail = f"They {verb} the {old_full} {score} on {_day(cur[3])}. {line}"
+        else:
+            detail = f"They {verb} the {old_full} {score} on {_day(cur[3])}, ending the {_poss(old_short)} {reign}."
         alt_story = f"the {new_full} beat the {old_full} {score} on {_day(cur[3])} and take the shield from them"
         img = dict(kind='change', new_name=new_full, new_short=new_short, new_colour=fran[cur[1]].get('color'),
                    new_alt=fran[cur[1]].get('alt'), old_name=old_full, old_short=old_short,
@@ -117,14 +146,18 @@ def compose(ctx):
     except (KeyError, TypeError, ValueError):
         upcoming = bool(ng) and not ng.get('pending')
     if upcoming:
-        nxt = f"{'Next' if cur[6] else 'First'} defence: {ng['away']} at {ng['home']}, {_day(ng['date'])}."
+        nxt = f"{'Next' if cur[6] else 'First'} defence: {_short(ng['away'])} at {_short(ng['home'])}, {_day(ng['date'])}."
+        if prev and not cur[6] and names[prev[2]] in (ng['away'], ng['home']) and new_full in (ng['away'], ng['home']):
+            nxt = f"First defence is a rematch: {_short(ng['away'])} at {_short(ng['home'])}, {_day(ng['date'])}."
     tail = '\n\n' + ' '.join(tags + ['#NBA']) + (f"\n{site}" if site else '')
     text = _fit([lead, detail, nxt], tail)
-    marker = f"Reign number {n:,}."          # also how the bot recognises a post it already made
+    if nxt and nxt not in text:                          # too long: the date of the game is what we can spare
+        text = _fit([lead, detail.replace(f' on {_day(cur[3])}', '', 1), nxt], tail)
+    marker = f"Reign number {n:,}, since {_day(cur[3])} {cur[3][:4]}."   # also how the bot recognises a post it already made
     alt = f"Naismith Shield change: {alt_story}. {marker}"
     if img:
         img['site'] = _site_label(site)
-    return dict(text=text, alt=alt, marker=marker, reign=n, image=img)
+    return dict(text=text, alt=alt, marker=marker, reign=n, image=img, story=story)
 
 
 def compose_daily(ctx, new_holder=False):
@@ -135,14 +168,21 @@ def compose_daily(ctx, new_holder=False):
     short = _short(full)
     day = cur[5] + 1                                   # the day they took it is day 1
     defs = f"{_plural(cur[6], 'defence')} so far" if cur[6] else 'no defences yet'
-    lead = f"Day {day} with the Naismith Shield for the {full}, {defs}."
+    lead = (f"Day {day} with the Naismith Shield for the {full}, {defs}.",
+            f"The {full} hold the Naismith Shield: day {day}, {defs}.",
+            f"Still with the {full}: day {day} with the Naismith Shield, {defs}." if day > 3 else
+            f"Day {day} with the Naismith Shield for the {full}, {defs}.")[today.toordinal() % 3]
     how, how_img = '', ''
     prev, capture = ctx.get('prev_reign'), ctx.get('capture')
     tags = [_tag(fran[cur[1]])]
     if new_holder and prev and capture:
         how = f"They took it from the {names[prev[2]]}, {capture[8]}-{capture[7]}, since the last update."
         how_img = f"Took it from the {_short(names[prev[2]])}, {capture[8]}\u2013{capture[7]}"
+    kept = stories.last_defence(ctx['games'], cur, today) if ctx.get('games') else None
+    if kept and not how:
+        how = f"They {stories.beat(kept[7] - kept[8])} the {names[kept[6]]} {kept[7]}-{kept[8]} on {_day(kept[0])} to keep it."
     nxt, label, teams, when = '', '', '', ''
+    opponent = None
     if ng:
         now = ctx.get('now') or dt.datetime.now(dt.timezone.utc)
         try:
@@ -154,31 +194,41 @@ def compose_daily(ctx, new_holder=False):
         opp = next((f for f in fran if f.get('label') == opp_full), None)
         if opp and not opp.get('defunct'):
             tags.append(_tag(opp))
-        teams = f"{ng['away']} at {ng['home']}"
+            opponent = (fran.index(opp), _short(opp_full))
+        teams = f"{ng['away']} at {ng['home']}"                       # full names on the image, short in the text
+        brief = f"{_short(ng['away'])} at {_short(ng['home'])}"
         if live:
-            nxt, label, when = f"The shield is on the line right now: {teams}.", 'On the line right now', ''
+            nxt, label, when = f"The shield is on the line right now: {brief}.", 'On the line right now', ''
         elif started:
-            nxt, label, when = f"Waiting on the result of {teams}.", 'Waiting on the result', _day(ng['date'])
+            nxt, label, when = f"Waiting on the result of {brief}.", 'Waiting on the result', _day(ng['date'])
         else:
             tonight = ng['date'] == today.isoformat()
             when = ('Tonight, US time' if tonight else _day(ng['date']))
-            nxt = f"Next defence: {teams}, {'tonight (US time)' if tonight else _day(ng['date'])}."
+            nxt = f"Next defence: {brief}, {'tonight (US time)' if tonight else _day(ng['date'])}."
             label = 'Next defence'
     else:
         nxt, label, teams = "No games until the next schedule is out.", 'Next defence', 'When the next schedule is out'
     chal = ''
     rs = [r for r in ctx.get('routes') or [] if r[1] <= 3][:3]
     if rs:
-        chal = 'Closest challengers: ' + ', '.join(_short(fran[r[0]]['label']) for r in rs) + '.'
+        chal = 'Could take it soonest: ' + ', '.join(_short(fran[r[0]]['label']) for r in rs) + '.'
     tail = '\n\n' + ' '.join(tags + ['#NBA']) + (f"\n{site}" if site else '')
-    text = _fit([lead, how, nxt, chal], tail)
+    waiting = label in ('On the line right now', 'Waiting on the result')
+    told = _stories('daily', ctx, today, None if waiting else opponent, ng['date'] if ng and not waiting else None, chal)
+    # the best storyline that fits; the fixed facts (who, how, what next) always come first
+    story, text = None, _fit([lead, how, nxt], tail)
+    for key, line in told:
+        longer = _fit([lead, how, nxt, line], tail)
+        if longer.count(line):
+            story, text = key, longer
+            break
     marker = f"Reign number {cur[0]:,}, day {day}."
     alt = (f"Naismith Shield daily update: the {full} hold the shield, day {day}, {defs}. "
            f"{label + ': ' + teams + ('. ' + when if when else '') + '. ' if teams else ''}{marker}")
     img = dict(kind='morning', name=full, short=short, colour=fran[cur[1]].get('color'), alt=fran[cur[1]].get('alt'),
                day=day, defences=defs[0].upper() + defs[1:], next_label=label, next_teams=teams, next_when=when,
                how=how_img, site=_site_label(site))
-    return dict(text=text, alt=alt, marker=marker, reign=cur[0], image=img)
+    return dict(text=text, alt=alt, marker=marker, reign=cur[0], image=img, story=story)
 
 
 def _call(method, body=None, token=None, raw=None, ctype='application/json', get=False):
@@ -230,7 +280,8 @@ def post_bluesky(handle, password, post, image_path):
             if marker in rec.get('text', '') + ' ' + alts:
                 return 'already posted'
     except RuntimeError as e:
-        print('note: could not check recent Bluesky posts:', e)
+        # better a late post than a double one: the next run tries again
+        raise RuntimeError(f'could not check recent posts, so nothing was posted this time ({e})') from None
     with open(image_path, 'rb') as f:
         blob = _call('com.atproto.repo.uploadBlob', token=token, raw=f.read(), ctype='image/png')['blob']
     record = {
@@ -246,12 +297,41 @@ def post_bluesky(handle, password, post, image_path):
 
 
 def run(ctx):
+    flag = os.path.join(ctx['work'], 'alert_failed')
+    if os.path.exists(flag):
+        os.remove(flag)
     try:
         _run(ctx)
     except Exception as e:                     # alerts must never break the site update
         print('note: alerts skipped:', type(e).__name__, e)
         if os.environ.get('GITHUB_ACTIONS'):          # shows as a yellow warning on the run's page
             print(f'::warning title=Bluesky alert failed::{e}')
+        # Once a day, leave a note that makes the workflow's last step fail (after the site is saved), so GitHub
+        # emails the owner. The rest of that day's failures only show the warning.
+        try:
+            path = os.path.join(ctx['out'], 'alerts.json')
+            rec, day = _load(path), ctx['today'].isoformat()
+            if rec.get('failed') != day:
+                rec['failed'] = day
+                _save(path, rec)
+                with open(flag, 'w', encoding='utf-8') as f:
+                    f.write(f'Bluesky post failed: {e}\n')
+        except OSError as e2:
+            print('note: could not record the failure:', e2)
+
+
+def _load(path):
+    try:
+        with open(path, encoding='utf-8') as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+
+def _save(path, rec):
+    with open(path + '.tmp', 'w', encoding='utf-8') as f:
+        json.dump(rec, f)
+    os.replace(path + '.tmp', path)
 
 
 def _flag(name):
@@ -279,15 +359,25 @@ def _run(ctx):
     evening_hour = hour('BLUESKY_EVENING_HOUR_UTC', 7)
     asap = os.environ.get('BLUESKY_CHANGE_TIMING', '').strip().lower() in ('asap', 'now', 'immediate', 'straight away')
     rec_path = os.path.join(out, 'alerts.json')
-    try:
-        with open(rec_path, encoding='utf-8') as f:
-            rec = json.load(f)
-    except (OSError, ValueError):
-        rec = {}
+    rec = _load(rec_path)
+    # A reign is recognised by its start date and team. The reign number alone is not enough: if the source
+    # corrects an old result, every later number can shift.
+    key = f"{cur[3]} {ctx['fran'][cur[1]]['id']}"
+
+    def remember(post):
+        if post.get('story'):
+            rec['stories'] = (rec.get('stories') or [])[-7:] + [post['story']]
+
+    def is_new(field):
+        old = rec.get(field + '_key')
+        if old:
+            return key != old and cur[3] >= old[:10]
+        return cur[0] > (rec.get(field) or 0)          # records written before the key existed
     adir = os.path.join(work, 'alerts')
     os.makedirs(adir, exist_ok=True)
+    ctx = dict(ctx, used=rec.get('stories') or [])        # recent storylines, so posts do not repeat themselves
     change = compose(ctx)
-    daily = compose_daily(ctx, new_holder=rec.get('daily_reign') not in (None, cur[0]) or
+    daily = compose_daily(ctx, new_holder=(rec.get('daily_reign') is not None and is_new('daily_reign')) or
                           (_flag('SHIELD_ALERT_PREVIEW') and cur[5] <= 1))
 
     def draw(post, name):
@@ -328,17 +418,21 @@ def _run(ctx):
     post_now = _flag('SHIELD_ALERT_POST_NOW')
     if last is None and not post_now:
         rec['bluesky'] = cur[0]; changed = True
-        rec.setdefault('daily_reign', cur[0])
+        rec['bluesky_key'] = key
+        if 'daily_reign' not in rec:
+            rec['daily_reign'], rec['daily_reign_key'] = cur[0], key
         print(f'alerts: Bluesky set up; recorded reign #{cur[0]:,} without posting (only new changes are posted)')
-    elif post_now or (cur[0] > (last or 0) and (asap or pos(now.hour) >= pos(evening_hour))):
+    elif post_now or (is_new('bluesky') and (asap or pos(now.hour) >= pos(evening_hour))):
         age = (today - dt.date.fromisoformat(cur[3])).days
         if age > MAX_AGE_DAYS and not post_now:
             print(f'alerts: reign #{cur[0]:,} began {age} days ago; recorded without posting')
         else:
             print('alerts: Bluesky change post', post_bluesky(handle, password, change, draw(change, 'change-alert.png')))
-            rec['daily_reign'] = cur[0]          # announced, so the next morning post need not explain it
-        rec['bluesky'] = max(cur[0], last or 0); changed = True
-    elif cur[0] > (last or 0):
+            remember(change)
+            rec['daily_reign'], rec['daily_reign_key'] = cur[0], key          # announced, so the next morning post need not explain it
+        rec['bluesky'], rec['bluesky_key'] = cur[0], key
+        _save(rec_path, rec)                     # at once, in case the morning post below fails
+    elif is_new('bluesky'):
         print(f'alerts: the shield has changed hands; the change post waits for {evening_hour:02d}:00 UTC')
 
     # 2. morning: who holds it, every day
@@ -348,9 +442,8 @@ def _run(ctx):
                                               and rec.get('daily') != window_day)
     if want:
         print('alerts: Bluesky morning post', post_bluesky(handle, password, daily, draw(daily, 'daily-update.png')))
-        rec['daily'], rec['daily_reign'] = window_day, cur[0]; changed = True
+        remember(daily)
+        rec['daily'], rec['daily_reign'], rec['daily_reign_key'] = window_day, cur[0], key; changed = True
 
     if changed:
-        with open(rec_path + '.tmp', 'w', encoding='utf-8') as f:
-            json.dump(rec, f)
-        os.replace(rec_path + '.tmp', rec_path)
+        _save(rec_path, rec)

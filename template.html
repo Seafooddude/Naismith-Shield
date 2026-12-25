@@ -28,11 +28,11 @@
 .band,.site-head,.foot,.skip{--focus:var(--gold)}
 html{scroll-padding-top:76px}
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--ink);font:.9375rem/1.55 var(--sans);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
 .wrap{max-width:1200px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
 p{margin:0 0 10px;max-width:68ch}
 a{color:var(--link)}
-.muted{color:var(--muted)} .small{font-size:13.5px}
+.muted{color:var(--muted)} .small{font-size:.8438rem}
 :focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:2px}
 /* visually hidden but read by screen readers */
 .sr{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
@@ -41,19 +41,19 @@ a{color:var(--link)}
 .band{background:var(--band);color:var(--on-band)}
 .mark{display:inline-flex;align-items:center;gap:12px;color:var(--on-band);text-decoration:none}
 .mark svg{width:34px;height:38px;flex:none}
-.mark span{font:800 26px/1 var(--display);letter-spacing:.02em;text-transform:uppercase}
-.now{margin:0;font-size:19px;font-weight:400;line-height:1.4;color:var(--on-band-muted);max-width:none}
+.mark span{font:800 1.625rem/1 var(--display);letter-spacing:.02em;text-transform:uppercase}
+.now{margin:0;font-size:1.1875rem;font-weight:400;line-height:1.4;color:var(--on-band-muted);max-width:none}
 .now a{color:inherit;text-decoration:none}
 .now b{display:block;color:var(--on-band);font:800 clamp(54px,10.5vw,124px)/.86 var(--display);text-transform:uppercase;letter-spacing:.005em;margin:0 0 14px}
 .now a:hover b{color:var(--gold)}
 dl.stats{display:flex;flex-wrap:wrap;gap:12px 40px;margin:22px 0 18px}
 dl.stats div{display:flex;flex-direction:column-reverse}
-dl.stats dt{font-size:13px;color:var(--muted)}
-dl.stats dd{margin:0;font:700 38px/1 var(--display);letter-spacing:.01em}
+dl.stats dt{font-size:.8125rem;color:var(--muted)}
+dl.stats dd{margin:0;font:700 2.375rem/1 var(--display);letter-spacing:.01em}
 .band dl.stats dt{color:var(--on-band-muted)}
 .band dl.stats dd{color:var(--on-band)}
-#nowMore{color:var(--on-band);font-size:16px;max-width:62ch}
-.next{margin:12px 0 0;padding:10px 14px;background:var(--band2);border-left:3px solid var(--gold);color:var(--on-band);font-size:14.5px;max-width:62ch}
+#nowMore{color:var(--on-band);font-size:1rem;max-width:62ch}
+.next{margin:12px 0 0;padding:10px 14px;background:var(--band2);border-left:3px solid var(--gold);color:var(--on-band);font-size:.9062rem;max-width:62ch}
 .next.pend{border-left-color:var(--on-band-muted);color:var(--on-band-muted)}
 .next .k{color:var(--on-band-muted)}
 .next a,#nowMore a{color:var(--gold)}
@@ -62,7 +62,7 @@ dl.stats dd{margin:0;font:700 38px/1 var(--display);letter-spacing:.01em}
 .lineage{margin:30px 0 0}
 .chain{display:flex;gap:3px;list-style:none;margin:0;padding:0;min-height:58px}
 .chain li{flex:1 1 0;min-width:76px;display:flex}
-.chain a{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;padding:6px 8px;background:var(--band2);color:var(--on-band);text-decoration:none;font-size:12.5px;line-height:1.25;overflow:hidden;white-space:nowrap}
+.chain a{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;padding:6px 8px;background:var(--band2);color:var(--on-band);text-decoration:none;font-size:.7812rem;line-height:1.25;overflow:hidden;white-space:nowrap}
 .chain a:hover{outline:1px solid var(--on-band-muted);outline-offset:-1px}
 .chain .nm{font-weight:600;overflow:hidden;text-overflow:ellipsis}
 .chain .dy{overflow:hidden;text-overflow:ellipsis}
@@ -70,28 +70,28 @@ dl.stats dd{margin:0;font:700 38px/1 var(--display);letter-spacing:.01em}
 .chain li.cur{position:relative}
 .chain li.cur a{box-shadow:inset 0 0 0 3px var(--gold)}
 .chain li.cur::after{content:'';position:absolute;left:0;right:0;bottom:-7px;height:3px;background:var(--gold)}
-.lineage figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;font-size:12.5px;color:var(--on-band-muted);margin-top:8px}
+.lineage figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;font-size:.7812rem;color:var(--on-band-muted);margin-top:8px}
 
 /* ---------- page ---------- */
 .page{padding-top:8px;padding-bottom:72px}
-h2,.panel h1{font:800 34px/1.05 var(--display);text-transform:uppercase;letter-spacing:.01em;margin:52px 0 12px}
+h2,.panel h1{font:800 2.125rem/1.05 var(--display);text-transform:uppercase;letter-spacing:.01em;margin:52px 0 12px}
 section.panel>h2:first-child,section.panel>h1:first-child{margin-top:36px}
 h1:focus,h2:focus,h3:focus{outline:none}
-h3,h2.h3{font:700 15px/1.55 var(--sans);text-transform:none;letter-spacing:normal;margin:0 0 8px}
-.lede{color:var(--muted);font-size:14.5px;margin-bottom:16px}
+h3,h2.h3{font:700 .9375rem/1.55 var(--sans);text-transform:none;letter-spacing:normal;margin:0 0 8px}
+.lede{color:var(--muted);font-size:.9062rem;margin-bottom:16px}
 section.panel{display:none} section.panel.on{display:block}
 .scroll{overflow-x:auto;max-width:100%}
-table{border-collapse:collapse;width:100%;font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:.875rem}
 #rec-def,#odd-up,#tmFrom,#ssTeams{max-width:760px}
 th,td{text-align:left;padding:8px 14px 8px 0;border-bottom:1px solid var(--hair);vertical-align:top}
-th{font-weight:600;font-size:12.5px;color:var(--muted);white-space:nowrap;border-bottom:2px solid var(--ink);padding-top:4px;padding-bottom:7px}
+th{font-weight:600;font-size:.7812rem;color:var(--muted);white-space:nowrap;border-bottom:2px solid var(--ink);padding-top:4px;padding-bottom:7px}
 th:has(>button){padding-top:1px;padding-bottom:4px}
 th button{all:unset;cursor:pointer;color:inherit;font-weight:inherit;display:inline-block;padding:3px 0;min-height:24px;min-width:24px;box-sizing:border-box}
 th button:hover{color:var(--ink)}
 th button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 th button[data-dir]{color:var(--ink)}
-th button[data-dir]::after{margin-left:4px;font-size:9px}
-th button::after{content:"\2195";content:"\2195" / "";margin-left:4px;font-size:10px;opacity:0;transition:opacity .1s}
+th button[data-dir]::after{margin-left:4px;font-size:.5625rem}
+th button::after{content:"\2195";content:"\2195" / "";margin-left:4px;font-size:.625rem;opacity:0;transition:opacity .1s}
 th button:hover::after,th button:focus-visible::after{opacity:.45}
 th button[data-dir="d"]::after{opacity:1;content:"\25BC";content:"\25BC" / ""} th button[data-dir="a"]::after{opacity:1;content:"\25B2";content:"\25B2" / ""}
 td.n,th.n{white-space:nowrap;text-align:right;padding-right:14px}
@@ -100,44 +100,42 @@ td.first{white-space:nowrap}
 tbody tr:hover td{background:var(--rowhover)}
 tr.cur td{background:var(--hl)}
 tr.cur td:first-child{box-shadow:inset 3px 0 0 var(--gold)}
-.k{color:var(--muted);font-size:12.5px}
-caption{caption-side:top;text-align:left;font-weight:700;font-size:15px;padding:0 0 8px}
-.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:28px 48px;margin:10px 0}
+.k{color:var(--muted);font-size:.7812rem}
+caption{caption-side:top;text-align:left;font-weight:700;font-size:.9375rem;padding:0 0 8px}
 dl.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px 40px;margin:28px 0 0}
 dl.facts div{border-top:2px solid var(--ink);padding-top:10px}
-dl.facts dt{font:800 20px/1.1 var(--display);text-transform:uppercase;letter-spacing:.02em;margin:0 0 6px}
-dl.facts dd{margin:0;color:var(--ink);font-size:14.5px}
-.controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:end;margin:8px 0 16px;font-size:13px}
+dl.facts dt{font:800 1.25rem/1.1 var(--display);text-transform:uppercase;letter-spacing:.02em;margin:0 0 6px}
+dl.facts dd{margin:0;color:var(--ink);font-size:.9062rem}
+.controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:end;margin:8px 0 16px;font-size:.8125rem}
 .controls label{display:flex;flex-direction:column;gap:4px;color:var(--muted);font-weight:600}
 .controls label.inline{flex-direction:row;align-items:center;gap:8px;font-weight:400;color:var(--ink)}
-select,input[type=search],input[type=number]{font:inherit;font-size:14px;color:var(--ink);background:var(--bg);border:1px solid var(--field);border-radius:6px;padding:7px 10px;min-width:0;height:38px}
+select,input[type=search],input[type=number]{font:inherit;font-size:.875rem;color:var(--ink);background:var(--bg);border:1px solid var(--field);border-radius:6px;padding:7px 10px;min-width:0;height:38px}
 select:hover,input:hover{border-color:var(--ink)}
 input::placeholder{color:var(--muted);opacity:1}
 input[type=checkbox]{accent-color:var(--band);width:16px;height:16px}
-button.btn{font:inherit;font-size:13.5px;font-weight:600;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:7px 14px;cursor:pointer}
+button.btn{font:inherit;font-size:.8438rem;font-weight:600;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:6px;padding:7px 14px;cursor:pointer}
 button.btn:hover:not(:disabled){border-color:var(--ink)} button.btn:disabled{opacity:.4;cursor:default}
-.tfilter{display:flex;align-items:center;gap:12px;margin:4px 0 10px;font-size:13px;font-weight:400}
+.tfilter{display:flex;align-items:center;gap:12px;margin:4px 0 10px;font-size:.8125rem;font-weight:400}
 caption .tfilter{margin:8px 0 2px}
 .tfilter input{width:220px;max-width:100%}
 caption+thead th button,th button{text-align:inherit}
-.pair .tfilter{margin-top:0}
-.pager{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:13.5px;color:var(--muted)}
-.tip{position:fixed;z-index:40;pointer-events:none;background:#0F1E3A;color:#F3F5F9;font-size:12.5px;padding:7px 10px;border-radius:6px;max-width:250px;display:none;line-height:1.45;box-shadow:0 6px 20px rgba(8,16,31,.25)}
+.pager{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:.8438rem;color:var(--muted)}
+.tip{position:fixed;z-index:40;pointer-events:none;background:#0F1E3A;color:#F3F5F9;font-size:.7812rem;padding:7px 10px;border-radius:6px;max-width:250px;display:none;line-height:1.45;box-shadow:0 6px 20px rgba(8,16,31,.25)}
 svg text{fill:var(--muted);font:11px var(--sans)} svg .bar-r{fill:var(--r1)} svg .grid{stroke:var(--rule);stroke-width:1}
 #loading{padding:30px 0;color:var(--muted)}
 #loading:empty{display:none}
 .yes{font-weight:600} .no{color:var(--muted)}
 td a,caption a,dd a,.lede a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rule)}
 td a:hover,dd a:hover,.lede a:hover{border-bottom-color:currentColor}
-.back{display:inline-block;padding:3px 0;margin-top:27px;font-size:14px;font-weight:600;text-decoration:none}
+.back{display:inline-block;padding:3px 0;margin-top:27px;font-size:.875rem;font-weight:600;text-decoration:none}
 .back:hover{text-decoration:underline}
 #tmName{margin-top:8px}
 .tall{max-height:560px;overflow-y:auto}
 .tall thead th{position:sticky;top:0;background:var(--bg)}
-.rules p{font-size:15.5px;line-height:1.65}
-.sm-only{display:none}
-.rules h3,.rules h2.h3{margin-top:26px;font-size:16px}
-pre.code{background:var(--hair);padding:10px 12px;border-radius:6px;font-size:12.5px;white-space:pre-wrap;word-break:break-all;max-width:68ch}
+.rules p{font-size:.9688rem;line-height:1.65}
+.sm-only,.sm-line,.controls label.sm-pick{display:none}
+.rules h3,.rules h2.h3{margin-top:26px;font-size:1rem}
+pre.code{background:var(--hair);padding:10px 12px;border-radius:6px;font-size:.7812rem;white-space:pre-wrap;word-break:break-all;max-width:68ch}
 
 /* ---------- new sections ---------- */
 i.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:8px;vertical-align:0;flex:none;box-shadow:0 0 0 1px var(--edge)}
@@ -149,11 +147,7 @@ ol.route .rd{display:inline-block;min-width:64px;color:var(--muted)}
 .tl-wrap{position:relative;width:100%;touch-action:pan-y;user-select:none}
 #tl{display:block;cursor:grab}
 #tl:active{cursor:grabbing}
-.tl-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:4px}
-.alts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px 40px;margin-top:20px}
-.alt{border-top:2px solid var(--ink);padding-top:10px}
-.alt h3{font:800 20px/1.15 var(--display);text-transform:uppercase;letter-spacing:.02em;margin:0 0 6px}
-.alt p{font-size:14.5px;margin:0}
+.tl-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:.8125rem;color:var(--muted);margin-top:4px}
 .chord-wrap{display:grid;grid-template-columns:minmax(0,640px) minmax(220px,1fr);gap:24px 32px;align-items:start}
 #chord{width:100%;height:auto;display:block;overflow:visible}
 #chord text{font:600 11px var(--sans);fill:var(--ink)}
@@ -164,28 +158,29 @@ ol.route .rd{display:inline-block;min-width:64px;color:var(--muted)}
 #chord .grp path{stroke:var(--edge);stroke-width:.75}
 #chord .grp:focus-visible path{stroke:var(--focus);stroke-width:3}
 #chord .grp:focus-visible text{text-decoration:underline}
-.chord-side h3{display:flex;align-items:center;font-size:16px}
-.chord-side table{font-size:13.5px}
+.chord-side h3{display:flex;align-items:center;font-size:1rem}
+.chord-side table{font-size:.8438rem}
 details.as-table{margin-top:10px}
-details.as-table summary{cursor:pointer;color:var(--link);font-size:13.5px;width:max-content;padding:3px 0}
+details.as-table summary{cursor:pointer;color:var(--link);font-size:.8438rem;width:max-content;padding:3px 0}
 details.as-table table{max-width:420px}
 .tm-bar{height:8px;border-radius:4px;margin-top:24px;max-width:240px}
 @media (max-width:820px){.chord-wrap{grid-template-columns:1fr}}
 
 /* ---------- header ---------- */
-.skip{position:absolute;left:12px;top:-60px;z-index:50;background:var(--gold);color:#1A1405;padding:8px 14px;border-radius:6px;font-weight:600;text-decoration:none}
-.skip:focus{top:10px}
+.skip{position:absolute;left:12px;top:10px;transform:translateY(-300%);z-index:50;background:var(--gold);color:#1A1405;padding:8px 14px;border-radius:6px;font-weight:600;text-decoration:none}
+.skip:focus{transform:none}
+.deep #hero{display:none} .deep .page{min-height:100vh}
 .site-head{position:sticky;top:0;z-index:30;background:var(--band);color:var(--on-band);border-bottom:1px solid rgba(255,255,255,.08)}
 .head-bar{display:flex;align-items:center;gap:18px;min-height:64px}
 .head-bar .mark{flex:none}
 .main-nav{display:flex;align-items:stretch;align-self:stretch;gap:2px;margin-left:auto}
-.main-nav a{display:flex;align-items:center;padding:0 9px;color:var(--on-band-muted);text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap;box-shadow:inset 0 -3px 0 transparent}
+.main-nav a{display:flex;align-items:center;padding:0 9px;color:var(--on-band-muted);text-decoration:none;font-size:.875rem;font-weight:600;white-space:nowrap;box-shadow:inset 0 -3px 0 transparent}
 .main-nav a:hover{color:var(--on-band)}
 .main-nav a[aria-current="page"]{color:var(--on-band);box-shadow:inset 0 -3px 0 var(--gold)}
 .main-nav a:focus-visible{outline-offset:-4px}
-.head-follow{flex:none;color:#1A1405;background:var(--gold);text-decoration:none;font-size:13.5px;font-weight:700;padding:7px 14px;border-radius:6px}
+.head-follow{flex:none;color:#1A1405;background:var(--gold);text-decoration:none;font-size:.8438rem;font-weight:700;padding:7px 14px;border-radius:6px}
 .head-follow:hover{background:#ecc26a}
-.menu-btn{display:none;align-items:center;gap:8px;margin-left:auto;font:inherit;font-size:14px;font-weight:600;color:var(--on-band);background:none;border:1px solid rgba(255,255,255,.25);border-radius:6px;padding:7px 12px;cursor:pointer}
+.menu-btn{display:none;align-items:center;gap:8px;margin-left:auto;font:inherit;font-size:.875rem;font-weight:600;color:var(--on-band);background:none;border:1px solid rgba(255,255,255,.25);border-radius:6px;padding:7px 12px;cursor:pointer}
 .menu-ico,.menu-ico::before,.menu-ico::after{display:block;width:16px;height:2px;background:currentColor;border-radius:1px;position:relative}
 .menu-ico::before,.menu-ico::after{content:'';position:absolute;left:0}
 .menu-ico::before{top:-5px}.menu-ico::after{top:5px}
@@ -194,9 +189,9 @@ details.as-table table{max-width:420px}
 .menu-btn[aria-expanded="true"] .menu-ico::after{top:0;transform:rotate(-45deg)}
 .band .wrap{padding-top:30px;padding-bottom:30px}
 .hero-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px 32px;flex-wrap:wrap}
-.tagline{color:var(--on-band-muted);font-size:15px;margin:0;max-width:62ch}
+.tagline{color:var(--on-band-muted);font-size:.9375rem;margin:0;max-width:62ch}
 .tagline a{color:var(--gold)}
-.band .asof{font-size:13px;color:var(--on-band-muted);margin:0}
+.band .asof{font-size:.8125rem;color:var(--on-band-muted);margin:0}
 .hero-in{padding-top:26px}
 main{scroll-margin-top:80px}
 h1,h2,h3{scroll-margin-top:84px}
@@ -209,45 +204,48 @@ main:focus{outline:none}
   .head-bar .mark{margin-right:auto}
   .main-nav{display:none;position:absolute;left:0;right:0;top:100%;height:auto;flex-direction:column;gap:0;background:var(--band);border-bottom:1px solid rgba(255,255,255,.1);padding:6px 0 12px;box-shadow:0 12px 24px rgba(8,16,31,.35)}
   .main-nav.open{display:flex}
-  .main-nav a{padding:12px max(20px,env(safe-area-inset-left,0px));font-size:16px;box-shadow:inset 3px 0 0 transparent}
+  .main-nav a{padding:12px max(20px,env(safe-area-inset-left,0px));font-size:1rem;box-shadow:inset 3px 0 0 transparent}
   .main-nav a[aria-current="page"]{box-shadow:inset 3px 0 0 var(--gold);background:var(--band2)}
 }
 
 /* ---------- footer ---------- */
-.foot{background:var(--band);color:var(--on-band-muted);font-size:14px;padding:48px 0 28px;margin-top:40px}
+.foot{background:var(--band);color:var(--on-band-muted);font-size:.875rem;padding:48px 0 28px;margin-top:40px}
 .foot-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:32px 48px}
 .foot-brand p{margin:12px 0 0;max-width:36ch}
-.foot .mark span{font-size:22px}
+.foot .mark span{font-size:1.375rem}
 .foot .mark svg{width:28px;height:31px}
-.foot-h{font:800 17px/1 var(--display);text-transform:uppercase;letter-spacing:.04em;color:var(--on-band);margin:6px 0 14px}
+.foot-h{font:800 1.0625rem/1 var(--display);text-transform:uppercase;letter-spacing:.04em;color:var(--on-band);margin:6px 0 14px}
 .foot ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
 .foot a{color:var(--on-band-muted);text-decoration:none}
 .foot a:hover{color:var(--on-band);text-decoration:underline}
 .foot .mark{color:var(--on-band)}
 .foot .mark:hover{text-decoration:none}
-.foot-asof{font-size:13px}
-.foot-legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 32px;margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1);font-size:12.5px}
+.foot-legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 32px;margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1);font-size:.7812rem}
 .foot-legal p{margin:0;max-width:70ch}
 @media (max-width:820px){.foot-grid{grid-template-columns:1fr 1fr}.foot-brand{grid-column:1/-1}}
 
 @media (max-width:440px){
-  .head-bar .mark{gap:9px} .head-bar .mark svg{width:28px;height:31px} .head-bar .mark span{font-size:19px}
+  .head-bar .mark{gap:9px} .head-bar .mark svg{width:28px;height:31px} .head-bar .mark span{font-size:1.1875rem}
   .head-bar{gap:8px} .menu-btn{padding:6px 9px} .head-follow{padding:6px 9px}
   .now b{font-size:min(54px,13.6vw);overflow-wrap:break-word}
 }
 @media (max-width:640px){
-  body{font-size:14.5px}
-  .mark span{font-size:22px}
+  body{font-size:.9062rem}
+  .mark span{font-size:1.375rem}
   .band .wrap{padding-top:22px;padding-bottom:24px}
   .hero-in{padding-top:18px}
   .head-follow{padding:6px 10px}
-  .now{font-size:16px}
-  dl.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px} dl.stats dd{font-size:30px}
+  .now{font-size:1rem}
+  dl.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px} dl.stats dd{font-size:1.875rem}
   .chain{min-height:52px}
-  h2,.panel h1{font-size:28px;margin-top:40px}
-  .hide-sm{display:none}.scroll td{white-space:nowrap}
-  .sm-only{display:inline}
-  #odd-up thead{display:none}
+  h2,.panel h1{font-size:1.75rem;margin-top:40px}
+  .hide-sm{display:none}.scroll td{white-space:nowrap}.scroll td.first{white-space:normal}
+  .scroll th,.scroll td,.scroll td.n,.scroll th.n{padding-right:9px}
+  .head-bar{flex-wrap:wrap;padding-top:8px;padding-bottom:8px} .head-bar .mark{flex-shrink:1;min-width:0}
+  .sm-only{display:inline} .sm-line{display:block} .controls label.sm-pick{display:flex}
+  .scroll th:last-child,.scroll td:last-child{padding-right:2px}
+  #chord text{font-size:19px} #chord .lo:not(.sel) text{display:none}
+  #odd-up thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   #odd-up tr{display:grid;grid-template-columns:1fr auto auto;gap:2px 14px;padding:10px 0;border-bottom:1px solid var(--hair)}
   #odd-up td{border:0;padding:0;white-space:nowrap}
   #odd-up td:nth-child(2){grid-column:1;white-space:normal}
@@ -289,6 +287,8 @@ main:focus{outline:none}
 </header>
 
 <main id="main" tabindex="-1">
+<script>/* a link to any other page: keep the homepage banner from flashing up while the results load */
+if(/^#(?!overview$|main$)./.test(location.hash))document.documentElement.classList.add('deep')</script>
 <section class="band" id="hero" aria-label="Current holder">
 <div class="wrap">
   <div class="hero-top"><p class="tagline">The NBA's lineal title, since 1946. Beat the holder and it's yours. <a href="#rules">How it works</a></p><p class="asof" id="asof">__ASOF__</p></div>
@@ -308,6 +308,7 @@ main:focus{outline:none}
 
 <div class="wrap page">
 <div id="loading" role="status">Loading the results...</div>
+<noscript><style>#loading,#p-overview{display:none!important}</style><p>The team, season and reign tables need JavaScript. The current holder is shown above.</p></noscript>
 <div class="sr" id="announce" role="status" aria-live="polite"></div>
 
 <section class="panel on" id="p-overview">
@@ -322,27 +323,28 @@ main:focus{outline:none}
 
   <h2 id="upHead">Biggest upsets</h2>
   <p class="lede">The least likely takeovers, by the winner's chance going in. <a href="#rules">How chances are worked out</a></p>
-  <div class="scroll"><table id="odd-up" aria-labelledby="upHead"></table></div>
+  <div class="scroll"><table id="odd-up" data-plain aria-labelledby="upHead"></table></div>
 </section>
 
 <section class="panel" id="p-teams" hidden>
   <h1 tabindex="-1">Teams</h1>
-  <p class="lede">Click a heading to sort, or a franchise for its history. "Held %" is games won while holding the shield. History follows a franchise through moves and renames.</p>
+  <p class="lede">Click a heading to sort, or a franchise for its history. History follows a franchise through moves and renames.</p>
   <div class="scroll"><table id="teamTable" aria-label="Teams"></table></div>
   <div class="controls" style="margin-top:12px"><label class="inline"><input type="checkbox" id="showDefunct"> Include defunct franchises</label></div>
 
   <h2 id="chordHead">Who took it from whom</h2>
-  <p class="lede">Every hand-over between today's 30 franchises. Thicker bands mean the shield crossed between those two more often. Hover or tab to a team for its biggest rivals.</p>
-  <div class="chord-wrap"><svg id="chord" role="group" aria-label="Chord diagram of shield hand-overs between franchises: one button per team"></svg><div class="chord-side" id="chordSide" aria-live="polite"></div></div>
+  <p class="lede">Every hand-over between today's 30 franchises. Thicker bands mean the shield crossed between those two more often. Pick a team for its biggest rivals.</p>
+  <div class="controls"><label class="sm-pick">Team<select id="chordPick"></select></label></div>
+  <div class="chord-wrap"><svg id="chord" role="group" aria-label="Chord diagram of shield hand-overs between franchises: one button per team"></svg><div class="chord-side" id="chordSide"></div></div>
 </section>
 
 <section class="panel" id="p-reigns" hidden>
   <h1 tabindex="-1">Every reign</h1>
-  <p class="lede">Every reign since 1 Nov 1946, in team colours. Drag to move along it, or click a reign to open that team.</p>
+  <p class="lede">Every reign since 1 Nov 1946, in team colours. Drag to move along it, or pick a reign to open that team.</p>
   <div class="eras" id="eras" role="group" aria-label="Jump to an era"></div>
   <div class="tl-wrap"><canvas id="tl" role="img" aria-label="Timeline of every shield reign in team colours. The table below has the same data."></canvas></div>
   <div class="tl-foot"><span id="tlRange"></span><span class="tl-btns" role="group" aria-label="Move and zoom the timeline"><button class="btn" type="button" id="tlBack"><span aria-hidden="true">&larr; </span>Earlier</button> <button class="btn" type="button" id="tlFwd">Later<span aria-hidden="true"> &rarr;</span></button> <button class="btn" type="button" id="tlOut" aria-label="Zoom out">&minus;</button> <button class="btn" type="button" id="tlIn" aria-label="Zoom in">+</button></span></div>
-  <h2 class="h3" id="listHead" style="margin-top:32px">Find a reign</h2>
+  <h2 class="h3" id="listHead" tabindex="-1" style="margin-top:32px">Find a reign</h2>
   <div class="controls">
     <label>Franchise<select id="fTeam"></select></label>
     <label>Search names<input type="search" id="fQ" placeholder="e.g. SuperSonics"></label>
@@ -366,6 +368,7 @@ main:focus{outline:none}
   <p id="ssIntro"></p>
   <h2 class="h3" id="ssTeamsHead" style="margin-top:28px">Who held it</h2>
   <div class="scroll"><table id="ssTeams" aria-labelledby="ssTeamsHead"></table></div>
+  <p class="small muted" id="ssDays" style="margin-top:10px"></p>
   <h2 class="h3" id="ssReignsHead" style="margin-top:28px">Every reign</h2>
   <div class="scroll"><table id="ssReigns" aria-labelledby="ssReignsHead"></table></div>
   <nav class="ss-nav" id="ssNav" aria-label="Other seasons"></nav>
@@ -384,6 +387,7 @@ main:focus{outline:none}
     <ol class="route" id="tmRouteList"></ol>
   </div>
   <h2 class="h3" style="margin-top:24px">Days with the shield, season by season</h2>
+  <p class="small muted">Each season runs to the next opening night, so it includes the offseason.</p>
   <div class="scroll"><svg id="tmChart" role="img"></svg></div>
   <details class="as-table"><summary>Show these numbers as a table</summary><div class="scroll tall" style="max-height:420px"><table id="tmSeasons"></table></div></details>
   <div class="scroll" style="margin-top:28px"><table id="tmFrom"></table></div>
@@ -395,12 +399,12 @@ main:focus{outline:none}
 <section class="panel rules" id="p-rules" hidden>
   <h1 tabindex="-1">How it works</h1>
   <p>The Knicks beat the Huskies 68-66 in the league's first game, on 1 November 1946, and took the shield. Beat the holder and it's yours, offseason included. It is named for James Naismith, who invented basketball.</p>
-  <p>Counted: regular season, play-in, playoffs and NBA Cup games. Not counted: preseason, Summer League and All-Star games.</p>
+  <p>Counted: regular season, play-in, playoffs and NBA Cup games. Not counted: preseason, Summer League and All-Star games. The 1954-55 Baltimore Bullets folded early in the season and the NBA struck their games from its records, so those are left out too.</p>
   <p>History follows a franchise through moves and renames. The 1988-2002 Hornets count as Charlotte, as the NBA does.</p>
   <h2 class="h3">The 1947 vacancy</h2>
   <p id="vacNote"></p>
   <h2 class="h3">Fastest routes and upsets</h2>
-  <p>A team's fastest route is the soonest it could hold the shield if every result falls its way. Upset chances use Elo ratings built from every game since 1946, FiveThirtyEight-style.</p>
+  <p>A team's fastest route is the fewest shield games it would take to get there, if every result falls its way. Upset chances use Elo ratings built from every game since 1946, FiveThirtyEight-style.</p>
   <h2 class="h3">Does the starting point matter?</h2>
   <p id="altNote"></p>
   <h2 class="h3">Data</h2>
@@ -452,7 +456,7 @@ function fmt(s){return new Date(ms(s)).toLocaleDateString('en-GB',{day:'numeric'
 function fmtS(s){return new Date(ms(s)).toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'})}
 function sl(s){return (s-1)+'-'+String(s).slice(2)}
 function lab(i){return F[i].label}
-function last(i){return lab(i).replace(/ \(.*\)/,'').split(' ').slice(-1)[0]}
+function last(i){return lab(i).replace(/ \(.*\)/,'').split(' ').slice(-1)[0].replace(/^Blazers$/,'Trail Blazers')}
 function n0(x){return x.toLocaleString('en-US')}
 function pct(a,b){return b?(Math.round(1000*a/b)/10)+'%':'-'}
 function plural(n,w){return n0(n)+' '+w+(n===1?'':'s')}
@@ -485,8 +489,19 @@ function derive(){
 var TABS=['overview','teams','reigns','seasons','rules'], built={}, firstRoute=true;
 var TITLES={overview:'',teams:'Teams',reigns:'Every reign',seasons:'Seasons',rules:'How it works'};
 var BASE_TITLE=document.title;
+/* Scroll positions, one per history entry: an entry we have already stamped means the visitor went back or forward. */
+var pos={}, posKey=null, posHash='', seq=0;
+if('scrollRestoration' in history)history.scrollRestoration='manual';
 function route(){
-  var h=decodeURIComponent((location.hash||'#overview').slice(1)), team=-1, sea=-1, only=-1, panel;
+  if(!R.length)return;                                   /* still loading: the boot code calls route() once the data is in */
+  if(location.hash==='#main'&&!firstRoute)return;        /* "Skip to content", not a page */
+  var h; try{h=decodeURIComponent((location.hash||'#overview').slice(1))}catch(e){h='overview'}
+  if(posKey)pos[posKey]=window.scrollY;
+  var back=!!(history.state&&history.state.k), fromHash=posHash;
+  if(!back)history.replaceState({k:Date.now()+'-'+(++seq)},'');
+  posKey=history.state.k; posHash=location.hash||'#overview'; tip(null);
+  document.documentElement.classList.remove('deep');
+  var team=-1, sea=-1, only=-1, panel;
   /* addresses of pages that have since been merged or removed */
   if(h==='timeline')h='reigns'; if(h==='outlook'||h==='routes'||h==='versus')h='teams';
   if(h.indexOf('season-')===0){S.forEach(function(s,i){if(sl(s.season)===h.slice(7))sea=i}); if(sea<0)h='seasons'}
@@ -495,7 +510,7 @@ function route(){
   panel=team>=0?'team':sea>=0?'season':(TABS.indexOf(h)<0?'overview':h);
   TABS.concat(['team','season']).forEach(function(t){var p=$('#p-'+t); var on=t===panel; p.classList.toggle('on',on); p.hidden=!on});
   var navOn=panel==='team'?'teams':panel==='season'?'seasons':panel;
-  document.querySelectorAll('.main-nav a,.foot nav a').forEach(function(a){if(a.getAttribute('href')==='#'+navOn)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  document.querySelectorAll('.main-nav a').forEach(function(a){if(a.getAttribute('href')==='#'+navOn)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   setMenu(false);
   if(panel==='team'){buildTeam(team); document.title=lab(team)+' | Naismith Shield'}
   else if(panel==='season'){buildSeason(sea); document.title=sl(S[sea].season)+' season | Naismith Shield'}
@@ -506,21 +521,26 @@ function route(){
   $('#hero').hidden=panel!=='overview';
   if(panel==='overview')drawChain();
   if(panel==='reigns'){drawTl(); if(only>=0)showReignsOf(only)}
-  if(!firstRoute){var hd=panel==='overview'?$('#now'):($('#p-'+panel+' h1')||$('#p-'+panel+' h2')); if(hd){hd.focus({preventScroll:true}); window.scrollTo(0,0)}}
+  if(!firstRoute){var hd=panel==='overview'?$('#now'):($('#p-'+panel+' h1')||$('#p-'+panel+' h2')); if(back&&fromHash)hd=[].filter.call(document.querySelectorAll('#p-'+panel+' a'),function(a){return a.getAttribute('href')===fromHash&&a.offsetParent})[0]||hd; if(only>=0&&!back)hd=$('#listHead');
+    if(hd)hd.focus({preventScroll:true}); if(only>=0&&!back)hd.scrollIntoView(); else window.scrollTo(0,back?pos[posKey]||0:0)}
   firstRoute=false;
   markScrollers();
 }
 window.addEventListener('hashchange',route);
+$('.skip').addEventListener('click',function(e){e.preventDefault(); $('#main').focus({preventScroll:true}); $('#main').scrollIntoView()});
 
 /* ---------- shared reign rows ---------- */
-var REIGN_HEAD='<thead><tr><th class="n hide-sm">#</th><th>Holder</th><th class="hide-sm">Won from</th><th>Began</th><th>Ended</th><th>Lost to</th><th class="n">Def.</th><th class="n">Days</th></tr></thead>';
-function began(r){return fmt(r[3])+(r[7]?' <span class="k">'+START_K[r[7]]+'</span>':'')}
+/* on phones the reign tables keep the columns that fit and put "lost to" under the first one; solo: one team's list, no holder column */
+function reignHead(solo){return '<thead><tr><th class="n hide-sm">#</th>'+(solo?'':'<th>Holder</th>')+'<th'+(solo?'':' class="hide-sm"')+'>Won from</th><th>Began</th><th class="hide-sm">Ended</th><th class="hide-sm">Lost to</th><th class="n">Def.</th><th class="n">Days</th></tr></thead>'}
+/* team name with the city hidden on phones */
+function nick(n){var m=/^(.*)\s(Trail Blazers|Red Skins|\S+)$/.exec(n.replace(/ \(.*\)$/,'')); return m?'<span class="hide-sm">'+esc(m[1])+' </span>'+esc(m[2]):esc(n)}
+function began(r){return fmt(r[3])+(r[7]?' <span class="k hide-sm">'+START_K[r[7]]+'</span>':'')}
 function ended(r){return r[4]?fmt(r[4])+(r[8]?' <span class="k">'+END_K[r[8]]+'</span>':''):'<b>holding</b>'}
 function wonFromName(r){return r[11]===null?null:(r[14]!==null&&r[14]!==undefined?NAMES[r[14]]:lab(r[11]))}
 function lostToName(r){return r[12]===null?null:(r[15]!==null&&r[15]!==undefined?NAMES[r[15]]:lab(r[12]))}
-function reignRow(r){
-  var wf=wonFromName(r), lt=lostToName(r);
-  return '<tr class="'+(r[13]?'cur':'')+'"><td class="n hide-sm">'+r[0]+'</td><td class="first">'+tlink(r[1],NAMES[r[2]])+'</td><td class="hide-sm">'+(wf===null?'<span class="k">awarded</span>':esc(wf))+'</td><td class="d">'+began(r)+'</td><td class="d">'+ended(r)+'</td><td>'+(lt===null?'<span class="k">-</span>':esc(lt))+'</td><td class="n">'+r[6]+'</td><td class="n">'+r[5]+'</td></tr>'}
+function reignRow(r,solo){
+  var wf=wonFromName(r), lt=lostToName(r), sub='<span class="sm-line k">'+(lt===null?(r[13]?'holding':'vacated'):'lost to '+esc(lt))+'</span>', won=wf===null?'<span class="k">awarded</span>':esc(wf);
+  return '<tr class="'+(r[13]?'cur':'')+'"><td class="n hide-sm">'+r[0]+'</td>'+(solo?'<td class="first">'+won+sub+'</td>':'<td class="first">'+tlink(r[1],NAMES[r[2]])+sub+'</td><td class="hide-sm">'+won+'</td>')+'<td class="d">'+began(r)+'</td><td class="d hide-sm">'+ended(r)+'</td><td class="hide-sm">'+(lt===null?'<span class="k">-</span>':esc(lt))+'</td><td class="n">'+r[6]+'</td><td class="n">'+r[5]+'</td></tr>'}
 
 /* ---------- overview ---------- */
 function nowHTML(cur){return '<a href="#team-'+encodeURIComponent(F[cur[1]].id)+'"><b>'+esc(NAMES[cur[2]])+'</b></a> have held the shield since '+fmt(cur[3])+'.'}
@@ -528,7 +548,7 @@ function buildOverview(){
   var cur=R[R.length-1], capture=null, k, ng=meta.nextGame, t=T[cur[1]];
   for(k=G.length-1;k>=0;k--){if(G[k][9]===0){capture=G[k];break}}
   $('#now').innerHTML=nowHTML(cur);
-  $('#nowStats').innerHTML=[[n0(cur[5]),cur[5]===1?'day':'days'],[n0(cur[6]),cur[6]===1?'defence':'defences'],['#'+n0(cur[0]),'reign overall']].map(function(x){return '<div><dt>'+x[1]+'</dt><dd>'+x[0]+'</dd></div>'}).join('');
+  $('#nowStats').innerHTML=(cur[5]||cur[6]?[[n0(cur[5]),cur[5]===1?'day':'days'],[n0(cur[6]),cur[6]===1?'defence':'defences']]:[]).concat([['#'+n0(cur[0]),'reign overall']]).map(function(x){return '<div><dt>'+x[1]+'</dt><dd>'+x[0]+'</dd></div>'}).join('');
   var more='';
   if(capture&&cur[11]!==null)more+='Took it from the '+esc(wonFromName(cur))+', '+capture[8]+'-'+capture[7]+'. '+ord(t.reigns)+' reign for the franchise.';
   else if(cur[11]===null)more+='They were awarded it after the holder folded.';
@@ -539,7 +559,7 @@ function buildOverview(){
     var phase=isNaN(t0)?(ng.pending?'late':'soon'):(now<t0?'soon':now<t0+3*36e5?'live':'late');
     if(phase==='late'){nx.className='next pend'; nx.innerHTML='Awaiting the result of '+what+' on '+fmt(ng.date)+'. The site checks for new results every 30 minutes during game hours.'}
     else if(phase==='live'){nx.className='next'; nx.innerHTML='Shield on the line now: '+what+'. The site checks for the result every 30 minutes.'}
-    else{var when=isNaN(t0)?fmt(ng.date):new Date(t0).toLocaleString(undefined,{weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})+' your time';
+    else{var when=isNaN(t0)?fmt(ng.date):new Date(t0).toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit',hour12:true})+' your time';
       nx.className='next'; nx.innerHTML='Next defence: '+what+', '+esc(when)+'.'}
     nx.hidden=false;
   }else nx.hidden=true;
@@ -552,7 +572,7 @@ function buildOverview(){
     $('#reignLogWrap').hidden=false; $('#reignHead').hidden=false;
   }
   var rsN=(meta.routes||[]).filter(function(r){return r[1]<=2}).slice(0,3);
-  if(rsN.length&&!nx.hidden)nx.innerHTML+=' <span class="k">Closest challengers: '+rsN.map(function(r){return tlink(r[0],last(r[0]))}).join(', ')+'.</span>';
+  if(rsN.length&&!nx.hidden)nx.innerHTML+=' <span class="k">Could take it soonest: '+rsN.map(function(r){return tlink(r[0],last(r[0]))}).join(', ')+'.</span>';
   drawChain();
 
   function rec(el,cap,rows,col,colName){
@@ -584,7 +604,7 @@ function drawChain(){
     if(short==='Blazers')short='Trail Blazers';
     var span=fmt(r[3])+(r[4]?' to '+fmt(r[4]):' to now');
     var c=textBg(tcol(r[1]));
-    return '<li class="'+(r[13]?'cur':'')+'" style="flex-grow:'+Math.max(1,Math.sqrt(d)).toFixed(2)+'"><a style="background:'+c+';color:'+inkOn(c)+'" href="#team-'+encodeURIComponent(F[r[1]].id)+'" title="'+esc(nm+', '+span+', '+plural(d,'day'))+'"><span class="nm">'+esc(short)+'</span> <span class="dy">'+plural(d,'day')+'</span><span class="sr">, '+esc(nm)+', '+esc(span)+', '+plural(r[6],'defence')+(r[13]?', current holder':'')+'</span></a></li>'}).join('');
+    return '<li class="'+(r[13]?'cur':'')+'" style="flex-grow:'+Math.max(1,Math.sqrt(d)).toFixed(2)+'"><a style="background:'+c+';color:'+inkOn(c)+'" href="#team-'+encodeURIComponent(F[r[1]].id)+'" title="'+esc(nm+', '+span+', '+plural(d,'day'))+'"><span class="nm">'+esc(short)+'</span> <span class="dy">'+(r[13]&&!d?'new':plural(d,'day'))+'</span><span class="sr">, '+esc(nm)+', '+esc(span)+', '+plural(r[6],'defence')+(r[13]?', current holder':'')+'</span></a></li>'}).join('');
   $('#chainSpan').textContent=fmt(rs[0][3])+' to today';
   $('#lineage').hidden=false;
 }
@@ -626,15 +646,15 @@ function buildTeams(){
    {h:'Days held',r:1,v:function(t){return t.days}},
    {h:'Last held',r:1,v:function(t){return ms(t.last)}},
    {h:'Reigns',r:1,v:function(t){return t.reigns}},
-   {h:'Held %',r:1,v:function(t){return t.defW+t.lost?t.defW/(t.defW+t.lost):0}},
-   {h:'Defences in a row',r:1,v:function(t){return t.bestDef}},
-   {h:'Season-enders',r:1,v:function(t){return t.ends}}
+   {h:'Win % as holder',cls:'hide-sm',r:1,v:function(t){return t.defW+t.lost?t.defW/(t.defW+t.lost):0}},
+   {h:'Most defences',cls:'hide-sm',r:1,v:function(t){return t.bestDef}},
+   {h:'Seasons finished holding',cls:'hide-sm',r:1,v:function(t){return t.ends}}
   ];
   function go(){
     var rows=T.filter(function(t){return t.reigns>0&&($('#showDefunct').checked||!F[t.i].defunct)});
     sortable(tbl,cols,rows,state,function(t){
       var cur=R[R.length-1][1]===t.i;
-      return '<tr class="'+(cur?'cur':'')+'"><td class="first">'+tlink(t.i,lab(t.i))+(cur?' <span class="k">holds it now</span>':'')+'</td><td class="n">'+n0(t.days)+'</td><td class="n">'+(cur?'now':fmt(t.last))+'</td><td class="n">'+t.reigns+'</td><td class="n">'+pct(t.defW,t.defW+t.lost)+'</td><td class="n hide-sm">'+t.bestDef+'</td><td class="n hide-sm">'+t.ends+'</td></tr>'});
+      return '<tr class="'+(cur?'cur':'')+'"><td class="first">'+tlink(t.i,lab(t.i))+(cur?' <span class="k hide-sm">holds it now</span>':'')+'</td><td class="n">'+n0(t.days)+'</td><td class="n">'+(cur?'now':fmt(t.last).replace(/^(\d+ )/,'<span class="hide-sm">$1</span>'))+'</td><td class="n">'+t.reigns+'</td><td class="n hide-sm">'+pct(t.defW,t.defW+t.lost)+'</td><td class="n hide-sm">'+t.bestDef+'</td><td class="n hide-sm">'+t.ends+'</td></tr>'});
   }
   $('#showDefunct').onchange=go; go();
   setTimeout(buildChord,0);
@@ -659,48 +679,49 @@ function buildTeam(f){
     $('#tmShare').innerHTML='<button class="btn" type="button" id="tmCopy">Share this team</button>';
     $('#tmShare').hidden=false;
     $('#tmCopy').onclick=function(){var b=this; (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){b.textContent='Link copied'; say('Link copied')},function(){b.textContent='Copy failed'; say('Copy failed')})}}
-  $('#tmStats').innerHTML=[[n0(t.days),'days held'],[ord(t.rank)+' of '+T.ranked,'for days held'],[n0(t.reigns),'reigns'],[pct(t.defW,t.defW+t.lost),'held %'],[t.ends,'season-enders']].map(function(x){return '<div><dt>'+x[1]+'</dt><dd>'+x[0]+'</dd></div>'}).join('');
+  $('#tmStats').innerHTML=[[n0(t.days),'days held'],[ord(t.rank)+' of '+T.ranked,'for days held'],[n0(t.reigns),'reigns'],[pct(t.defW,t.defW+t.lost),'win % as holder'],[t.ends,'seasons finished holding']].map(function(x){return '<div><dt>'+x[1]+'</dt><dd>'+x[0]+'</dd></div>'}).join('');
   /* season bars */
   if(!heat)buildHeat();
-  var d=heat.rowsD[f], max=Math.max(1,Math.max.apply(null,d)), W=900,H=120,L=34,B=20,bw=(W-L-4)/S.length, y=function(v){return H-B-(H-B-8)*v/max};
+  var d=heat.rowsD[f], max=Math.max(1,Math.max.apply(null,d)), W=Math.max(280,Math.min(900,$('#tmChart').parentNode.clientWidth||900)),H=120,L=34,B=20,bw=(W-L-4)/S.length, y=function(v){return H-B-(H-B-8)*v/max};
   var svg='<line class="grid" x1="'+L+'" x2="'+W+'" y1="'+y(0)+'" y2="'+y(0)+'"/><text x="'+(L-6)+'" y="'+(y(0)+4)+'" text-anchor="end">0</text><text x="'+(L-6)+'" y="'+(y(max)+4)+'" text-anchor="end">'+max+'</text>';
-  S.forEach(function(s,i){var x=L+i*bw+1; if(d[i])svg+='<rect class="bar-r" x="'+x+'" y="'+y(d[i])+'" width="'+Math.max(2,bw-2)+'" height="'+Math.max(1,y(0)-y(d[i]))+'"><title>'+sl(s.season)+': '+d[i]+' days</title></rect>';
-    if((s.season-1)%10===0)svg+='<text x="'+(x+bw/2)+'" y="'+(H-5)+'" text-anchor="middle">'+(s.season-1)+'</text>'});
+  S.forEach(function(s,i){var x=L+i*bw+1; if(d[i])svg+='<rect class="bar-r" x="'+x+'" y="'+y(d[i])+'" width="'+Math.max(2,bw-(bw<6?1:2))+'" height="'+Math.max(1,y(0)-y(d[i]))+'"><title>'+sl(s.season)+': '+d[i]+' days</title></rect>';
+    if((s.season-1)%(W<640?20:10)===0)svg+='<text x="'+(x+bw/2)+'" y="'+(H-5)+'" text-anchor="middle">'+(s.season-1)+'</text>'});
   var c=$('#tmChart'); c.setAttribute('viewBox','0 0 '+W+' '+H); c.setAttribute('aria-label','Bar chart of days '+lab(f)+' held the shield in each season. Use "Show these numbers as a table" below for the figures.');
   var rc=heat.rowsC[f], trs=S.map(function(s,i){return [s,d[i],rc[i]]}).filter(function(x){return x[1]||x[2]}).reverse();
-  $('#tmSeasons').innerHTML='<caption>Days with the shield by season</caption><thead><tr><th>Season</th><th class="n">Days</th></tr></thead><tbody>'+(trs.length?trs.map(function(x){return '<tr><td class="d">'+slink(x[0])+'</td><td class="n">'+x[1]+'</td></tr>'}).join(''):'<tr><td colspan="2" class="k">None</td></tr>')+'</tbody>'; c.style.width='100%'; c.style.minWidth='600px'; c.innerHTML=svg;
+  $('#tmSeasons').innerHTML='<caption>Days with the shield by season</caption><thead><tr><th>Season</th><th class="n">Days</th></tr></thead><tbody>'+(trs.length?trs.map(function(x){return '<tr><td class="d">'+slink(x[0])+'</td><td class="n">'+x[1]+'</td></tr>'}).join(''):'<tr><td colspan="2" class="k">None</td></tr>')+'</tbody>'; c.style.width='100%'; c.innerHTML=svg;
   var riv={};
   Object.keys(t.from).forEach(function(k){(riv[k]=riv[k]||[0,0])[0]=t.from[k]});
   Object.keys(t.to).forEach(function(k){(riv[k]=riv[k]||[0,0])[1]=t.to[k]});
   var rivRows=Object.keys(riv).map(function(k){return [+k,riv[k][0],riv[k][1]]}).sort(function(a,b){return (b[1]+b[2])-(a[1]+a[2])||lab(a[0]).localeCompare(lab(b[0]))}).slice(0,6);
   $('#tmFrom').innerHTML='<caption>Biggest rivals</caption><thead><tr><th>Franchise</th><th class="n">Took from</th><th class="n">Lost to</th></tr></thead><tbody>'+(rivRows.length?rivRows.map(function(x){return '<tr><td class="first">'+tlink(x[0],lab(x[0]))+'</td><td class="n">'+x[1]+'</td><td class="n">'+x[2]+'</td></tr>'}).join(''):'<tr><td colspan="3" class="k">None</td></tr>')+'</tbody>';
-  var shown=mine.slice(-12).reverse();
+  var shown=mine.slice(-12).reverse(), solo=shown.every(function(r){return r[2]===shown[0][2]});
+  dropFilter('#tmSeasons');
   $('#tmReignsHead').textContent=mine.length>12?'Latest 12 of '+n0(mine.length)+' reigns':'Every reign ('+n0(mine.length)+')';
-  $('#tmReigns').innerHTML=REIGN_HEAD+'<tbody>'+shown.map(reignRow).join('')+'</tbody>';
+  $('#tmReigns').innerHTML=reignHead(solo)+'<tbody>'+shown.map(function(r){return reignRow(r,solo)}).join('')+'</tbody>';
   $('#tmAll').innerHTML=mine.length>12?'<a href="#reigns-'+encodeURIComponent(F[f].id)+'">See all '+n0(mine.length)+' reigns</a>':'';
 }
 
 /* ---------- reigns ---------- */
 function buildReigns(){
   buildTimeline();
-  var st={team:'',q:'',minDef:0,from:S[0].season,to:S[S.length-1].season,page:0,k:0,d:-1}, PS=50;
+  var st={team:'',q:'',from:S[0].season,to:S[S.length-1].season,page:0,k:0,d:-1}, PS=50;
   $('#fTeam').innerHTML='<option value="">All franchises</option>'+T.filter(function(t){return t.reigns>0}).map(function(t){return [lab(t.i),t.i]}).sort().map(function(x){return '<option value="'+x[1]+'">'+esc(x[0])+'</option>'}).join('');
   var so=S.map(function(s){return '<option value="'+s.season+'">'+sl(s.season)+'</option>'}).join('');
   $('#fFrom').innerHTML=so; $('#fTo').innerHTML=so; $('#fTo').value=st.to;
   var cols=[
    {h:'#',r:1,cls:'hide-sm',v:function(r){return r[0]}},{h:'Holder',v:function(r){return NAMES[r[2]]}},{h:'Won from',cls:'hide-sm',v:function(r){return wonFromName(r)||''}},
-   {h:'Began',v:function(r){return r[3]}},{h:'Ended',v:function(r){return r[4]||'9999'}},{h:'Lost to',v:function(r){return lostToName(r)||''}},
+   {h:'Began',v:function(r){return r[3]}},{h:'Ended',cls:'hide-sm',v:function(r){return r[4]||'9999'}},{h:'Lost to',cls:'hide-sm',v:function(r){return lostToName(r)||''}},
    {h:'Def.',r:1,v:function(r){return r[6]}},{h:'Days',r:1,v:function(r){return r[5]}}];
   function paint(focusK){
     var q=st.q.trim().toLowerCase();
     var rows=R.filter(function(r){
       if(st.team!==''&&r[1]!==+st.team)return false;
-      if(r[6]<st.minDef||r[9]<st.from||r[9]>st.to)return false;
+      if(r[9]<st.from||r[9]>st.to)return false;
       if(q){var a=[NAMES[r[2]],lab(r[1]),wonFromName(r)||'',lostToName(r)||''].join(' ').toLowerCase(); if(a.indexOf(q)<0)return false}
       return true});
     rows.sort(cmp(cols[st.k],st.d));
     var pages=Math.max(1,Math.ceil(rows.length/PS)); if(st.page>=pages)st.page=pages-1;
-    $('#reignTable').innerHTML=headHTML(cols,st)+'<tbody>'+(rows.length?rows.slice(st.page*PS,st.page*PS+PS).map(reignRow).join(''):'<tr><td colspan="8" class="k">No reigns match.</td></tr>')+'</tbody>';
+    $('#reignTable').innerHTML=headHTML(cols,st)+'<tbody>'+(rows.length?rows.slice(st.page*PS,st.page*PS+PS).map(function(r){return reignRow(r)}).join(''):'<tr><td colspan="8" class="k">No reigns match.</td></tr>')+'</tbody>';
     document.querySelectorAll('#reignTable th button').forEach(function(b){b.onclick=function(){var k=+b.dataset.k; if(st.k===k)st.d*=-1; else{st.k=k;st.d=(cols[k].r||k===0)?-1:1} paint(k); say('Sorted by '+cols[k].h+', '+(st.d<0?'descending':'ascending'))}});
     if(focusK!==undefined){var nb=$('#reignTable th button[data-k="'+focusK+'"]'); if(nb)nb.focus()}
     $('#pageInfo').textContent=n0(rows.length)+' reigns, page '+(st.page+1)+' of '+pages;
@@ -727,7 +748,7 @@ function shortName(n){return NAMES[n].replace(/ \(.*\)/,'').split(' ').slice(-1)
 function teamRoute(rt){
   $('#tmRoute').hidden=!rt; if(!rt)return;
   var cur=R[R.length-1];
-  $('#tmRouteText').innerHTML='<b>'+plural(rt[1],'game')+' away, on '+fmt(rt[2])+' at the earliest</b>, if every result falls their way. The '+esc(shortName(cur[2]))+' hold it now.';
+  $('#tmRouteText').innerHTML='<b>'+plural(rt[1],'game')+' away: '+fmt(rt[2])+'</b>, if every result falls their way. Dates are US dates. The '+esc(shortName(cur[2]))+' hold it now.';
   $('#tmRouteList').innerHTML=rt[3].map(function(st){return '<li><span class="rd">'+fmtS(st[0])+'</span>'+esc(shortName(st[2]))+' beat '+esc(shortName(st[4]))+(st[6]===1?' <span class="k">playoffs</span>':st[6]===2?' <span class="k">play-in</span>':'')+' <span class="k">'+(st[5]?'takes the shield':'defence')+'</span></li>'}).join('');
 }
 
@@ -757,20 +778,23 @@ function buildTimeline(){
   var t0=ms(R[0][3]), t1=today+864e5*3;
   tl={a:t0,b:t1,min:t0,max:t1};
   var eras=[['This season',seasonStart[S.length-1]-864e5*5,t1],['2010 to now',ms('2010-10-01'),t1],['All of it',t0,t1]];
+  if(innerWidth<640){tl.a=eras[0][1]; tl.b=eras[0][2]}      /* 80 years in a phone's width is only a blur */
   $('#eras').innerHTML=eras.map(function(e,i){return '<button class="btn" type="button" data-i="'+i+'">'+e[0]+'</button>'}).join('');
   $('#eras').querySelectorAll('button').forEach(function(b){b.onclick=function(){var e=eras[+b.dataset.i]; tl.a=e[1]; tl.b=e[2]; drawTl(); say($('#tlRange').textContent)}});
   function zoom(f,cx){var span=tl.b-tl.a, c=tl.a+span*(cx===undefined?.5:cx), ns=Math.max(864e5*20,Math.min(tl.max-tl.min,span*f)); tl.a=c-ns*(cx===undefined?.5:cx); tl.b=tl.a+ns; clampTl(); drawTl()}
   $('#tlIn').onclick=function(){zoom(.5); say($('#tlRange').textContent)}; $('#tlOut').onclick=function(){zoom(2); say($('#tlRange').textContent)};
   function pan(dir){var span=tl.b-tl.a; tl.a+=dir*span*.5; tl.b+=dir*span*.5; clampTl(); drawTl(); say($('#tlRange').textContent)}
   $('#tlBack').onclick=function(){pan(-1)}; $('#tlFwd').onclick=function(){pan(1)};
-  var cv=$('#tl'), drag=null;
+  var cv=$('#tl'), drag=null, tapped=null;
+  function reignTip(e,r,more){tip(e,'<b>'+esc(NAMES[r[2]])+'</b><br>'+fmt(r[3])+' to '+(r[4]?fmt(r[4]):'now')+'<br>'+plural(r[5],'day')+', '+plural(r[6],'defence')+'<br>Reign #'+n0(r[0])+(more||''))}
   cv.addEventListener('pointerdown',function(e){drag={x:e.clientX,a:tl.a,b:tl.b,moved:false}; cv.setPointerCapture(e.pointerId)});
   cv.addEventListener('pointermove',function(e){
     if(drag){var dx=e.clientX-drag.x; if(Math.abs(dx)>3)drag.moved=true; var per=(drag.b-drag.a)/cv.clientWidth; tl.a=drag.a-dx*per; tl.b=drag.b-dx*per; clampTl(); drawTl(); tip(null); return}
     var r=hitTl(e); if(!r){tip(null);return}
-    tip(e,'<b>'+esc(NAMES[r[2]])+'</b><br>'+fmt(r[3])+' to '+(r[4]?fmt(r[4]):'now')+'<br>'+plural(r[5],'day')+', '+plural(r[6],'defence')+'<br>Reign #'+n0(r[0]))});
-  cv.addEventListener('pointerup',function(e){var d=drag; drag=null; if(d&&!d.moved){var r=hitTl(e); if(r){tip(null); location.hash='team-'+encodeURIComponent(F[r[1]].id)}}});
-  cv.addEventListener('pointerleave',function(){tip(null)});
+    reignTip(e,r)});
+  cv.addEventListener('pointerup',function(e){var d=drag; drag=null; if(d&&!d.moved){var r=hitTl(e); if(r&&e.pointerType!=='mouse'&&tapped!==r[0]){tapped=r[0]; reignTip(e,r,'<br>Tap again to open the team'); return} if(r){tapped=null; tip(null); location.hash='team-'+encodeURIComponent(F[r[1]].id)}}});
+  cv.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')tip(null)});
+  window.addEventListener('scroll',function(){tip(null)},{passive:true});
   cv.addEventListener('wheel',function(e){if(!(e.ctrlKey||e.metaKey))return; e.preventDefault(); var rc=cv.getBoundingClientRect(); zoom(e.deltaY>0?1.25:.8,(e.clientX-rc.left)/rc.width)},{passive:false});
   window.addEventListener('resize',function(){if($('#p-reigns').classList.contains('on'))drawTl()});
 }
@@ -832,7 +856,7 @@ function buildChord(){
   R.forEach(function(r){if(r[11]===null||r[0]===1)return; var a=pos[r[1]], b=pos[r[11]]; if(a===undefined||b===undefined)return; m[a][b]++});
   var tot=act.map(function(f,i){var s=0; for(var j=0;j<n;j++)s+=m[i][j]+m[j][i]; return s}), all=tot.reduce(function(a,b){return a+b},0);
   var order=act.map(function(f,i){return i}).sort(function(a,b){return lab(act[a]).localeCompare(lab(act[b]))});
-  var S0=640, C=S0/2, ro=C-70, ri=ro-14, pad=.012, k=(2*Math.PI-pad*n)/all, ang={}, th=-Math.PI/2;
+  var S0=640, C=S0/2, ro=C-(innerWidth<640?125:70), ri=ro-14, pad=.012, k=(2*Math.PI-pad*n)/all, ang={}, th=-Math.PI/2;
   order.forEach(function(i){ang[i]={a0:th,a1:th+tot[i]*k}; th+=tot[i]*k+pad});
   var cursor={}; order.forEach(function(i){cursor[i]=ang[i].a0});
   function P(a,r){return (C+r*Math.cos(a)).toFixed(1)+','+(C+r*Math.sin(a)).toFixed(1)}
@@ -847,19 +871,21 @@ function buildChord(){
   order.forEach(function(i){
     var a=ang[i], big=a.a1-a.a0>Math.PI?1:0, mid=(a.a0+a.a1)/2, deg=mid*180/Math.PI, flip=Math.cos(mid)<0;
     var tk=0, ls=0; for(var j=0;j<n;j++){tk+=m[i][j]; ls+=m[j][i]}
-    grp+='<g class="grp" data-i="'+i+'" tabindex="-1" role="button" aria-label="'+esc(last(act[i]))+': '+esc(lab(act[i]))+', took it from another current team '+plural(tk,'time')+', lost it to one '+plural(ls,'time')+'"><path fill="'+tcol(act[i])+'" d="M'+P(a.a0,ro)+'A'+ro+','+ro+' 0 '+big+' 1 '+P(a.a1,ro)+'L'+P(a.a1,ri+2)+'A'+(ri+2)+','+(ri+2)+' 0 '+big+' 0 '+P(a.a0,ri+2)+'Z"/>'+
+    grp+='<g class="grp'+(a.a1-a.a0<.17?' lo':'')+'" data-i="'+i+'" tabindex="-1" role="button" aria-label="'+esc(last(act[i]))+': '+esc(lab(act[i]))+', took it from another current team '+plural(tk,'time')+', lost it to one '+plural(ls,'time')+'"><path fill="'+tcol(act[i])+'" d="M'+P(a.a0,ro)+'A'+ro+','+ro+' 0 '+big+' 1 '+P(a.a1,ro)+'L'+P(a.a1,ri+2)+'A'+(ri+2)+','+(ri+2)+' 0 '+big+' 0 '+P(a.a0,ri+2)+'Z"/>'+
       '<text transform="translate('+P(mid,ro+8)+') rotate('+(flip?deg+180:deg)+')" text-anchor="'+(flip?'end':'start')+'" dominant-baseline="middle">'+esc(last(act[i]))+'</text></g>';
   });
   var svg=$('#chord'); svg.setAttribute('viewBox','0 0 '+S0+' '+S0); svg.innerHTML='<g class="ribs">'+rib+'</g>'+grp;
   function focus(i){
-    svg.classList.toggle('focus',i!==null);
+    svg.classList.toggle('focus',i!==null); svg.querySelectorAll('.grp').forEach(function(g){g.classList.toggle('sel',+g.dataset.i===i)}); if(i!==null)$('#chordPick').value=i;
     svg.querySelectorAll('.rib').forEach(function(p){var on=i!==null&&(+p.dataset.a===i||+p.dataset.b===i); p.classList.toggle('on',on)});
-    if(i===null){$('#chordSide').innerHTML='<p class="k">Hover, tap or tab to a team to see its biggest rivals.</p>';return}
+    if(i===null){$('#chordSide').innerHTML='<p class="k">Pick a team to see its biggest rivals.</p>';return}
     var f=act[i], pairs=act.map(function(g,j){return [j,m[i][j],m[j][i]]}).filter(function(p){return p[1]+p[2]}).sort(function(a,b){return (b[1]+b[2])-(a[1]+a[2])}).slice(0,6);
     $('#chordSide').innerHTML='<h3><i class="sw" style="background:'+tcol(f)+'"></i>'+tlink(f,lab(f))+'</h3><table aria-label="Biggest rivals of the '+esc(lab(f))+'"><thead><tr><th>Rival</th><th class="n">Took from</th><th class="n">Lost to</th></tr></thead><tbody>'+pairs.map(function(p){return '<tr><td>'+tlink(act[p[0]],last(act[p[0]]))+'</td><td class="n">'+p[1]+'</td><td class="n">'+p[2]+'</td></tr>'}).join('')+'</tbody></table>';
   }
   var gs=[].slice.call(svg.querySelectorAll('.grp'));
   function pick(i){focus(i); say(lab(act[i])+': biggest rivals shown')}
+  $('#chordPick').innerHTML=order.map(function(i){return '<option value="'+i+'">'+esc(lab(act[i]))+'</option>'}).join('');
+  $('#chordPick').onchange=function(){pick(+this.value)};
   function rove(g){gs.forEach(function(x){x.setAttribute('tabindex',x===g?'0':'-1')})}
   gs.forEach(function(g,k){var i=+g.dataset.i;
     g.addEventListener('mouseenter',function(){focus(i)}); g.addEventListener('focus',function(){rove(g); focus(i)});
@@ -877,12 +903,15 @@ function buildChord(){
 /* ---------- seasons ---------- */
 function buildSeasons(){
   var matched=done.filter(function(s){return s.endHolder===s.realChamp}).length;
-  $('#seasonNote').textContent='In '+matched+' of '+done.length+' seasons, the NBA champion also finished with the shield.';
-  function nm(i){return i===null?'<span class="k">-</span>':tlink(i,lab(i))}
-  $('#seasonTable').innerHTML='<thead><tr><th>Season</th><th>After playoffs</th><th>NBA champion</th><th class="n hide-sm">After regular season</th><th class="n">Changes</th></tr></thead><tbody>'+S.slice().reverse().map(function(s){
+  $('#seasonNote').textContent='In '+matched+' of '+done.length+' seasons, marked \u2713, the NBA champion also finished with the shield.';
+  function nm(f,n){return f===null?'<span class="k">-</span>':'<a href="#team-'+encodeURIComponent(F[f].id)+'">'+nick(n===null?lab(f):NAMES[n])+'</a>'}
+  $('#seasonTable').innerHTML='<thead><tr><th>Season</th><th>Shield<span class="hide-sm"> after playoffs</span></th><th>Champion</th><th class="hide-sm">Shield after regular season</th><th class="n">Changes</th></tr></thead><tbody>'+S.slice().reverse().map(function(s){
     var same=!s.inProgress&&s.endHolder===s.realChamp;
-    return '<tr><td class="d">'+slink(s)+'</td><td>'+(s.inProgress?nm(s.endHolder)+' <span class="k">now</span>':nm(s.endHolder))+'</td><td>'+(s.inProgress?'<span class="k">-</span>':nm(s.realChamp)+(same?' <span class="yes" title="Same team">\u2713</span>':''))+'</td><td class="n hide-sm">'+(s.inProgress?'<span class="k">-</span>':nm(s.regEnd))+'</td><td class="n">'+s.changes+'</td></tr>'}).join('')+'</tbody>';
+    return '<tr><td class="d">'+slink(s)+'</td><td>'+nm(s.endHolder,s.endName)+(s.inProgress?' <span class="k">now</span>':'')+'</td><td>'+(s.inProgress?'<span class="k">-</span>':nm(s.realChamp,s.champName)+(same?' <span class="yes"><span aria-hidden="true">\u2713</span><span class="sr">also finished with the shield</span></span>':''))+'</td><td class="hide-sm">'+(s.inProgress?'<span class="k">-</span>':nm(s.regEnd,s.regName))+'</td><td class="n">'+s.changes+'</td></tr>'}).join('')+'</tbody>'
 }
+
+/* a table rebuilt for another team or season starts with an empty filter box */
+function dropFilter(q){var t=$(q); if(t._box){t._box.remove(); t._box=null}}
 
 /* ---------- one season ---------- */
 function slink(s){return '<a href="#season-'+sl(s.season)+'">'+sl(s.season)+'</a>'}
@@ -891,10 +920,11 @@ function buildSeason(i){
   if(!heat)buildHeat();
   G.forEach(function(g){if(g[1]!==s.season)return; nm[g[3]]=g[5]; nm[g[4]]=g[6]; if(g[9]&&!g[11])def[g[3]]=(def[g[3]]||0)+1});
   /* the reign carried in from the season before, then every reign that began in this one */
-  var rs=R.filter(function(r){var a=ms(r[3]), b=r[4]?ms(r[4]):Infinity; return a<s1&&(a>=s0||b>s0)});
+  var rs=R.filter(function(r){var a=ms(r[3]), b=r[4]?ms(r[4]):Infinity; return a<s1&&b>=s0});   /* b===s0: lost it on opening night */
+  if(s.champName!==null&&s.realChamp!==null&&nm[s.realChamp]===undefined)nm[s.realChamp]=s.champName;
   function name(f){return nm[f]!==undefined?NAMES[nm[f]]:lab(f)}
   function who(f){return tlink(f,name(f))}
-  var list=F.map(function(f,k){return {f:k,days:heat.rowsD[k][i],reigns:heat.rowsC[k][i],def:def[k]||0}}).filter(function(x){return x.days||x.reigns}).sort(function(a,b){return b.days-a.days||b.reigns-a.reigns});
+  var list=F.map(function(f,k){return {f:k,days:heat.rowsD[k][i],reigns:heat.rowsC[k][i],def:def[k]||0,had:rs.some(function(r){return r[1]===k})}}).filter(function(x){return x.had}).sort(function(a,b){return b.days-a.days||b.reigns-a.reigns});
   $('#ssName').textContent=sl(s.season)+(s.inProgress?' so far':'');
   $('#ssStats').innerHTML=[[s.changes,s.changes===1?'change':'changes'],[list.length,'teams held it']].map(function(x){return '<div><dt>'+x[1]+'</dt><dd>'+x[0]+'</dd></div>'}).join('');
   var intro;
@@ -903,8 +933,10 @@ function buildSeason(i){
   else intro=(s.endHolder===null?'':'The '+who(s.endHolder)+' finished the season with the shield. ')+(s.realChamp===null?'':'The '+who(s.realChamp)+' won the title.');
   $('#ssIntro').innerHTML=intro;
   $('#ssTeams').innerHTML='<thead><tr><th>Team</th><th class="n">Days</th><th class="n">Reigns</th><th class="n">Defences</th></tr></thead><tbody>'+
-    list.map(function(x){var h=s.inProgress&&x.f===cur[1]; return '<tr class="'+(h?'cur':'')+'"><td class="first"><i class="sw" style="background:'+tcol(x.f)+'"></i>'+tlink(x.f,name(x.f))+(h?' <span class="k">holds it now</span>':'')+'</td><td class="n">'+x.days+'</td><td class="n">'+x.reigns+'</td><td class="n">'+x.def+'</td></tr>'}).join('')+'</tbody>';
-  $('#ssReigns').innerHTML=REIGN_HEAD+'<tbody>'+rs.map(reignRow).join('')+'</tbody>';
+    list.map(function(x){var h=s.inProgress&&x.f===cur[1]; return '<tr class="'+(h?'cur':'')+'"><td class="first"><i class="sw" style="background:'+tcol(x.f)+'"></i>'+tlink(x.f,name(x.f))+(h?' <span class="k">holds it now</span>':!x.days&&!x.reigns?' <span class="k">lost it on opening night</span>':'')+'</td><td class="n">'+x.days+'</td><td class="n">'+x.reigns+'</td><td class="n">'+x.def+'</td></tr>'}).join('')+'</tbody>';
+  $('#ssDays').textContent=s.inProgress?'':'Days run to the next opening night, so they include the offseason.';
+  dropFilter('#ssReigns');
+  $('#ssReigns').innerHTML=reignHead()+'<tbody>'+rs.map(function(r){return reignRow(r)}).join('')+'</tbody>';
   $('#ssNav').innerHTML=(i>0?'<a rel="prev" href="#season-'+sl(S[i-1].season)+'">'+sl(S[i-1].season)+'</a>':'')+(i+1<S.length?'<a rel="next" href="#season-'+sl(S[i+1].season)+'">'+sl(S[i+1].season)+'</a>':'');
 }
 
@@ -912,7 +944,7 @@ function buildSeason(i){
 function buildRules(){
   buildAlts();
   var v=meta.vacancies[0];
-  if(v)$('#vacNote').textContent='The '+lab(v.team)+' won the shield on '+fmt(v.date)+' in their last game ever, then folded. A folded team cannot defend it, so the shield was vacated and went to the winner of that season’s final game, the '+lab(v.awardedTo)+', on '+fmt(v.awardDate)+'. No other holder has ever folded with the shield.';
+  if(v)$('#vacNote').textContent='The '+NAMES[v.teamName]+' won the shield on '+fmt(v.date)+' in their last game ever, then folded. A folded team cannot defend it, so the shield was vacated and went to the winner of that season’s final game, the '+NAMES[v.awardedName]+', on '+fmt(v.awardDate)+'. No other holder has ever folded with the shield.';
   $('#badgeImg').alt='Naismith Shield badge: the '+lab(R[R.length-1][1])+' hold the shield';
   var base=meta.share?meta.share.replace(/\/t\/$/,''):location.origin;
   $('#badgeCode').textContent='<a href="'+base+'/"><img src="'+base+'/badge.svg" alt="Naismith Shield holder" height="24"></a>';
@@ -967,7 +999,7 @@ function enhanceTable(tbl){
     var lb=tbl.getAttribute('aria-labelledby'), label=(tbl.caption&&tbl.caption.textContent)||tbl.getAttribute('aria-label')||(lb&&document.getElementById(lb)&&document.getElementById(lb).textContent)||'this table';
     box.innerHTML='<input type="search" placeholder="Filter rows" aria-label="Filter rows in '+esc(label)+'"><span class="k" aria-live="polite"></span>';
     if(tbl.caption)tbl.caption.appendChild(box);
-    else{var host=tbl.parentNode.classList.contains('scroll')?tbl.parentNode:tbl; if(host.parentNode.classList.contains('pair'))host.insertBefore(box,tbl); else host.parentNode.insertBefore(box,host)}
+    else{var host=tbl.parentNode.classList.contains('scroll')?tbl.parentNode:tbl; host.parentNode.insertBefore(box,host)}
     tbl._box=box;
   }
   var inp=box.querySelector('input'), info=box.querySelector('span');
@@ -1009,6 +1041,6 @@ Promise.all([lines('reigns.json'),lines('games.json')]).then(function(a){
   var redo=function(){if($('#p-reigns').classList.contains('on'))drawTl()};
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',redo);
   new MutationObserver(redo).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
-}).catch(function(e){$('#loading').textContent='Could not load the full results ('+e.message+'). The headline above is still current; try reloading the page.'; if(window.console)console.warn(e)});
+}).catch(function(e){document.documentElement.classList.remove('deep'); $('#loading').textContent='Could not load the full results ('+e.message+'). The headline above is still current; try reloading the page.'; if(window.console)console.warn(e)});
 })();
 </script>

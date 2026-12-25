@@ -29,7 +29,7 @@ DATA, ESPN, OUT, TODAY = sys.argv[1], sys.argv[2], sys.argv[3], dt.date.fromisof
 LIVE_PATH = sys.argv[5] if len(sys.argv) > 5 else ''
 
 FRAN_LABEL = {
- 'Baltimore': 'Baltimore Bullets (1948-54)', 'Bombers': 'St. Louis Bombers', 'Bucks': 'Milwaukee Bucks',
+ 'Baltimore': 'Baltimore Bullets (1947-54)', 'Bombers': 'St. Louis Bombers', 'Bucks': 'Milwaukee Bucks',
  'Bulls': 'Chicago Bulls', 'Capitols': 'Washington Capitols', 'Cavaliers': 'Cleveland Cavaliers',
  'Celtics': 'Boston Celtics', 'Clippers': 'Los Angeles Clippers', 'Denver': 'Denver Nuggets (1949-50)',
  'Falcons': 'Detroit Falcons', 'Grizzlies': 'Memphis Grizzlies', 'Hawks': 'Atlanta Hawks',
@@ -273,7 +273,6 @@ def open_reign(team, name, g, kind, won_from, won_from_name):
 
 # state after each game, for season summaries
 state_after = []
-title_gids = []     # ESPN ids of title games: [gid, date, holder, opponent, holder won, reign n] (for player stats)
 
 g0 = games[0]
 holder = g0['wf']
@@ -303,8 +302,6 @@ for i in range(1, len(games)):
         hs_, os_ = (g['ws'], g['ls']) if won else (g['ls'], g['ws'])
         rows.append([str(g['date']), g['season'], g['kind'], fidx[holder], fidx[opp], N(hn_), N(on_), hs_, os_,
                      1 if won else 0, len(reigns), 0, round(1000 * (g['p'] if won else 1 - g['p']))])
-        if g.get('gid'):
-            title_gids.append([g['gid'], str(g['date']), fidx[holder], fidx[opp], 1 if won else 0, len(reigns)])
         if won:
             cur['defences'] += 1
         else:
@@ -314,13 +311,14 @@ for i in range(1, len(games)):
         if holder in DEFUNCT and last_idx[holder] == i:
             # a defunct franchise holds the title after its final game (won it, or defended it): vacate
             cur.update(end=g['date'], endKind=3, endSeason=g['season'], lostTo=None)
-            vacancies.append(dict(date=str(g['date']), season=g['season'], team=fidx[holder]))
+            vacancies.append(dict(date=str(g['date']), season=g['season'], team=fidx[holder], teamName=N(cur['name'])))
             holder, pending_award_season = None, g['season']
     if holder is None and pending_award_season is not None and i == season_last[pending_award_season]:
         champ = g['wf']
         holder = champ
         open_reign(champ, g['wn'], g, 3, None, None)
         vacancies[-1]['awardedTo'] = fidx[champ]
+        vacancies[-1]['awardedName'] = N(g['wn'])
         vacancies[-1]['awardDate'] = str(g['date'])
         pending_award_season = None
     state_after.append(holder)
@@ -364,11 +362,16 @@ for s in sorted(by_season):
     if reg_end is None:
         reg_end = start_h
     end_h = state_after[idxs[-1]]
+    called = {}                       # franchise -> the name it played under that season
+    for i in idxs:
+        called[games[i]['wf']], called[games[i]['lf']] = games[i]['wn'], games[i]['ln']
+    nm = lambda t: N(called[t]) if t in called else None
     real = None if s == in_progress_season else games[idxs[-1]]['wf']
     seasons.append(dict(
         season=s, label=f"{s-1}-{str(s)[2:]}", startHolder=None if start_h is None else fidx[start_h],
         regEnd=None if reg_end is None else fidx[reg_end], endHolder=None if end_h is None else fidx[end_h],
         realChamp=None if real is None else fidx[real], inProgress=(s == in_progress_season),
+        regName=nm(reg_end), endName=nm(end_h), champName=nm(real),
         changes=chg_season.get(s, 0), titleGames=tg_season.get(s, 0), games=len(idxs),
         firstDate=str(games[idxs[0]]['date']), lastDate=str(games[idxs[-1]]['date'])))
 
@@ -463,64 +466,43 @@ print('fastest routes:', len(routes), 'teams reachable;',
 
 # ---------------------------------------------------------------- alternate timelines
 # The same games, with the shield starting somewhere else. Two chains that reach the same holder at the same
-# moment are identical from then on, so for the "start later" timelines the interesting fact is when they merge.
-champ_of = {s['season']: (None if s['realChamp'] is None else fran_ids[s['realChamp']]) for s in seasons}
+# moment are identical from then on.
 first_idx = {}
 for i, g in enumerate(games):
     first_idx.setdefault(g['season'], i)
 
 
-def alt_chain(start_season, start_holder, counts=lambda g: True, merge=True):
-    h, reigns_n, since, spans = start_holder, 1, games[first_idx[start_season]]['date'], collections.Counter()
+def alt_chain(start_season, start_holder):
+    h = start_holder
     for i in range(first_idx[start_season], len(games)):
         g = games[i]
-        if counts(g) and h in (g['wf'], g['lf']) and g['wf'] != h:
-            spans[h] += (g['date'] - since).days
-            h, since, reigns_n = g['wf'], g['date'], reigns_n + 1
-        if h in DEFUNCT and last_idx[h] <= i and champ_of.get(g['season']):
-            # a folded team cannot defend it: as in the real rules, it goes to that season's champion
-            spans[h] += (g['date'] - since).days
-            h, since, reigns_n = champ_of[g['season']], g['date'], reigns_n + 1
-        if merge and h == state_after[i]:
-            return dict(merged=str(g['date']), days=(g['date'] - games[first_idx[start_season]]['date']).days)
-    spans[h] += (TODAY - since).days
-    return dict(merged=None, holder=fidx[h], since=str(since), reigns=reigns_n,
-                top=[[fidx[t], d] for t, d in spans.most_common(3)])
+        if h in (g['wf'], g['lf']):
+            h = g['wf']
+        if h == state_after[i]:
+            return (g['date'] - games[first_idx[start_season]]['date']).days
+    return None
 
 
-def any_start(season, label):
-    """Start the shield with every franchise that played that season and see how quickly each merges."""
-    teams = sorted({g[k] for g in games[first_idx[season]:] if g['season'] == season for k in ('wf', 'lf')})
-    res = []
-    for t in teams:
-        r = alt_chain(season, t)
-        res.append([fidx[t], r['days'] if r['merged'] else None, r.get('merged'), None if r['merged'] else r['holder']])
-    done = sorted(x[1] for x in res if x[1] is not None)
-    slow = max((x for x in res if x[1] is not None), key=lambda x: x[1], default=None)
-    return dict(season=season, label=label, teams=len(res), merged=len(done),
-                median=done[len(done) // 2] if done else None, slowest=slow, open=[x for x in res if x[1] is None])
-
-
-alts = dict(starts=[], regular=None)
-for season, label in ((1977, '1976-77, the first season after the ABA merger'),
-                      (1980, '1979-80, the first season with the three-point line'),
-                      (2001, '2000-01, the first season of the 2000s'),
-                      (cur_season_start := games[-1]['season'], f"{games[-1]['season'] - 1}-{str(games[-1]['season'])[2:]}, this season")):
-    if season in first_idx:
-        alts['starts'].append(any_start(season, label))
-alts['regular'] = alt_chain(games[0]['season'], games[0]['wf'], counts=lambda g: g['kind'] == REG, merge=False)
-print('alternate timelines:', [(a['season'], a['merged'], '/', a['teams'], 'median', a['median'], 'slowest', a['slowest']) for a in alts['starts']],
-      'regular season only:', fran_ids[alts['regular']['holder']])
+# Hand the shield to every team on this season's opening night: how long until each chain matches the real one?
+season = games[-1]['season']
+res = [(fidx[t], alt_chain(season, t))
+       for t in sorted({g[k] for g in games[first_idx[season]:] for k in ('wf', 'lf')})]
+merged = [r for r in res if r[1] is not None]
+alts = dict(starts=[dict(season=season, teams=len(res), merged=len(merged),
+                         slowest=max(merged, key=lambda r: r[1], default=None))])
+print('alternate starts this season:', alts['starts'][0])
 
 # games that should have finished at least three days ago but have no result: the source has stalled
 stale = [p for p in pending if p['date'] <= TODAY - dt.timedelta(days=3)]
-with open(os.path.join(os.path.dirname(OUT), 'title_games.json'), 'w', encoding='utf-8') as f:
-    json.dump(title_gids, f, separators=(',', ':'))
 meta_out = dict(meta=dict(meta, nextGame=nxt, routes=routes, alts=alts, stalePending=len(stale),
                           stalePendingExample=None if not stale else f"{stale[0]['date']} {stale[0]['an']} at {stale[0]['hn']}"),
                 fran=out['fran'], names=names, seasons=seasons)
 with open(os.path.join(os.path.dirname(OUT), 'meta.json'), 'w', encoding='utf-8') as f:
     json.dump(meta_out, f, separators=(',', ':'))
+with open(os.path.join(os.path.dirname(OUT), 'season_results.json'), 'w', encoding='utf-8') as f:
+    # every game of the season so far, for the Bluesky storylines (not published on the site)
+    json.dump([[str(g['date']), fidx[g['wf']], fidx[g['lf']], g['ws'], g['ls']]
+               for g in games if g['season'] == games[-1]['season']], f, separators=(',', ':'))
 print('next game:', nxt)
 if stale:
     print(f'warning: {len(stale)} games are 3+ days overdue with no result, e.g. {meta_out["meta"]["stalePendingExample"]}')
