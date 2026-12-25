@@ -39,6 +39,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}      # the newest commit, even if this run had to wait for another one
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
@@ -53,7 +55,6 @@ jobs:
             work/data
             work/espn
             work/live
-            work/players
           key: results-v2-${{ github.run_id }}
           restore-keys: results-v2-
       - name: Rebuild the site
@@ -93,3 +94,10 @@ jobs:
             sleep 5
           done
           echo "Could not push the update." && exit 1
+      # The site is already saved at this point. Failing here only makes GitHub send an email (once a day at most).
+      - name: Report a failed Bluesky post
+        run: |
+          if [ -f work/alert_failed ]; then
+            cat work/alert_failed
+            exit 1
+          fi
