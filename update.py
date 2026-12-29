@@ -339,6 +339,12 @@ for token in subs:
 # one pass, so text inside one substituted value can never be mistaken for another token
 template_body = re.sub('|'.join(subs), lambda m: subs[m.group(0)], template_body)
 
+# Who built the site, for search engines (homepage and About page)
+AUTHOR = {'@type': 'Person', '@id': 'https://tylerdunseath.com/#person', 'name': 'Tyler Dunseath',
+          'url': 'https://tylerdunseath.com/',
+          'sameAs': ['https://www.linkedin.com/in/tyler-dunseath', 'https://substack.com/@tylerdunseath',
+                     'https://youtube.com/@dynamiteeconomics']}
+
 holder_label = lab(cur[1])
 desc = (f"The {holder_label} hold the Naismith Shield, the NBA's lineal title. "
         "Every reign since 1946, with every team and season.")
@@ -346,6 +352,7 @@ seo = [
     '<meta charset="utf-8">',
     '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">',
     f'<meta name="description" content="{esc(desc)}">',
+    '<meta name="author" content="Tyler Dunseath">',
     '<meta name="theme-color" content="#0F1E3A">',
     '<link rel="icon" href="/favicon.svg" type="image/svg+xml">',
     '<link rel="icon" href="/favicon.ico" sizes="48x48">',
@@ -367,7 +374,7 @@ if SITE_URL:
         f'<meta name="twitter:image" content="{esc(SITE_URL)}/og-image.png">',
         '<script type="application/ld+json">' + script_json({
             '@context': 'https://schema.org', '@type': 'WebSite', 'name': 'Naismith Shield',
-            'url': SITE_URL + '/', 'description': desc}) + '</script>',
+            'url': SITE_URL + '/', 'description': desc, 'creator': AUTHOR}) + '</script>',
     ]
 verify = os.environ.get('GOOGLE_VERIFICATION', '').strip()     # token from Google Search Console
 if verify:
@@ -395,6 +402,78 @@ write('index.html', page)
 assets = os.path.join(HERE, 'assets')
 for name in os.listdir(assets):
     shutil.copy(os.path.join(assets, name), os.path.join(OUT, name))
+
+# ------------------------------------------------------------------ About page
+def headshot():
+    """assets/tyler-dunseath.jpg (or .png, .webp) as a web-sized image, or '' if there is none."""
+    name = next((n for n in ('tyler-dunseath.jpg', 'tyler-dunseath.jpeg', 'tyler-dunseath.png', 'tyler-dunseath.webp')
+                 if os.path.exists(os.path.join(assets, n))), None)
+    if not name:
+        return '', None
+    size = ''
+    try:
+        from PIL import Image, ImageOps
+        im = ImageOps.exif_transpose(Image.open(os.path.join(assets, name)))
+        icc = im.info.get('icc_profile')
+        im.thumbnail((720, 720))
+        im.save(os.path.join(OUT, name), icc_profile=icc)            # a phone photo can be several megabytes
+        size = f' width="{im.width}" height="{im.height}"'
+    except Exception as e:                                           # no Pillow, or not an image it can read
+        print('note: headshot used as it is:', type(e).__name__, e)
+    return f'<img src="/{name}" alt="Tyler Dunseath"{size}>', name
+
+
+def make_about():
+    with open(os.path.join(HERE, 'about.html'), encoding='utf-8') as f:
+        body = re.sub(r'<!--.*?-->\s*', '', f.read(), flags=re.S)
+    photo, photo_name = headshot()
+    body = body.replace('__PHOTO__', photo).replace('__REIGNS__', f'{cur[0]:,}')
+    style = re.search(r'<style>.*</style>', template_head, re.S).group(0)
+    style = re.sub(r'url\((["\']?)(?=[\w-]+\.woff2)', r'url(\1/', style)          # fonts live at the site root
+    # the same header and footer as the main page, with their links pointing back to it
+    part = lambda tag, cls: (re.search(rf'<{tag} class="{cls}">.*?</{tag}>', template, re.S).group(0)
+                             .replace('href="#', 'href="/#'))
+    title = 'About Naismith Shield | Built by Tyler Dunseath'
+    text = ("Naismith Shield tracks the NBA's lineal title since 1946. It was built by Tyler Dunseath, an economics "
+            "graduate based in Tauranga, New Zealand.")
+    head = ['<meta charset="utf-8">', '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">',
+            f'<title>{esc(title)}</title>', f'<meta name="description" content="{esc(text)}">',
+            '<meta name="author" content="Tyler Dunseath">', '<meta name="theme-color" content="#0F1E3A">',
+            '<link rel="icon" href="/favicon.svg" type="image/svg+xml">', '<link rel="icon" href="/favicon.ico" sizes="48x48">',
+            '<link rel="apple-touch-icon" href="/apple-touch-icon.png">',
+            '<meta property="og:type" content="website">', '<meta property="og:site_name" content="Naismith Shield">',
+            f'<meta property="og:title" content="{esc(title)}">', f'<meta property="og:description" content="{esc(text)}">']
+    if SITE_URL:
+        url = SITE_URL + '/about/'
+        person = dict(AUTHOR, **({'image': f'{SITE_URL}/{photo_name}'} if photo_name else {}))
+        head += [f'<link rel="canonical" href="{esc(url)}">', f'<meta property="og:url" content="{esc(url)}">',
+                 f'<meta property="og:image" content="{esc(SITE_URL)}/og-image.png">',
+                 '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">',
+                 '<meta property="og:image:alt" content="Naismith Shield: the NBA\'s lineal title">',
+                 '<meta name="twitter:card" content="summary_large_image">',
+                 f'<meta name="twitter:image" content="{esc(SITE_URL)}/og-image.png">',
+                 '<script type="application/ld+json">' + script_json({
+                     '@context': 'https://schema.org', '@type': 'AboutPage', 'name': title, 'url': url, 'description': text,
+                     'about': {'@type': 'WebSite', 'name': 'Naismith Shield', 'url': SITE_URL + '/', 'creator': {'@id': AUTHOR['@id']}},
+                     'author': person}) + '</script>']
+    css = ('<style>.about{padding-top:28px}.about h1{font:800 2.125rem/1.05 var(--display);text-transform:uppercase;margin:0 0 14px}'
+           '.about h2.h3{font-size:1.0625rem;margin:30px 0 8px}.about p{font-size:1rem}.about .about-lead{font-size:1.125rem}'
+           '.about .muted{font-size:.875rem;margin-top:30px}.about-me{display:flex;gap:24px;align-items:flex-start}'
+           '.about-me img{width:160px;height:auto;border-radius:6px;flex:none}'
+           '@media(max-width:640px){.about-me{flex-direction:column;gap:14px}}</style>')
+    script = ("<script>(function(){var b=document.getElementById('menuBtn'),n=document.getElementById('mainNav');"
+              "function set(o){b.setAttribute('aria-expanded',o?'true':'false');n.classList.toggle('open',o)}"
+              "b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')!=='true';set(o);if(o)n.querySelector('a').focus()});"
+              "document.addEventListener('keydown',function(e){if(e.key==='Escape'&&n.classList.contains('open')){set(false);b.focus()}})})()</script>")
+    os.makedirs(os.path.join(OUT, 'about'), exist_ok=True)
+    write(os.path.join('about', 'index.html'),
+          '<!doctype html>\n<html lang="en">\n<head>\n' + '\n'.join(head) + '\n' + reset + '\n' + style + '\n' + css
+          + '\n</head>\n<body>\n<a class="skip" href="#main">Skip to content</a>\n' + part('header', 'site-head')
+          + '\n<main id="main" tabindex="-1"><div class="wrap page about">\n' + body + '</div></main>\n'
+          + part('footer', 'foot').replace('>2026</span>', f'>{TODAY.year}</span>') + '\n' + script + '\n</body>\n</html>\n')
+
+
+make_about()
 
 # ------------------------------------------------------------------ badge and share images
 def badge_svg():
@@ -469,7 +548,8 @@ sitemap = os.path.join(OUT, 'sitemap.xml')
 if SITE_URL:
     write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                          f'  <url><loc>{esc(SITE_URL)}/</loc><lastmod>{TODAY.isoformat()}</lastmod></url>\n'
-                         + ''.join(f'  <url><loc>{esc(SITE_URL)}/t/{esc(t)}.html</loc></url>\n' for t in team_pages)
+                         # the t/ share pages only forward people to the main page, so they are not listed
+                         f'  <url><loc>{esc(SITE_URL)}/about/</loc></url>\n'
                          + '</urlset>\n')
 elif os.path.exists(sitemap):
     os.remove(sitemap)

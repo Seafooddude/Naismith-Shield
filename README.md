@@ -25,7 +25,7 @@ GitHub rebuilds the shield chain from the latest results every 30 minutes during
 
 If the repository is private, Cloudflare asks you to authorise its GitHub app for it during step 3.
 
-The live site runs as a Cloudflare Worker (`naismith-shield.tjdunseath.workers.dev`) that serves the same `site/` folder; the steps are the same either way.
+The live site runs as a Cloudflare Worker at `naismithshield.com` (the older `naismith-shield.tjdunseath.workers.dev` still works) that serves the same `site/` folder; the steps are the same either way.
 
 ## The outside timer
 
@@ -37,8 +37,10 @@ When that token expires the job starts failing with `401`: create a new fine-gra
 
 The page already has a title, description, icons (a shield crest), a share image and a pre-rendered headline, so search engines can read it without running any code. Two more steps make it fully findable:
 
-1. **Tell it its own address.** On GitHub open Settings, then Secrets and variables, then Actions, then the Variables tab, and add a repository variable named `SITE_URL` with your live address and no trailing slash (for example `https://naismith-shield.pages.dev`). Run the workflow again. This switches on the canonical link, the share image for link previews, `sitemap.xml` and the sitemap line in `robots.txt`.
-2. **Register with Google.** In Google Search Console add a "URL prefix" property for the same address. Choose the "HTML tag" verification method, copy only the long code from `content="..."`, and save it as a second repository variable named `GOOGLE_VERIFICATION`. Run the workflow again, go back to Search Console and click Verify, then open Sitemaps and submit `sitemap.xml`. Bing can import the same site from Search Console.
+1. **Tell it its own address.** On GitHub open Settings, then Secrets and variables, then Actions, then the Variables tab, and add a repository variable named `SITE_URL` with your live address and no trailing slash (for example `https://naismithshield.com`). Run the workflow again. This switches on the canonical link, the share image for link previews, `sitemap.xml` and the sitemap line in `robots.txt`.
+2. **Register with Google.** In Google Search Console add a "Domain" property for `naismithshield.com`, add the TXT record it gives you to the domain's DNS records in Cloudflare, and click Verify. Then open Sitemaps and submit `https://naismithshield.com/sitemap.xml`. (The `GOOGLE_VERIFICATION` variable is only needed for the "HTML tag" method.) Bing can import the same site from Search Console.
+
+The About page is `about.html`, published at `/about/`. To show a headshot on it, save the photo as `assets/tyler-dunseath.jpg`.
 
 Expect days to a few weeks before the page shows up. The site is one page with tabs, so search engines index it as a single page, and a custom domain helps over time.
 
