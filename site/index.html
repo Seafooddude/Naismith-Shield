@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="The Boston Celtics hold the Naismith Shield, the NBA&#x27;s lineal title. Every reign since 1946, with every team and season.">
+<meta name="author" content="Tyler Dunseath">
 <meta name="theme-color" content="#0F1E3A">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -20,7 +21,7 @@
 <meta property="og:image:alt" content="Naismith Shield: the NBA's lineal title">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://naismithshield.com/og-image.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Naismith Shield","url":"https://naismithshield.com/","description":"The Boston Celtics hold the Naismith Shield, the NBA's lineal title. Every reign since 1946, with every team and season."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Naismith Shield","url":"https://naismithshield.com/","description":"The Boston Celtics hold the Naismith Shield, the NBA's lineal title. Every reign since 1946, with every team and season.","creator":{"@type":"Person","@id":"https://tylerdunseath.com/#person","name":"Tyler Dunseath","url":"https://tylerdunseath.com/","sameAs":["https://www.linkedin.com/in/tyler-dunseath","https://substack.com/@tylerdunseath","https://youtube.com/@dynamiteeconomics"]}}</script>
 <style>html{color-scheme:light}body{margin:0}[hidden]{display:none!important}img{max-width:100%}</style>
 <title>Naismith Shield: the NBA's lineal title since 1946</title>
 <link rel="preload" href="big-shoulders.woff2" as="font" type="font/woff2" crossorigin>
@@ -246,6 +247,7 @@ main:focus{outline:none}
 .foot .mark:hover{text-decoration:none}
 .foot-legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 32px;margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1);font-size:.7812rem}
 .foot-legal p{margin:0;max-width:70ch}
+.foot .built{color:var(--on-band);text-decoration:underline;text-underline-offset:2px}
 @media (max-width:820px){.foot-grid{grid-template-columns:1fr 1fr}.foot-brand{grid-column:1/-1}}
 
 @media (max-width:440px){
@@ -298,6 +300,7 @@ main:focus{outline:none}
   @keyframes rise{from{opacity:0;transform:translateY(10px)}}
   @keyframes grow{from{opacity:0;transform:scaleY(.4);transform-origin:bottom}}
 }
+@media(max-width:385px){.site-head .mark{gap:7px}.site-head .mark span{font-size:1.1rem}.site-head .mark svg{width:24px;height:27px}.head-bar{gap:6px}.head-bar .head-follow,.head-bar .menu-btn{padding-left:7px;padding-right:7px;font-size:.8125rem}}
 </style>
 </head>
 <body>
@@ -458,6 +461,7 @@ if(/^#(?!overview$|main$)./.test(location.hash))document.documentElement.classLi
 </div>
 <div class="wrap foot-legal">
   <p>&copy; <span id="year">2026</span> Naismith Shield. An independent fan project, not affiliated with the NBA or its teams.</p>
+  <p><a class="built" href="/about/">Built by Tyler Dunseath</a></p>
   <p>Results from FiveThirtyEight (1946-2015), ESPN via sportsdataverse (2015 onward) and ESPN's live scoreboard, checked every 30 minutes during game hours.</p>
 </div>
 </footer>
