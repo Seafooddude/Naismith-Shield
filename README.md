@@ -5,7 +5,7 @@ GitHub rebuilds the shield chain from the latest results every 30 minutes during
 ## What it does
 
 - `update.py` downloads the results, runs `build_chain.py`, checks the new chain looks sane, and writes `site/` (`index.html`, `reigns.json`, `games.json`, `status.json`).
-- The page has five sections: the current holder with records and upsets, a sortable team table with a hand-over diagram, every reign (a zoomable timeline above a searchable list), every season, and the rules.
+- The page has five sections: the current holder with records and upsets, a sortable team table with a hand-over diagram, every reign (a zoomable timeline above a searchable list), every season, and an About page with the rules.
 - Each franchise has a page (`#team-Celtics`) with its history and its fastest route to the shield. Each season has one too (`#season-2015-16`), with who held it and every reign.
 - **Ratings:** Elo ratings from every game since 1946 (FiveThirtyEight's method: K 20, 100 points home advantage, a margin-of-victory multiplier, a quarter back to 1505 each new season) are used to rank the biggest upsets.
 - **Sharing:** `badge.svg` shows the current holder for embedding elsewhere. With `SITE_URL` set and Pillow installed (the workflow installs it), each run also draws a live share image with the current holder, plus a share page and image for each franchise (`/t/Celtics.html`, `/cards/Celtics.png`). `cards.py` draws them, with the fonts and crest in `cardkit/`.
@@ -40,7 +40,7 @@ The page already has a title, description, icons (a shield crest), a share image
 1. **Tell it its own address.** On GitHub open Settings, then Secrets and variables, then Actions, then the Variables tab, and add a repository variable named `SITE_URL` with your live address and no trailing slash (for example `https://naismithshield.com`). Run the workflow again. This switches on the canonical link, the share image for link previews, `sitemap.xml` and the sitemap line in `robots.txt`.
 2. **Register with Google.** In Google Search Console add a "Domain" property for `naismithshield.com`, add the TXT record it gives you to the domain's DNS records in Cloudflare, and click Verify. Then open Sitemaps and submit `https://naismithshield.com/sitemap.xml`. (The `GOOGLE_VERIFICATION` variable is only needed for the "HTML tag" method.) Bing can import the same site from Search Console.
 
-The About page is `about.html`, published at `/about/`. To show a headshot on it, save the photo as `assets/tyler-dunseath.jpg`.
+The About page is `about.html`, published at `/about/`. It covers how the shield works and who built the site, and old `#rules` links forward to it. To show a headshot on it, save the photo as `assets/tyler-dunseath.jpg`.
 
 Expect days to a few weeks before the page shows up. The site is one page with tabs, so search engines index it as a single page, and a custom domain helps over time.
 

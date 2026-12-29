@@ -330,6 +330,7 @@ try:
 except ImportError:
     cards = None
 SHARE = bool(SITE_URL and cards)
+alts, vacancies = M['meta'].pop('alts', None), M['meta'].get('vacancies') or []      # told on the About page
 M['meta']['share'] = SITE_URL + '/t/' if SHARE else None
 subs = {'__META__': script_json(M), '__NOW__': now_html, '__NOWSTATS__': stats_html, '__NOWMORE__': more,
         '__NEXT__': next_html, '__NEXTHIDDEN__': next_hidden,
@@ -427,15 +428,33 @@ def make_about():
     with open(os.path.join(HERE, 'about.html'), encoding='utf-8') as f:
         body = re.sub(r'<!--.*?-->\s*', '', f.read(), flags=re.S)
     photo, photo_name = headshot()
-    body = body.replace('__PHOTO__', photo).replace('__REIGNS__', f'{cur[0]:,}')
+    body = body.replace('__PHOTO__', photo)
+    vacancy = starts = ''
+    if vacancies:
+        v = vacancies[0]
+        vacancy = (f"<h3 id=\"vacancy\">The {v['date'][:4]} vacancy</h3>\n<p>The {esc(names[v['teamName']])} won the shield on "
+                   f"{fmt(v['date'])} in their last game ever, then folded. A folded team cannot defend it, so the shield was "
+                   f"vacated and went to the winner of that season's final game, the {esc(names[v['awardedName']])}, on "
+                   f"{fmt(v['awardDate'])}. No other holder has ever folded with the shield.</p>")
+    a = (alts or {}).get('starts') or []
+    if a and a[-1]['merged'] == a[-1]['teams'] and a[-1]['slowest']:
+        d = a[-1]['slowest'][1]
+        starts = ('<h3 id="start">Does the starting point matter?</h3>\n<p>Barely. Hand the shield to any of the '
+                  f"{a[-1]['teams']} teams on opening night this season and every one of those chains matches the real shield "
+                  f"within {d} day{'' if d == 1 else 's'}.</p>")
+    home = SITE_URL or 'https://naismithshield.com'
+    badge = f'<a href="{home}/"><img src="{home}/badge.svg" alt="Naismith Shield holder" height="24"></a>'
+    for token, value in (('__REIGNS__', f'{cur[0]:,}'), ('__GAMES__', f"{meta['titleGames']:,}"), ('__VACANCY__', vacancy),
+                         ('__STARTS__', starts), ('__HOLDER__', esc(names[cur[2]])), ('__BADGE__', esc(badge))):
+        body = body.replace(token, value)
     style = re.search(r'<style>.*</style>', template_head, re.S).group(0)
     style = re.sub(r'url\((["\']?)(?=[\w-]+\.woff2)', r'url(\1/', style)          # fonts live at the site root
     # the same header and footer as the main page, with their links pointing back to it
     part = lambda tag, cls: (re.search(rf'<{tag} class="{cls}">.*?</{tag}>', template, re.S).group(0)
-                             .replace('href="#', 'href="/#'))
+                             .replace('href="#', 'href="/#').replace('<a href="/about/">About', '<a href="/about/" aria-current="page">About'))
     title = 'About Naismith Shield | Built by Tyler Dunseath'
-    text = ("Naismith Shield tracks the NBA's lineal title since 1946. It was built by Tyler Dunseath, an economics "
-            "graduate based in Tauranga, New Zealand.")
+    text = ("How the NBA's lineal title works, and who made the site that tracks it: Naismith Shield was built by "
+            "Tyler Dunseath, an economics graduate based in Tauranga, New Zealand.")
     head = ['<meta charset="utf-8">', '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">',
             f'<title>{esc(title)}</title>', f'<meta name="description" content="{esc(text)}">',
             '<meta name="author" content="Tyler Dunseath">', '<meta name="theme-color" content="#0F1E3A">',
@@ -457,8 +476,8 @@ def make_about():
                      'about': {'@type': 'WebSite', 'name': 'Naismith Shield', 'url': SITE_URL + '/', 'creator': {'@id': AUTHOR['@id']}},
                      'author': person}) + '</script>']
     css = ('<style>.about{padding-top:28px}.about h1{font:800 2.125rem/1.05 var(--display);text-transform:uppercase;margin:0 0 14px}'
-           '.about h2.h3{font-size:1.0625rem;margin:30px 0 8px}.about p{font-size:1rem}.about .about-lead{font-size:1.125rem}'
-           '.about .muted{font-size:.875rem;margin-top:30px}.about-me{display:flex;gap:24px;align-items:flex-start}'
+           '.about h2{font-size:1.625rem;margin:40px 0 12px}.about h3{font-size:1.0625rem;margin:26px 0 6px}.about p{font-size:1rem}.about .about-lead{font-size:1.125rem}'
+           '.about-me{display:flex;gap:24px;align-items:flex-start}'
            '.about-me img{width:160px;height:auto;border-radius:6px;flex:none}'
            '@media(max-width:640px){.about-me{flex-direction:column;gap:14px}}</style>')
     script = ("<script>(function(){var b=document.getElementById('menuBtn'),n=document.getElementById('mainNav');"

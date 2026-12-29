@@ -132,9 +132,7 @@ td a:hover,dd a:hover,.lede a:hover{border-bottom-color:currentColor}
 #tmName{margin-top:8px}
 .tall{max-height:560px;overflow-y:auto}
 .tall thead th{position:sticky;top:0;background:var(--bg)}
-.rules p{font-size:.9688rem;line-height:1.65}
 .sm-only,.sm-line,.controls label.sm-pick{display:none}
-.rules h3,.rules h2.h3{margin-top:26px;font-size:1rem}
 pre.code{background:var(--hair);padding:10px 12px;border-radius:6px;font-size:.7812rem;white-space:pre-wrap;word-break:break-all;max-width:68ch}
 
 /* ---------- new sections ---------- */
@@ -282,18 +280,19 @@ main:focus{outline:none}
 <header class="site-head">
 <div class="wrap head-bar">
   <a class="mark" href="#overview" aria-label="Naismith Shield home"><svg viewBox="0 0 64 72" aria-hidden="true"><defs><clipPath id="crestClip"><path d="M32 6 56 14V34C56 50 46 60 32 66 18 60 8 50 8 34V14Z"/></clipPath></defs><path d="M32 3 59 12V34C59 52 47 63 32 69 17 63 5 52 5 34V12Z" fill="#E0B04A"/><path d="M32 6 56 14V34C56 50 46 60 32 66 18 60 8 50 8 34V14Z" fill="#1A2E55"/><g clip-path="url(#crestClip)" fill="none" stroke="#E0B04A" stroke-width="3" stroke-linecap="round"><path d="M32 4V70"/><path d="M4 36H60"/><path d="M14 10C25 20 25 50 14 62"/><path d="M50 10C39 20 39 50 50 62"/></g></svg><span>Naismith Shield</span></a>
-  <nav class="main-nav" id="mainNav" aria-label="Sections"><a href="#overview">Overview</a><a href="#teams">Teams</a><a href="#reigns">Every reign</a><a href="#seasons">Seasons</a><a href="#rules">How it works</a></nav>
+  <nav class="main-nav" id="mainNav" aria-label="Sections"><a href="#overview">Overview</a><a href="#teams">Teams</a><a href="#reigns">Every reign</a><a href="#seasons">Seasons</a><a href="/about/">About</a></nav>
   <a class="head-follow" href="https://bsky.app/profile/naismithshield.bsky.social" aria-label="Follow Naismith Shield on Bluesky" title="Follow on Bluesky">Follow</a>
   <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mainNav"><span class="menu-ico" aria-hidden="true"></span>Menu</button>
 </div>
 </header>
 
 <main id="main" tabindex="-1">
-<script>/* a link to any other page: keep the homepage banner from flashing up while the results load */
+<script>if(location.hash==='#rules')location.replace('/about/#how');      /* moved to the About page */
+/* a link to any other page: keep the homepage banner from flashing up while the results load */
 if(/^#(?!overview$|main$)./.test(location.hash))document.documentElement.classList.add('deep')</script>
 <section class="band" id="hero" aria-label="Current holder">
 <div class="wrap">
-  <div class="hero-top"><p class="tagline">The NBA's lineal title, since 1946. Beat the holder and it's yours. <a href="#rules">How it works</a></p><p class="asof" id="asof">__ASOF__</p></div>
+  <div class="hero-top"><p class="tagline">The NBA's lineal title, since 1946. Beat the holder and it's yours. <a href="/about/#how">How it works</a></p><p class="asof" id="asof">__ASOF__</p></div>
   <div class="hero-in">
     <h1 class="now" id="now" tabindex="-1">__NOW__</h1>
     <dl class="stats" id="nowStats">__NOWSTATS__</dl>
@@ -324,7 +323,7 @@ if(/^#(?!overview$|main$)./.test(location.hash))document.documentElement.classLi
   <dl class="facts" id="facts"></dl>
 
   <h2 id="upHead">Biggest upsets</h2>
-  <p class="lede">The least likely takeovers, by the winner's chance going in. <a href="#rules">How chances are worked out</a></p>
+  <p class="lede">The least likely takeovers, by the winner's chance going in. <a href="/about/#chances">How chances are worked out</a></p>
   <div class="scroll"><table id="odd-up" data-plain aria-labelledby="upHead"></table></div>
 </section>
 
@@ -398,25 +397,6 @@ if(/^#(?!overview$|main$)./.test(location.hash))document.documentElement.classLi
   <p class="small" id="tmAll" style="margin-top:12px"></p>
 </section>
 
-<section class="panel rules" id="p-rules" hidden>
-  <h1 tabindex="-1">How it works</h1>
-  <p>The Knicks beat the Huskies 68-66 in the league's first game, on 1 November 1946, and took the shield. Beat the holder and it's yours, offseason included. It is named for James Naismith, who invented basketball.</p>
-  <p>Counted: regular season, play-in, playoffs and NBA Cup games. Not counted: preseason, Summer League and All-Star games. The 1954-55 Baltimore Bullets folded early in the season and the NBA struck their games from its records, so those are left out too.</p>
-  <p>History follows a franchise through moves and renames. The 1988-2002 Hornets count as Charlotte, as the NBA does.</p>
-  <h2 class="h3">The 1947 vacancy</h2>
-  <p id="vacNote"></p>
-  <h2 class="h3">Fastest routes and upsets</h2>
-  <p>A team's fastest route is the fewest shield games it would take to get there, if every result falls its way. Upset chances use Elo ratings built from every game since 1946, FiveThirtyEight-style.</p>
-  <h2 class="h3">Does the starting point matter?</h2>
-  <p id="altNote"></p>
-  <h2 class="h3">Data</h2>
-  <p>FiveThirtyEight's game history to 2015, then ESPN by way of sportsdataverse, plus ESPN's live scoreboard for the last few days. Checked every 30 minutes on game nights. ABA games don't count. Dates are US dates, so an evening game there lands a day later in New Zealand. If a holder's result isn't in yet, the chain waits.</p>
-  <p class="muted" id="dataNote"></p>
-  <h2 class="h3" id="badgeHead" tabindex="-1">Badge</h2>
-  <p>A small badge with the current holder, updated with the site, for your own page or profile:</p>
-  <p><img id="badgeImg" src="badge.svg" alt="Naismith Shield: current holder" height="24"></p>
-  <pre class="code" id="badgeCode"></pre>
-</section>
 </div>
 </main>
 
@@ -429,7 +409,7 @@ if(/^#(?!overview$|main$)./.test(location.hash))document.documentElement.classLi
   <div><h2 class="foot-h">Follow</h2><ul>
     <li><a href="https://bsky.app/profile/naismithshield.bsky.social">Bluesky</a></li>
     <li><a href="https://github.com/Seafooddude/Naismith-Shield">Source code on GitHub</a></li>
-    <li><a href="#rules" data-to="badgeHead">Add the badge to your site</a></li>
+    <li><a href="/about/#badge">Add the badge to your site</a></li>
   </ul></div>
 </div>
 <div class="wrap foot-legal">
@@ -489,8 +469,8 @@ function derive(){
 }
 
 /* ---------- routing ---------- */
-var TABS=['overview','teams','reigns','seasons','rules'], built={}, firstRoute=true;
-var TITLES={overview:'',teams:'Teams',reigns:'Every reign',seasons:'Seasons',rules:'How it works'};
+var TABS=['overview','teams','reigns','seasons'], built={}, firstRoute=true;
+var TITLES={overview:'',teams:'Teams',reigns:'Every reign',seasons:'Seasons'};
 var BASE_TITLE=document.title;
 /* Scroll positions, one per history entry: an entry we have already stamped means the visitor went back or forward. */
 var pos={}, posKey=null, posHash='', seq=0;
@@ -498,6 +478,7 @@ if('scrollRestoration' in history)history.scrollRestoration='manual';
 function route(){
   if(!R.length)return;                                   /* still loading: the boot code calls route() once the data is in */
   if(location.hash==='#main'&&!firstRoute)return;        /* "Skip to content", not a page */
+  if(location.hash==='#rules'){location.replace('/about/#how'); return}
   var h; try{h=decodeURIComponent((location.hash||'#overview').slice(1))}catch(e){h='overview'}
   if(posKey)pos[posKey]=window.scrollY;
   var back=!!(history.state&&history.state.k), fromHash=posHash;
@@ -518,7 +499,7 @@ function route(){
   if(panel==='team'){buildTeam(team); document.title=lab(team)+' | Naismith Shield'}
   else if(panel==='season'){buildSeason(sea); document.title=sl(S[sea].season)+' season | Naismith Shield'}
   else{
-    if(!built[panel]){built[panel]=1; ({overview:buildOverview,teams:buildTeams,reigns:buildReigns,seasons:buildSeasons,rules:buildRules})[panel]()}
+    if(!built[panel]){built[panel]=1; ({overview:buildOverview,teams:buildTeams,reigns:buildReigns,seasons:buildSeasons})[panel]()}
     document.title=TITLES[panel]?TITLES[panel]+' | Naismith Shield':BASE_TITLE;
   }
   $('#hero').hidden=panel!=='overview';
@@ -843,13 +824,6 @@ function drawTl(){
 }
 
 /* ---------- alternate timelines ---------- */
-function buildAlts(){
-  var A=meta.alts, el=$('#altNote'), hide=function(){el.hidden=true; el.previousElementSibling.hidden=true};
-  if(!A||!A.starts||!A.starts.length){hide();return}
-  var s0=A.starts[A.starts.length-1];
-  if(s0.merged===s0.teams&&s0.slowest)el.innerHTML='Barely. Hand the shield to any of the '+s0.teams+' teams on opening night this season and every one of those chains matches the real shield within '+plural(s0.slowest[1],'day')+'.';
-  else hide();
-}
 
 /* ---------- hand-over chord diagram ---------- */
 function buildChord(){
@@ -943,16 +917,6 @@ function buildSeason(i){
   $('#ssNav').innerHTML=(i>0?'<a rel="prev" href="#season-'+sl(S[i-1].season)+'">'+sl(S[i-1].season)+'</a>':'')+(i+1<S.length?'<a rel="next" href="#season-'+sl(S[i+1].season)+'">'+sl(S[i+1].season)+'</a>':'');
 }
 
-/* ---------- rules ---------- */
-function buildRules(){
-  buildAlts();
-  var v=meta.vacancies[0];
-  if(v)$('#vacNote').textContent='The '+NAMES[v.teamName]+' won the shield on '+fmt(v.date)+' in their last game ever, then folded. A folded team cannot defend it, so the shield was vacated and went to the winner of that season’s final game, the '+NAMES[v.awardedName]+', on '+fmt(v.awardDate)+'. No other holder has ever folded with the shield.';
-  $('#badgeImg').alt='Naismith Shield badge: the '+lab(R[R.length-1][1])+' hold the shield';
-  var base=meta.share?meta.share.replace(/\/t\/$/,''):location.origin;
-  $('#badgeCode').textContent='<a href="'+base+'/"><img src="'+base+'/badge.svg" alt="Naismith Shield holder" height="24"></a>';
-  $('#dataNote').textContent=n0(meta.titleGames)+' shield games and counting.';
-}
 
 /* ---------- sort and filter for every table ---------- */
 /* Tables built with their own sort buttons (Teams, Every reign) are left alone. Every other table with a header row
@@ -1031,7 +995,6 @@ $('#menuBtn').addEventListener('click',function(){var open=this.getAttribute('ar
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&$('#menuBtn').getAttribute('aria-expanded')==='true'){setMenu(false); $('#menuBtn').focus()}});
 document.addEventListener('click',function(e){if(!e.target.closest('.site-head'))setMenu(false)});
 $('.site-head').addEventListener('focusout',function(e){if(e.relatedTarget&&!e.relatedTarget.closest('.site-head'))setMenu(false)});
-document.querySelectorAll('[data-to]').forEach(function(a){a.addEventListener('click',function(){var id=a.dataset.to; setTimeout(function(){var el=$('#'+id); if(el){el.scrollIntoView({block:'center'}); el.focus({preventScroll:true})}},60)})});
 $('#year').textContent=String(new Date().getFullYear());
 
 /* ---------- boot ---------- */
