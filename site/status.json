@@ -1,19 +1,19 @@
 {
- "generated": "2026-12-28",
- "lastGame": "2026-12-27",
- "totalGames": 73654,
- "titleGames": 7552,
- "reigns": 3255,
- "holder": "Cleveland Cavaliers",
- "holderSince": "2026-12-23",
+ "generated": "2026-12-29",
+ "lastGame": "2026-12-28",
+ "totalGames": 73658,
+ "titleGames": 7553,
+ "reigns": 3256,
+ "holder": "Boston Celtics",
+ "holderSince": "2026-12-28",
  "nextGame": {
-  "date": "2026-12-28",
-  "utc": "2026-12-29T01:00Z",
-  "home": "Boston Celtics",
-  "away": "Cleveland Cavaliers",
+  "date": "2026-12-30",
+  "utc": "2026-12-31T01:00Z",
+  "home": "Chicago Bulls",
+  "away": "Boston Celtics",
   "kind": 0,
   "cup": false,
-  "opp": 6,
-  "pending": true
+  "opp": 3,
+  "pending": false
  }
 }
