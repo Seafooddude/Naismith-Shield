@@ -1,19 +1,19 @@
 {
  "generated": "2026-12-30",
  "lastGame": "2026-12-30",
- "totalGames": 73668,
- "titleGames": 7553,
+ "totalGames": 73670,
+ "titleGames": 7554,
  "reigns": 3256,
  "holder": "Boston Celtics",
  "holderSince": "2026-12-28",
  "nextGame": {
-  "date": "2026-12-30",
-  "utc": "2026-12-31T01:00Z",
-  "home": "Chicago Bulls",
+  "date": "2027-01-01",
+  "utc": "2027-01-02T02:30Z",
+  "home": "Utah Jazz",
   "away": "Boston Celtics",
   "kind": 0,
   "cup": false,
-  "opp": 3,
-  "pending": true
+  "opp": 16,
+  "pending": false
  }
 }
